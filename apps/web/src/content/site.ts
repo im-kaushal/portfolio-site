@@ -8,7 +8,7 @@ export const site = {
   role: "Software Engineer",
   location: "Bengaluru, India",
   years: "3.5+",
-  publicEmail: "work.kaushal@yahoo.com",
+  publicEmail: "heyyy.kaushal@gmail.com",
   phoneDisplay: "+91 7970513448",
   phoneTel: "+917970513448",
   whatsapp: "https://wa.me/917970513448",
