@@ -14,8 +14,8 @@
     <img src="https://img.shields.io/badge/LINKEDIN-Kaushal_Kumar-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn Profile" />
   </a>
   &nbsp;
-  <a href="mailto:work.kaushal@yahoo.com">
-    <img src="https://img.shields.io/badge/DIRECT_MAIL-work.kaushal%40yahoo.com-6001D2?style=for-the-badge&logo=yahoo&logoColor=white" alt="Email" />
+  <a href="mailto:heyyy.kaushal@gmail.com">
+    <img src="https://img.shields.io/badge/DIRECT_MAIL-heyyy.kaushal%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
   </a>
   &nbsp;
   <a href="https://wa.me/917970513448" target="_blank">

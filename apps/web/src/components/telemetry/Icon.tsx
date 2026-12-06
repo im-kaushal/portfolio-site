@@ -34,6 +34,21 @@ const paths: Record<string, string> = {
   arrow: "M5 12h14M13 6l6 6-6 6",
   sun: "M12 8a4 4 0 110 8 4 4 0 010-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
   moon: "M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z",
+  play: "M8 5l11 7-11 7z",
+  pause: "M8 5v14M16 5v14",
+  award: "M12 3a6 6 0 110 12 6 6 0 010-12zM8.5 14l-1.5 7 5-3 5 3-1.5-7",
+  briefcase: "M4 8h16v12H4zM9 8V5h6v3M4 13h16",
+  quote: "M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6",
+  bolt: "M13 3L5 14h6l-1 7 8-11h-6z",
+  shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
+  mail: "M4 6h16v12H4zM4 7l8 6 8-6",
+  waveform: "M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2",
+  clock: "M12 3a9 9 0 110 18 9 9 0 010-18zM12 7v5l3 2",
+  grad: "M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6",
+  building: "M4 21V4h11v17M15 9h5v12M8 8h3M8 12h3M8 16h3M3 21h18",
+  verified: "M12 3l2.4 1.8 3-.2.9 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.9 2.9-3-.2L12 21l-2.4-1.8-3 .2-.9-2.9L3.3 14.7l1-2.8-1-2.8 2.4-1.8.9-2.9 3 .2zM8.5 12l2.5 2.5 4.5-5",
+  sparkles: "M12 4l1.5 4.5L18 10l-4.5 1.5L12 16l-1.5-4.5L6 10l4.5-1.5zM19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z",
+  id: "M4 6h16v13H4zM9 3v3M15 3v3M8 11h3M8 15h8M14 10a1.5 1.5 0 110 3 1.5 1.5 0 010-3z",
 };
 
 export type IconName = keyof typeof paths;
@@ -70,10 +85,10 @@ export function SectionHeader({
   id?: string;
 }) {
   return (
-    <div className="flex flex-col gap-4 border-b border-border-subtle pb-6 lg:flex-row lg:items-end lg:justify-between">
-      <div className="space-y-2">
+    <div className="flex flex-col gap-4 pb-2 lg:flex-row lg:items-end lg:justify-between">
+      <div className="space-y-3">
         <span className="section-label">
-          {index}. {label}
+          {index} / {label}
         </span>
         <h2
           id={id}
@@ -83,7 +98,7 @@ export function SectionHeader({
         </h2>
       </div>
       {description && (
-        <p className="max-w-xl text-sm leading-relaxed text-text-muted md:text-base">{description}</p>
+        <p className="max-w-xl text-base leading-relaxed text-text-secondary">{description}</p>
       )}
     </div>
   );

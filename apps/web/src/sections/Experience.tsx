@@ -19,26 +19,26 @@ interface CompanyMeta {
 
 const COMPANY_DETAILS: Record<string, CompanyMeta> = {
   hashedin: {
-    badgeName: "Deloitte / Enterprise Delivery",
+    badgeName: "Deloitte / Citi & Marriott",
     badgeBg: "bg-emerald-500/10",
     badgeBorder: "border-emerald-500/30",
     badgeText: "text-emerald-400",
     glowColor: "rgba(56, 189, 248, 0.2)",
     metrics: [
-      { label: "LCP Optimization", value: "−35%" },
-      { label: "Data Grid Load", value: "4.1s → 2.6s" },
-      { label: "Test Coverage", value: "90%+" },
+      { label: "Marriott LCP", value: "~13–14s → 5.8s" },
       { label: "Manual QA Reduction", value: "−70%" },
+      { label: "Releases Led", value: "2" },
+      { label: "Awards", value: "3" },
     ],
     stack: [
       "React.js",
       "Angular",
       "TypeScript",
-      "TanStack Query",
-      "REST APIs",
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "LLM APIs",
       "Kafka",
-      "Spring Boot",
-      "Jasmine",
       "Harness",
     ],
   },
@@ -62,25 +62,22 @@ const COMPANY_DETAILS: Record<string, CompanyMeta> = {
     ],
   },
   damco: {
-    badgeName: "Damco / Enterprise Mobile",
+    badgeName: "Damco / Colina Insurance",
     badgeBg: "bg-cyan-500/10",
     badgeBorder: "border-cyan-500/30",
     badgeText: "text-cyan-400",
     glowColor: "rgba(34, 211, 238, 0.2)",
     metrics: [
-      { label: "Critical Defects Fixed", value: "180+" },
-      { label: "Production Apps", value: "3 Apps" },
-      { label: "Offline Sync", value: "Realm DB" },
+      { label: "Apps Worked On", value: "3" },
+      { label: "Defects Fixed", value: "180+" },
+      { label: "Store Releases", value: "iOS & Android" },
     ],
     stack: [
       "React Native",
       "TypeScript",
       "Firebase",
-      "Realm DB",
-      "Redux",
+      "Redux Toolkit",
       "JWT Auth",
-      "iOS Xcode",
-      "Android Studio",
     ],
   },
 };
@@ -92,18 +89,18 @@ export function Experience() {
   const activeMeta = COMPANY_DETAILS[activeRole.id] ?? COMPANY_DETAILS.hashedin;
 
   return (
-    <section id="experience" className="relative mx-auto w-full max-w-shell scroll-mt-24 px-4 py-10 md:px-12 md:py-14">
+    <section id="experience" className="relative mx-auto w-full max-w-page scroll-mt-24 border-t border-border-strong/70 px-6 py-16 md:px-12 md:py-20">
       {/* Section Header & Dual View Switcher */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <ScrollReveal className="max-w-2xl">
           <span className="section-label">
-            05. Career Progression
+            04 / Career Progression
           </span>
           <h2 className="mt-2 font-display text-headline-lg-mobile text-text-primary md:text-headline-lg">
             Professional Experience
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-text-muted md:text-base">
-            3.5+ years of delivering high-concurrency enterprise web and mobile solutions at HashedIn by Deloitte for Fortune 500 financial, hospitality, and insurance leaders.
+            3.5+ years building production web and mobile apps: Citi and Marriott at HashedIn by Deloitte, and Colina Insurance at Damco Solutions.
           </p>
         </ScrollReveal>
 

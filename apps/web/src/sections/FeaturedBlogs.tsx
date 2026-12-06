@@ -11,13 +11,13 @@ export function FeaturedBlogs() {
   ];
 
   return (
-    <section id="blog" className="relative mx-auto w-full max-w-shell scroll-mt-24 px-4 py-10 md:px-12 md:py-14">
+    <section id="blog" className="relative mx-auto w-full max-w-page scroll-mt-24 border-t border-border-strong/70 px-6 py-16 md:px-12 md:py-20">
       {/* Section Header & View All Link */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="max-w-2xl">
           <div className="flex items-center gap-2">
             <span className="section-label">
-            08. Engineering Knowledge Base
+            08 / Engineering Knowledge Base
           </span>
             <span className="rounded-full bg-phosphor/10 border border-phosphor/30 px-2 py-0.5 font-mono text-[10px] text-phosphor">
               Technical Writing
@@ -46,12 +46,12 @@ export function FeaturedBlogs() {
           <Link key={post.slug} to={`/blog/${post.slug}`} className="group block h-full">
             <CardSpotlight className="relative h-full p-6 sm:p-7 flex flex-col justify-between border border-line/70 bg-ink-2/80 hover:-translate-y-1 hover:border-amber/50 transition-all">
               {idx === 0 && (
-                <BorderBeam size={180} duration={8} colorFrom="#00ff66" colorTo="#38bdf8" />
+                <BorderBeam size={180} duration={8} colorFrom="#2F4BFF" colorTo="#7C8CFF" />
               )}
 
               <div>
-                <div className="flex items-center justify-between text-xs font-mono text-steel">
-                  <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-steel">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <span className="rounded bg-amber/10 border border-amber/25 px-2 py-0.5 text-amber text-[10px] font-medium">
                       {post.category}
                     </span>
@@ -65,7 +65,7 @@ export function FeaturedBlogs() {
                       </span>
                     )}
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 whitespace-nowrap">
                     {post.views && (
                       <span className="text-phosphor text-[10px] font-semibold">👁 {post.views}</span>
                     )}

@@ -21,17 +21,17 @@ export function Awards() {
   }, [letterOpen]);
 
   return (
-    <section id="awards" className="relative mx-auto w-full max-w-shell scroll-mt-24 px-4 py-10 md:px-12 md:py-14">
+    <section id="awards" className="relative mx-auto w-full max-w-page scroll-mt-24 border-t border-border-strong/70 px-6 py-16 md:px-12 md:py-20">
       {/* Header */}
       <div className="flex flex-col max-w-2xl">
         <span className="section-label">
-            06. Honors & Validation
+            05 / Honors & Validation
           </span>
         <h2 className="mt-2 font-display text-headline-lg-mobile text-text-primary md:text-headline-lg">
           Awards & Certifications
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-text-muted md:text-base">
-          Industry-recognized cloud architecture certifications and corporate spot awards received for engineering excellence, performance optimization, and automation tooling.
+          Three awards at Deloitte in two years, and five certifications from AWS, Anthropic and Coursera / Infosec.
         </p>
       </div>
 
@@ -40,7 +40,7 @@ export function Awards() {
         <div className="flex items-center gap-2 mb-4">
           <span className="h-2 w-2 rounded-full bg-amber animate-pulse" />
           <h3 className="text-xs font-bold text-paper uppercase tracking-wider font-mono">
-            Deloitte Spot & Excellence Honors Showcase
+            Awards at Deloitte
           </h3>
         </div>
 

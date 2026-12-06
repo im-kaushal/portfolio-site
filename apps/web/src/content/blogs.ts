@@ -666,7 +666,7 @@ export async function dispatchMutation(job: MutationJob): Promise<void> {
           "Wishing you the very best with your upcoming engineering interview cycles! I compiled and refined this 200-question matrix during my own preparation journey and while mentoring junior and mid-level engineers.",
           "I know firsthand how exhausting it is to sift through dozens of fragmented sources—random LinkedIn posts, Glassdoor snippets, AmbitionBox reviews, LeetCode discussion forums, and medium posts.",
           "My goal with this resource was to curate a unified, battle-tested curriculum that saves you time and builds deep, unshakeable confidence in JavaScript runtime architecture.",
-          "If you have questions on any problem, want to propose additions, or are preparing for a senior frontend loop, reach out directly at work.kaushal@yahoo.com or connect with me on LinkedIn and GitHub!"
+          "If you have questions on any problem, want to propose additions, or are preparing for a senior frontend loop, reach out directly at heyyy.kaushal@gmail.com or connect with me on LinkedIn and GitHub!"
         ],
         "callout": {
           "type": "tip",
