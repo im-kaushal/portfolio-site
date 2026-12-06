@@ -48,8 +48,8 @@ export default {
         steel: v("text-secondary"),
       },
       fontFamily: {
-        display: ['"Space Grotesk"', '"Inter"', "system-ui", "sans-serif"],
-        serif: ['"Space Grotesk"', '"Inter"', "system-ui", "sans-serif"],
+        display: ['"Instrument Serif"', "Georgia", "serif"],
+        serif: ['"Instrument Serif"', "Georgia", "serif"],
         sans: ['"Inter"', "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", "sans-serif"],
         hand: ['"Caveat"', '"Segoe Print"', "cursive"],
         mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
@@ -66,16 +66,17 @@ export default {
       },
       // ROUND_FOUR: machined, near-square corners across the whole site.
       borderRadius: {
-        sm: "2px",
-        DEFAULT: "4px",
-        md: "4px",
-        lg: "4px",
-        xl: "6px",
-        "2xl": "8px",
-        "3xl": "10px",
+        sm: "4px",
+        DEFAULT: "6px",
+        md: "6px",
+        lg: "8px",
+        xl: "12px",
+        "2xl": "16px",
+        "3xl": "20px",
       },
       maxWidth: {
         shell: "1440px",
+        page: "1160px",
       },
       boxShadow: {
         glow: "0 0 24px -6px rgb(var(--telemetry-lime) / 0.45)",

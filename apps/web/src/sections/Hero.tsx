@@ -1,212 +1,146 @@
 import { useState } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { site } from "../content/site";
-import { recruiterHero } from "../content/recruiter";
+import { hero } from "../content/recruiter";
 import { Icon } from "../components/telemetry/Icon";
 import { VoiceIntro } from "../components/VoiceIntro";
 import { Arrow, Scribble } from "../components/Scribble";
 import { downloadResume } from "../lib/downloadResume";
 
-/**
- * Recruiter-first hero: who, what, proof and how to reach me, readable in under 20 seconds.
- * The right side is a layered "spatial" profile card (depth via perspective tilt and floating badges)
- * that holds the voice intro.
- */
+/** Stitch v5 hero: serif headline and facts on the left, identity + voice intro cards on the right. */
 export function Hero() {
   const reduce = useReducedMotion();
   const [resumeState, setResumeState] = useState<"idle" | "downloading" | "success" | "error">("idle");
-
-  // Pointer-driven tilt for the profile card.
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [6, -6]), { stiffness: 140, damping: 18 });
-  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-8, 8]), { stiffness: 140, damping: 18 });
-
-  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (reduce || e.pointerType !== "mouse") return;
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width - 0.5);
-    my.set((e.clientY - r.top) / r.height - 0.5);
-  };
-  const onLeave = () => {
-    mx.set(0);
-    my.set(0);
-  };
-
   const rise = (delay: number) =>
     reduce
       ? {}
       : {
-          initial: { opacity: 0, y: 14 },
+          initial: { opacity: 0, y: 12 },
           animate: { opacity: 1, y: 0 },
           transition: { duration: 0.5, delay, ease: [0.23, 1, 0.32, 1] },
         };
 
-  const resumeLabel =
-    resumeState === "downloading" ? "Downloading…" : resumeState === "success" ? "Resume saved" : "Download resume";
-
   return (
-    <section
-      id="overview"
-      aria-labelledby="hero-title"
-      className="hero-spatial relative mx-auto grid w-full max-w-shell grid-cols-1 items-center gap-10 px-4 pb-12 pt-8 md:px-12 md:pt-14 lg:grid-cols-12 lg:gap-12 lg:pb-16"
-    >
-      {/* Left: who, what, proof, actions */}
-      <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
-        <motion.p
-          {...rise(0)}
-          className="inline-flex w-fit items-center gap-2 rounded-full border border-t-emerald/40 bg-t-emerald/10 px-3 py-1.5 text-xs font-medium text-t-emerald sm:text-sm"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-t-emerald opacity-60 motion-reduce:hidden" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-t-emerald" />
-          </span>
-          {recruiterHero.availability}
-        </motion.p>
+    <section id="overview" aria-labelledby="hero-title" className="mx-auto w-full max-w-page px-6 pt-14 md:px-12 md:pt-20">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+        {/* Left */}
+        <div className="min-w-0 lg:col-span-7">
+          <motion.p
+            {...rise(0)}
+            className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-card px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-text-secondary"
+          >
+            <span className="h-2 w-2 rounded-full bg-t-emerald" />
+            {hero.availability}
+          </motion.p>
+          <motion.p {...rise(0.04)} className="eyebrow mt-7">
+            {hero.eyebrow}
+          </motion.p>
+          <motion.h1
+            {...rise(0.08)}
+            id="hero-title"
+            className="mt-4 font-display text-[52px] leading-[1.02] tracking-[-0.02em] text-text-primary sm:text-[64px] lg:text-[80px]"
+          >
+            {hero.headline}
+          </motion.h1>
+          <motion.p {...rise(0.12)} className="mt-7 max-w-[600px] text-lg leading-relaxed text-text-secondary">
+            {hero.lead}
+          </motion.p>
 
-        <motion.div {...rise(0.05)}>
-          <h1 id="hero-title" className="font-display text-[44px] font-bold leading-[1.05] tracking-tight text-text-primary sm:text-6xl lg:text-[72px]">
-            {recruiterHero.name}
-          </h1>
-          <p className="mt-3 font-display text-xl font-medium text-t-lime sm:text-2xl">{recruiterHero.role}</p>
-          <p className="mt-1 text-sm text-text-muted sm:text-base">{recruiterHero.employerLine}</p>
-        </motion.div>
+          <motion.div {...rise(0.16)} className="mt-9 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
+            <a
+              href={`mailto:${site.publicEmail}`}
+              className="inline-flex items-center justify-center rounded-lg bg-t-lime px-6 py-3.5 text-base font-medium text-on-accent transition-colors hover:bg-amber-dim"
+            >
+              Email me
+            </a>
+            <button
+              type="button"
+              onClick={() => void downloadResume(undefined, setResumeState)}
+              disabled={resumeState === "downloading"}
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-border-strong bg-card px-4 py-3.5 text-base font-medium text-text-primary whitespace-nowrap transition-colors hover:border-t-lime/50 disabled:opacity-70 sm:px-6"
+            >
+              <Icon name={resumeState === "success" ? "check" : "download"} className="h-4 w-4" />
+              {resumeState === "downloading" ? "Downloading…" : resumeState === "success" ? "Resume saved" : (<><span className="sm:hidden">Resume (PDF)</span><span className="hidden sm:inline">Download resume (PDF)</span></>)}
+            </button>
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="col-span-2 inline-flex items-center gap-2 px-1 py-3 text-base font-medium text-t-lime sm:px-4 sm:text-text-primary sm:hover:text-t-lime"
+            >
+              <Icon name="linkedin" className="h-4 w-4" /> View LinkedIn
+            </a>
+          </motion.div>
 
-        <motion.div {...rise(0.08)} className="lg:hidden">
-          <div className="mb-1 flex items-end gap-1 pl-2" aria-hidden="true">
-            <Scribble className="-rotate-2">Hear me out to know me quickly</Scribble>
-            <Arrow dir="down" className="h-10 w-7 shrink-0 translate-y-3 text-t-amber" />
+          <motion.ul
+            {...rise(0.2)}
+            aria-label="Quick facts"
+            className="mt-9 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-border-strong/70 pt-6 text-[15px] text-text-secondary sm:flex sm:flex-wrap sm:gap-x-7"
+          >
+            {hero.facts.map((f) => (
+              <li key={f.text} className="flex items-start gap-2">
+                <Icon name={f.icon} className="mt-0.5 h-[18px] w-[18px] shrink-0 text-t-lime" />
+                {f.text}
+              </li>
+            ))}
+          </motion.ul>
+        </div>
+
+        {/* Right: identity + voice intro */}
+        <motion.div {...rise(0.12)} className="relative min-w-0 lg:col-span-5 lg:pt-16">
+          <div className="card-elevation flex items-center gap-4 p-5">
+            <img
+              src={site.headshotSrc}
+              alt={`Portrait of ${site.name}`}
+              width={64}
+              height={64}
+              className="h-16 w-16 shrink-0 rounded-full border border-border-strong object-cover"
+            />
+            <div className="min-w-0">
+              <p className="text-2xl font-medium text-text-primary">{site.name}</p>
+              <p className="mt-0.5 font-mono text-[12px] uppercase tracking-[0.14em] text-text-muted">Bengaluru · IST</p>
+            </div>
           </div>
-          <VoiceIntro />
+
+          {/* Handwritten pointer to the voice intro */}
+          <div aria-hidden="true" className="relative my-4 flex items-end gap-2 pl-1 lg:my-0 lg:block lg:h-0">
+            <Arrow dir="down" className="h-10 w-7 shrink-0 text-t-lime lg:hidden" />
+            <Scribble className="-rotate-3 lg:absolute lg:-top-[132px] lg:right-0 lg:whitespace-nowrap">
+              Hear me out to know me quickly!
+            </Scribble>
+            <svg
+              viewBox="0 0 60 190"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="absolute -left-12 -top-[118px] hidden h-[190px] w-[60px] text-t-lime lg:block"
+            >
+              <path d="M30 4 C 4 40, 2 120, 44 170" />
+              <path d="M30 166 L46 172 L44 154" />
+            </svg>
+          </div>
+
+          <VoiceIntro className="lg:mt-5" />
         </motion.div>
-
-        <motion.p {...rise(0.1)} className="max-w-2xl text-lg leading-relaxed text-text-secondary md:text-xl">
-          {recruiterHero.pitch}
-        </motion.p>
-
-        <motion.ul {...rise(0.15)} className="grid gap-2.5" aria-label="Highlights">
-          {recruiterHero.proof.map((p) => (
-            <li key={p.text} className="flex items-center gap-3 text-base text-text-primary">
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-t-lime/30 bg-t-lime/10 text-t-lime">
-                <Icon name={p.icon} className="h-4 w-4" />
-              </span>
-              {p.text}
-            </li>
-          ))}
-        </motion.ul>
-
-        <motion.div {...rise(0.2)} className="mt-1 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
-          <button
-            type="button"
-            onClick={() => void downloadResume(undefined, setResumeState)}
-            disabled={resumeState === "downloading"}
-            className="col-span-2 inline-flex items-center justify-center gap-2 rounded-xl bg-t-lime px-5 py-3 text-sm font-semibold text-on-accent shadow-glow transition-transform hover:-translate-y-0.5 disabled:opacity-70"
-          >
-            <Icon name={resumeState === "success" ? "check" : "download"} className="h-4 w-4" />
-            {resumeLabel}
-          </button>
-          <a
-            href={site.whatsappLinks.recruiter}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-strong bg-card px-4 sm:px-5 py-3 text-sm font-semibold text-text-primary transition-colors hover:border-t-emerald/60"
-          >
-            <Icon name="chat" className="h-4 w-4 text-t-emerald" />
-            WhatsApp
-          </a>
-          <a
-            href={site.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-strong bg-card px-4 sm:px-5 py-3 text-sm font-semibold text-text-primary transition-colors hover:border-t-cyan/60"
-          >
-            <Icon name="linkedin" className="h-4 w-4 text-t-cyan" />
-            LinkedIn
-          </a>
-        </motion.div>
-        <motion.p {...rise(0.22)} className="text-xs text-text-muted">
-          Or email{" "}
-          <a href={`mailto:${site.publicEmail}`} className="text-text-secondary underline underline-offset-2 hover:text-text-primary">
-            {site.publicEmail}
-          </a>{" "}
-          · {site.phoneDisplay}
-        </motion.p>
       </div>
 
-      {/* Right: spatial profile card with the voice intro */}
-      <motion.div {...rise(0.12)} className="relative min-w-0 lg:col-span-5" style={{ perspective: 1200 }}>
-        <motion.div
-          onPointerMove={onMove}
-          onPointerLeave={onLeave}
-          style={reduce ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
-          className="relative mx-auto w-full max-w-md"
-        >
-          {/* Back plate for depth */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl border border-border-subtle bg-subtle/80"
-            style={{ transform: "translateZ(-40px)" }}
-          />
-
-          <div className="spatial-card relative rounded-3xl p-5 sm:p-6">
-            <div className="flex items-center gap-4">
-              <img
-                src={site.headshotSrc}
-                alt={`Portrait of ${site.name}`}
-                width={88}
-                height={88}
-                className="h-20 w-20 shrink-0 rounded-2xl object-cover ring-2 ring-t-lime/40 sm:h-[88px] sm:w-[88px]"
-              />
-              <div className="min-w-0">
-                <p className="font-display text-xl font-semibold text-text-primary">{site.name}</p>
-                <p className="text-sm text-text-secondary">Software Engineer I · {site.employer}</p>
-                <p className="mt-1 inline-flex items-center gap-1 text-xs text-text-muted">
-                  <Icon name="pin" className="h-3.5 w-3.5" /> {site.location}
-                </p>
-              </div>
-            </div>
-
-            <VoiceIntro className="mt-5 hidden lg:block" />
-
-            <dl className="mt-5 grid grid-cols-3 gap-2 text-center">
-              {recruiterHero.stats.map((s) => (
-                <div key={s.k} className="rounded-xl border border-border-subtle bg-raised/60 px-2 py-3">
-                  <dd className="font-display text-2xl font-bold text-text-primary">{s.v}</dd>
-                  <dt className="mt-0.5 text-[11px] text-text-muted">{s.k}</dt>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          {/* Handwritten pointer at the voice intro (desktop) */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-52 top-[92px] hidden w-48 flex-col items-end xl:flex"
-            style={{ transform: "translateZ(40px)" }}
-          >
-            <Scribble className="-rotate-6 text-right">Hear me out to know me quickly</Scribble>
-            <Arrow dir="down-right" className="-mr-6 mt-1 h-14 w-20 text-t-amber" />
-          </div>
-
-          {/* Floating badges sit in front of the card */}
-          <a
-            href="#kind-words"
-            className="spatial-badge absolute -bottom-5 -left-3 hidden items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-text-primary sm:-left-8 sm:flex"
-            style={{ transform: "translateZ(60px)" }}
-          >
-            <Icon name="spark" className="h-4 w-4 text-t-lime" />
-            Rated “Above” · 2026 review
-          </a>
-          <a
-            href="#awards"
-            className="spatial-badge absolute -right-2 -top-4 hidden items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-text-primary sm:-right-6 sm:flex"
-            style={{ transform: "translateZ(80px)" }}
-          >
-            <Icon name="award" className="h-4 w-4 text-t-amber" />
-            3 awards at Deloitte
-          </a>
-        </motion.div>
-      </motion.div>
+      {/* Client work strip */}
+      <div className="mt-16 grid gap-6 border-y border-border-strong/70 py-8 md:grid-cols-2 md:items-center">
+        <div>
+          <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-text-muted">Client work</p>
+          <p className="mt-3 text-[17px] text-text-secondary">{hero.clients}</p>
+        </div>
+        <ul className="flex flex-wrap gap-2 md:justify-start" aria-label="Awards">
+          {hero.awards.map((a) => (
+            <li key={a} className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-card px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-text-primary">
+              <Icon name="verified" className="h-3.5 w-3.5 text-t-lime" />
+              {a}
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

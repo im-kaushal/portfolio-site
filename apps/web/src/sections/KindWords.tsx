@@ -1,47 +1,43 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { annualReview, kindWords, type KindWord } from "../content/site";
-import { CardSpotlight } from "../components/ui/CardSpotlight";
+import { annualReview, kindWords } from "../content/site";
 import { Arrow, Scribble } from "../components/Scribble";
+import { SectionTitle } from "./Editorial";
 
-function QuoteBlock({
-  item,
-  onOpenLetter,
-  letterOpen = false,
-}: {
-  item: KindWord;
-  onOpenLetter?: () => void;
-  letterOpen?: boolean;
-}) {
+type Quote = { id: string; text: string; who: string; context: string; letter?: boolean };
+
+/** The two pillar quotes the v5 design features, then the strongest quotes from earlier reviews. */
+const pillarQuotes: Quote[] = [
+  {
+    id: "delivery",
+    text: "During the 9/30 release he showed exceptional accountability and urgency, resolving critical issues under tight timelines. He single-handedly delivered the Coordinator persona on the front end.",
+    who: "Delivery leads",
+    context: "Delivery & process",
+  },
+  {
+    id: "communication",
+    text: "Communicates clearly and proactively, and escalates blockers with actionable context. He coordinates well with Design, Backend, QA, and DevOps.",
+    who: "Delivery leads",
+    context: "Business communication",
+  },
+];
+
+const byId = (id: string) => kindWords.items.find((k) => k.id === id);
+const earlier: Quote[] = [
+  { id: "coordinator-leads", text: byId("coordinator-leads")?.quote ?? "", who: "Himanshu Mahajan & Amit Bhavikatti", context: "Engineering leads · Marriott project" },
+  { id: "citi-overall", text: byId("citi-overall")?.quote ?? "", who: "Delivery leadership", context: "Annual review · Citi engagement" },
+  { id: "spot-award", text: byId("spot-award")?.quote ?? "", who: "Deloitte Spot Award letter", context: "Citi engagement · May 2025", letter: true },
+].filter((q) => q.text);
+
+function Attribution({ who, context }: { who: string; context: string }) {
   return (
-    <CardSpotlight className="p-6 sm:p-8 border-line/70">
-      <div className="flex items-center justify-between text-xs font-mono text-steel">
-        <span className="text-phosphor uppercase tracking-wider font-semibold">{item.source}</span>
-        <span className="rounded bg-ink-3 px-2 py-0.5 text-[10px] text-steel">{item.channel}</span>
+    <footer className="mt-6 flex items-start gap-4">
+      <span className="mt-3 h-px w-6 shrink-0 bg-border-strong" aria-hidden="true" />
+      <div>
+        <p className="text-[16px] font-medium text-text-primary">{who}</p>
+        <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-text-muted">{context}</p>
       </div>
-
-      <blockquote className="mt-4">
-        <p className="text-base sm:text-lg leading-relaxed text-paper/95 italic">
-          &ldquo;{item.quote}&rdquo;
-        </p>
-        <footer className="mt-4 text-xs font-mono text-amber">
-          — {item.source}
-        </footer>
-      </blockquote>
-
-      {item.letterSrc && onOpenLetter ? (
-        <button
-          type="button"
-          onClick={onOpenLetter}
-          className="mt-6 inline-flex items-center gap-1.5 rounded-lg border border-amber/40 bg-amber/10 px-3.5 py-2 text-xs font-medium text-amber hover:bg-amber hover:text-on-accent transition-all font-mono"
-          aria-haspopup="dialog"
-          aria-expanded={letterOpen}
-        >
-          <span>View Official Spot Award Letter</span>
-          <span aria-hidden="true">↗</span>
-        </button>
-      ) : null}
-    </CardSpotlight>
+    </footer>
   );
 }
 
@@ -49,12 +45,7 @@ export function KindWords() {
   const reduce = useReducedMotion();
   const [letterOpen, setLetterOpen] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
-
-  const featured = kindWords.items.filter(
-    (item) => item.variant !== "highlight" && !item.letterSrc,
-  );
-  const highlights = kindWords.items.filter((item) => item.variant === "highlight");
-  const spot = kindWords.items.find((item) => item.letterSrc);
+  const spot = byId("spot-award");
 
   useEffect(() => {
     if (!letterOpen) return;
@@ -70,159 +61,85 @@ export function KindWords() {
     };
   }, [letterOpen]);
 
+  const reveal = (i: number) =>
+    reduce
+      ? {}
+      : { initial: { opacity: 0, y: 12 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-40px" }, transition: { duration: 0.4, delay: i * 0.05 } };
+
   return (
-    <section id="kind-words" className="relative mx-auto w-full max-w-shell scroll-mt-24 px-4 py-10 md:px-12 md:py-14">
-      {/* Header */}
-      <div className="flex flex-col max-w-2xl">
-        <span className="section-label">
-            03. What people say
-          </span>
-        <h2 className="mt-2 font-display text-headline-lg-mobile text-text-primary md:text-headline-lg">
-          Kind words from leads & stakeholders
-        </h2>
-        <p className="mt-3 text-sm leading-relaxed text-text-muted md:text-base">
-          {kindWords.intro}
-        </p>
-      </div>
+    <section id="kind-words" aria-labelledby="words-title" className="mx-auto w-full max-w-page scroll-mt-24 border-t border-border-strong/70 px-6 py-20 md:px-12 md:py-24">
+      <SectionTitle
+        index="03"
+        eyebrow="Testimonials"
+        title="Kind words"
+        id="words-title"
+        aside={
+          <>
+            <span className="rounded-full border border-border-strong bg-card px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-text-secondary">
+              Rated {annualReview.overall} · 2026 annual review
+            </span>
+            <span className="flex items-center gap-1" aria-hidden="true">
+              <Arrow dir="down-left" className="hidden h-6 w-10 -rotate-[25deg] text-t-lime sm:block" />
+              <Scribble className="-rotate-3">their words, not mine</Scribble>
+            </span>
+          </>
+        }
+      />
 
-      {/* 2026 annual review: overall verdict up front, one card per pillar */}
-      <motion.div
-        initial={reduce ? false : { opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.4 }}
-        className="spatial-card mt-10 rounded-3xl p-6 sm:p-8"
-      >
-        <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
-          <div className="max-w-3xl">
-            <p className="text-xs font-medium uppercase tracking-wide text-text-muted">
-              {annualReview.title} · {annualReview.context}
-            </p>
-            <blockquote className="mt-3">
-              <p className="font-display text-xl leading-snug text-text-primary sm:text-2xl">
-                <span aria-hidden="true" className="mr-1 font-display text-4xl leading-none text-t-lime align-[-0.35em]">&ldquo;</span>
-                {annualReview.summary}
-              </p>
-              <footer className="mt-3 text-sm text-text-secondary">{annualReview.summarySource}</footer>
-            </blockquote>
-          </div>
-          <div className="relative shrink-0 rounded-2xl border border-t-lime/40 bg-t-lime/10 px-5 py-4 text-center">
-            <div aria-hidden="true" className="pointer-events-none absolute -top-12 right-full mr-2 hidden items-end md:flex">
-              <Scribble className="-rotate-3 whitespace-nowrap">their words, not mine</Scribble>
-              <Arrow dir="down-right" className="h-10 w-14 translate-y-6 text-t-amber" />
-            </div>
-            <p className="text-[11px] font-medium uppercase tracking-wide text-text-muted">Overall rating</p>
-            <p className="mt-1 font-display text-3xl font-bold text-t-lime">{annualReview.overall}</p>
-            <p className="text-xs text-text-secondary">expectations</p>
-          </div>
-        </div>
+      <motion.blockquote {...reveal(0)} className="card-elevation mt-12 p-8 md:p-12">
+        <p className="font-display text-[30px] leading-[1.15] text-text-primary md:text-[44px]">&ldquo;{annualReview.summary}&rdquo;</p>
+        <Attribution who="Manager assessment" context="2026 annual review" />
+      </motion.blockquote>
 
-        <ul className="mt-7 grid gap-4 md:grid-cols-2">
-          {annualReview.pillars.map((p) => (
-            <li key={p.id} className="rounded-2xl border border-border-subtle bg-raised/50 p-5">
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="text-sm font-semibold text-text-primary">{p.label}</h3>
-                <span className="rounded-full border border-t-emerald/40 bg-t-emerald/10 px-2.5 py-0.5 text-[11px] font-semibold text-t-emerald">
-                  {p.rating}
-                </span>
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-text-secondary">&ldquo;{p.quote}&rdquo;</p>
-            </li>
-          ))}
-        </ul>
-      </motion.div>
-
-      {/* Featured Testimonials */}
-      <div className="mt-10 space-y-6">
-        {featured.map((item) => (
-          <motion.div
-            key={item.id}
-            initial={reduce ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.4 }}
-          >
-            <QuoteBlock item={item} />
-          </motion.div>
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
+        {pillarQuotes.map((q, i) => (
+          <motion.blockquote key={q.id} {...reveal(i + 1)} className="card-elevation p-8">
+            <p className="font-display text-[26px] leading-[1.2] text-text-primary md:text-[30px]">&ldquo;{q.text}&rdquo;</p>
+            <Attribution who={q.who} context={q.context} />
+          </motion.blockquote>
         ))}
-
-        {spot ? (
-          <motion.div
-            key={spot.id}
-            initial={reduce ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.4 }}
-          >
-            <QuoteBlock
-              item={spot}
-              onOpenLetter={() => setLetterOpen(true)}
-              letterOpen={letterOpen}
-            />
-          </motion.div>
-        ) : null}
       </div>
 
-      {/* Highlights Grid (Enterprise Client & Team Reviews) */}
-      {highlights.length > 0 && (
-        <div className="mt-12">
-          <h3 className="text-xs font-bold font-mono text-phosphor uppercase tracking-wider">
-            Enterprise Client & Stakeholder Execution Reviews
-          </h3>
-          <div className="mt-4 grid gap-4 md:grid-cols-3">
-            {highlights.map((item) => (
-              <CardSpotlight
-                key={item.id}
-                className="p-5 flex flex-col justify-between border-line/60"
-              >
-                <div>
-                  <div className="flex items-center justify-between text-[11px] font-mono text-steel">
-                    <span className="text-phosphor font-medium">{item.source}</span>
-                    <span>{item.channel}</span>
-                  </div>
-                  <blockquote className="mt-3">
-                    <p className="text-xs sm:text-sm text-steel leading-relaxed">
-                      &ldquo;{item.quote}&rdquo;
-                    </p>
-                  </blockquote>
-                </div>
-              </CardSpotlight>
-            ))}
-          </div>
-        </div>
-      )}
+      <h3 className="mt-14 font-mono text-[12px] uppercase tracking-[0.12em] text-text-muted">Earlier reviews</h3>
+      <div className="mt-5 grid gap-6 md:grid-cols-3">
+        {earlier.map((q, i) => (
+          <motion.blockquote key={q.id} {...reveal(i)} className="card-elevation flex flex-col p-7">
+            <p className="text-[16px] leading-relaxed text-text-secondary">&ldquo;{q.text}&rdquo;</p>
+            <div className="mt-auto">
+              <Attribution who={q.who} context={q.context} />
+              {q.letter && spot?.letterSrc && (
+                <button
+                  type="button"
+                  onClick={() => setLetterOpen(true)}
+                  aria-haspopup="dialog"
+                  className="mt-5 text-sm font-medium text-t-lime hover:underline"
+                >
+                  View the award letter →
+                </button>
+              )}
+            </div>
+          </motion.blockquote>
+        ))}
+      </div>
 
-      {/* Testimonial Letter Modal with Backdrop Blur */}
       {letterOpen && spot?.letterSrc && (
         <div
           ref={dialogRef}
           tabIndex={-1}
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md outline-none"
           role="dialog"
           aria-modal="true"
-          aria-label={spot.letterAlt ?? "Deloitte Spot Award Letter"}
+          aria-label={spot.letterAlt ?? "Deloitte Spot Award letter"}
           onClick={() => setLetterOpen(false)}
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-4 outline-none backdrop-blur-sm"
         >
-          <div className="relative max-h-[90vh] max-w-2xl overflow-hidden rounded-2xl bg-ink-2 shadow-2xl p-4 border border-line">
-            <div className="flex items-center justify-between pb-3 border-b border-line/60">
-              <span className="font-mono text-xs text-amber font-semibold">
-                Official Recognition · Deloitte Spot Award
-              </span>
-              <button
-                type="button"
-                onClick={() => setLetterOpen(false)}
-                className="rounded-full bg-black/60 p-1.5 text-white hover:bg-black transition-colors"
-                aria-label="Close modal"
-              >
+          <div className="card-elevation relative max-h-[90vh] max-w-2xl overflow-hidden p-4">
+            <div className="flex items-center justify-between border-b border-border-subtle pb-3">
+              <span className="font-mono text-xs uppercase tracking-[0.12em] text-text-secondary">Deloitte Spot Award letter</span>
+              <button type="button" onClick={() => setLetterOpen(false)} className="rounded-full px-2 text-text-secondary hover:text-text-primary" aria-label="Close">
                 ✕
               </button>
             </div>
-            <img
-              src={spot.letterSrc}
-              alt={spot.letterAlt}
-              className="mt-3 max-h-[80vh] w-full object-contain rounded-xl"
-              onClick={(e) => e.stopPropagation()}
-            />
+            <img src={spot.letterSrc} alt={spot.letterAlt} className="mt-3 max-h-[78vh] w-full rounded-lg object-contain" onClick={(e) => e.stopPropagation()} />
           </div>
         </div>
       )}

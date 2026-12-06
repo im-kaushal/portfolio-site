@@ -43,6 +43,12 @@ const paths: Record<string, string> = {
   shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
   mail: "M4 6h16v12H4zM4 7l8 6 8-6",
   waveform: "M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2",
+  clock: "M12 3a9 9 0 110 18 9 9 0 010-18zM12 7v5l3 2",
+  grad: "M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6",
+  building: "M4 21V4h11v17M15 9h5v12M8 8h3M8 12h3M8 16h3M3 21h18",
+  verified: "M12 3l2.4 1.8 3-.2.9 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.9 2.9-3-.2L12 21l-2.4-1.8-3 .2-.9-2.9L3.3 14.7l1-2.8-1-2.8 2.4-1.8.9-2.9 3 .2zM8.5 12l2.5 2.5 4.5-5",
+  sparkles: "M12 4l1.5 4.5L18 10l-4.5 1.5L12 16l-1.5-4.5L6 10l4.5-1.5zM19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z",
+  id: "M4 6h16v13H4zM9 3v3M15 3v3M8 11h3M8 15h8M14 10a1.5 1.5 0 110 3 1.5 1.5 0 010-3z",
 };
 
 export type IconName = keyof typeof paths;

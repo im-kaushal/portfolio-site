@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
 import { nav, site } from "../content/site";
 import { CommandPalette } from "./CommandPalette";
 import { SkipLink } from "./SkipLink";
@@ -13,7 +12,6 @@ function openCommandPalette() {
 }
 
 export function Layout() {
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("overview");
   const location = useLocation();
@@ -51,37 +49,27 @@ export function Layout() {
     return () => observers.forEach((o) => o.disconnect());
   }, [location.pathname]);
 
-  useEffect(() => setMobileNavOpen(false), [location.pathname, location.hash]);
 
   const isActive = (item: (typeof nav)[number]) =>
     item.href.startsWith("/#") ? location.pathname === "/" && activeSection === item.id : location.pathname.startsWith(item.href);
 
-  return (
-    <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden">
-      {/* Fixed workstation grid + phosphor back-glow */}
-      <div className="pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
-        <div className="absolute inset-0 grid-bg" />
-        <div className="absolute inset-0 ambient-glow" />
-      </div>
+  const isHome = location.pathname === "/";
 
+  return (
+    <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-canvas">
       <SkipLink />
 
       <header
-        className={`sticky top-0 z-40 w-full border-b transition-colors duration-200 ${
-          scrolled ? "border-border-subtle bg-canvas/85 backdrop-blur-xl" : "border-border-subtle/60 bg-canvas/60 backdrop-blur-md"
+        className={`sticky top-0 z-40 w-full backdrop-blur-md transition-shadow duration-200 ${
+          scrolled ? "bg-canvas/95 shadow-[0_1px_3px_rgba(20,22,26,0.06)]" : "bg-canvas/90"
         }`}
       >
-        <div className="mx-auto flex h-16 w-full max-w-shell items-center justify-between gap-4 px-4 md:px-6">
-          {/* Identity */}
-          <div className="flex min-w-0 items-center gap-3">
-            <Link to="/" className="group flex shrink-0 items-center gap-2.5 font-display text-base font-semibold text-text-primary" aria-label={`${site.name}, home`}>
-              <span className="h-2.5 w-2.5 rounded-full bg-t-lime shadow-glow-sm" />
-              {site.name}
-            </Link>
-          </div>
+        <div className="mx-auto flex w-full max-w-page items-center justify-between gap-4 px-6 py-4 md:px-12">
+          <Link to="/" className="text-xl font-bold tracking-tight text-text-primary sm:text-[22px]" aria-label={`${site.name}, home`}>
+            {site.name}
+          </Link>
 
-          {/* Desktop tabs */}
-          <nav aria-label="Primary" className="hidden h-full items-stretch lg:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
             {nav.map((item) => {
               const on = isActive(item);
               return (
@@ -90,130 +78,40 @@ export function Layout() {
                   to={item.href}
                   onClick={() => item.href.startsWith("/#") && setActiveSection(item.id)}
                   aria-current={on ? "page" : undefined}
-                  className={`relative flex items-center px-3 font-display text-[15px] transition-colors xl:px-4 ${
-                    on ? "text-text-primary" : "text-text-muted hover:text-text-primary"
-                  }`}
+                  className={`text-[15px] transition-colors ${on ? "text-text-primary" : "text-text-secondary hover:text-text-primary"}`}
                 >
                   {item.label}
-                  {on && (
-                    <motion.span
-                      layoutId="nav-underline"
-                      className="absolute inset-x-3 bottom-0 h-0.5 bg-t-lime xl:inset-x-4"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    />
-                  )}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Actions */}
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={openCommandPalette}
-              className="hidden h-9 items-center gap-2 rounded border border-border-subtle bg-card px-2.5 text-text-muted transition-colors hover:border-border-strong hover:text-text-primary md:inline-flex"
-              title="Command palette (⌘K)"
-            >
-              <Icon name="search" className="h-4 w-4" />
-              <kbd className="font-mono text-[10px]">⌘K</kbd>
-            </button>
-            <ThemeToggle />
+          <div className="flex shrink-0 items-center gap-2.5">
             <button
               type="button"
               onClick={() => downloadResume("Kaushal_Kumar_Resume.pdf")}
-              className="hidden h-9 items-center gap-2 rounded border border-border-strong bg-card px-3 text-sm font-medium text-text-primary transition-colors hover:border-t-lime/50 sm:inline-flex"
+              className="inline-flex items-center justify-center rounded-lg border border-border-strong bg-card px-4 py-2 text-sm font-medium text-text-primary transition-colors hover:border-t-lime/50"
             >
-              <Icon name="download" className="h-4 w-4" /> Resume
+              Resume
             </button>
-            <Link
-              to="/#contact"
-              className="hidden h-9 items-center gap-2 rounded bg-t-lime px-3 text-sm font-semibold text-on-accent shadow-glow transition-transform hover:-translate-y-px md:inline-flex"
+            <a
+              href={`mailto:${site.publicEmail}`}
+              className="inline-flex items-center justify-center rounded-lg bg-t-lime px-4 py-2 text-sm font-medium text-on-accent transition-colors hover:bg-amber-dim"
             >
-              <Icon name="send" className="h-4 w-4" /> Contact me
-            </Link>
-            <button
-              type="button"
-              aria-expanded={mobileNavOpen}
-              aria-controls="mobile-navigation"
-              aria-label={mobileNavOpen ? "Close menu" : "Open menu"}
-              onClick={() => setMobileNavOpen((o) => !o)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded border border-border-subtle bg-card text-text-secondary lg:hidden"
+              Email me
+            </a>
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-strong bg-card text-text-secondary transition-colors hover:text-t-lime"
             >
-              <Icon name={mobileNavOpen ? "close" : "menu"} className="h-4 w-4" />
-            </button>
+              <Icon name="linkedin" className="h-4 w-4" />
+            </a>
           </div>
         </div>
-
       </header>
-
-      <AnimatePresence>
-        {mobileNavOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMobileNavOpen(false)}
-              className="fixed inset-0 z-30 bg-canvas/70 backdrop-blur-sm lg:hidden"
-              aria-hidden="true"
-            />
-            <motion.nav
-              id="mobile-navigation"
-              aria-label="Mobile"
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.18 }}
-              className="fixed inset-x-0 top-[101px] z-40 border-b border-border-strong bg-subtle px-4 py-4 lg:hidden"
-            >
-              <ul className="mx-auto max-w-lg space-y-1 font-mono text-sm">
-                {nav.map((item, i) => {
-                  const on = isActive(item);
-                  return (
-                    <li key={item.id}>
-                      <Link
-                        to={item.href}
-                        onClick={() => setMobileNavOpen(false)}
-                        className={`flex items-center justify-between rounded border px-3 py-2.5 ${
-                          on ? "border-t-lime/40 bg-t-lime/5 text-t-lime" : "border-transparent text-text-secondary hover:bg-card"
-                        }`}
-                      >
-                        <span>
-                          <span className="text-text-muted">{String(i + 1).padStart(2, "0")}.</span> {item.label}
-                        </span>
-                        <span aria-hidden="true">→</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-              <div className="mx-auto mt-4 grid max-w-lg grid-cols-2 gap-2 border-t border-border-subtle pt-4 font-mono text-xs">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileNavOpen(false);
-                    void downloadResume("Kaushal_Kumar_Resume.pdf");
-                  }}
-                  className="flex items-center justify-center gap-2 rounded bg-t-lime px-3 py-2.5 font-bold text-on-accent"
-                >
-                  <Icon name="download" className="h-4 w-4" /> Resume
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileNavOpen(false);
-                    openCommandPalette();
-                  }}
-                  className="flex items-center justify-center gap-2 rounded border border-border-strong bg-card px-3 py-2.5 text-text-secondary"
-                >
-                  <Icon name="search" className="h-4 w-4" /> Search ⌘K
-                </button>
-              </div>
-            </motion.nav>
-          </>
-        )}
-      </AnimatePresence>
 
       <CommandPalette />
 
@@ -221,32 +119,22 @@ export function Layout() {
         <Outlet />
       </main>
 
-      <footer className="mt-10 border-t border-border-subtle bg-subtle/80">
-        <div className="mx-auto flex w-full max-w-shell flex-col gap-4 px-4 py-6 font-mono text-xs md:flex-row md:items-center md:justify-between md:px-6">
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-text-muted">
-            <span className="flex items-center gap-1.5 font-semibold text-t-lime">
-              <span className="h-2 w-2 rounded-full bg-t-lime" /> PROD_OK
-            </span>
-            <span>
-              © {new Date().getFullYear()} {site.name} (SDE-1, {site.employer}). Bengaluru, UTC+5:30.
-            </span>
+      <footer className={`${isHome ? "" : "mt-16"} bg-[#30312E] text-white/75`}>
+        <div className="mx-auto flex w-full max-w-page flex-col gap-4 border-t border-white/10 px-6 py-8 text-[15px] md:flex-row md:items-center md:justify-between md:px-12">
+          <p>
+            © {new Date().getFullYear()} {site.name} · Bengaluru, India
           </p>
-          <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-text-secondary">
-            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-text-primary">
-              LinkedIn
-            </a>
-            <a href={site.github} target="_blank" rel="noopener noreferrer" className="hover:text-text-primary">
-              GitHub
-            </a>
-            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-text-primary">
-              WhatsApp
-            </a>
-            <Link to="/blog" className="hover:text-text-primary">
+          <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link to="/blog" className="hover:text-white">
               Blog
             </Link>
-            <Link to="/#overview" className="text-t-lime hover:underline">
-              Terminal CLI
-            </Link>
+            <a href={site.github} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+              GitHub
+            </a>
+            <button type="button" onClick={openCommandPalette} className="hover:text-white">
+              Search
+            </button>
+            <ThemeToggle className="!border-white/25 !bg-transparent" />
           </nav>
         </div>
       </footer>

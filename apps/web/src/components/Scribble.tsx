@@ -24,5 +24,5 @@ export function Arrow({ dir = "down-right", className = "" }: { dir?: ArrowDir; 
 }
 
 export function Scribble({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <span className={`font-hand text-[26px] font-bold leading-none text-t-amber ${className}`}>{children}</span>;
+  return <span className={`font-hand text-[26px] font-semibold leading-none text-t-lime ${className}`}>{children}</span>;
 }

@@ -48,12 +48,10 @@ export const site = {
 } as const;
 
 export const nav = [
-  { id: "overview", label: "Overview", href: "/#overview" },
+  { id: "snapshot", label: "Work", href: "/#snapshot" },
   { id: "impact", label: "Impact", href: "/#impact" },
-  { id: "kind-words", label: "Reviews", href: "/#kind-words" },
+  { id: "kind-words", label: "Kind words", href: "/#kind-words" },
   { id: "experience", label: "Experience", href: "/#experience" },
-  { id: "stack", label: "Skills", href: "/#stack" },
-  { id: "blog", label: "Blog", href: "/blog" },
   { id: "contact", label: "Contact", href: "/#contact" },
 ] as const;
 

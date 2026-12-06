@@ -10,7 +10,7 @@ function fmt(seconds: number) {
 }
 
 /** Static bar heights so the waveform looks like speech, not a sine wave. */
-const BARS = [30, 55, 42, 70, 48, 85, 60, 38, 66, 92, 58, 44, 74, 50, 36, 62, 80, 46, 68, 40, 56, 88, 52, 34, 64, 76, 45, 58];
+const BARS = [40, 70, 55, 90, 45, 75, 60, 95, 50, 72, 58, 88, 42, 66, 80, 52, 70, 46, 62, 85, 48, 76];
 
 /**
  * Voice intro player. Plays Kaushal's own recording (public/greeting.mp3).
@@ -68,61 +68,59 @@ export function VoiceIntro({ className = "" }: { className?: string }) {
 
   if (failed) return null;
 
+  const shown = playing || time > 0 ? fmt(time) : duration ? fmt(duration) : voiceIntro.fallbackDuration;
+
   return (
-    <div
-      className={`voice-intro relative overflow-hidden rounded-2xl border p-3 transition-colors sm:p-4 ${
-        playing ? "border-t-lime/50 bg-t-lime/[0.06]" : "border-border-strong bg-raised/70"
-      } ${className}`}
-    >
+    <div className={`card-elevation p-6 sm:p-8 ${className}`}>
       <audio ref={audioRef} src={voiceIntro.src} preload="metadata" />
-      <div className="flex items-center gap-3 sm:gap-4">
+      <div className="flex items-center gap-5">
         <button
           type="button"
           onClick={toggle}
           aria-label={playing ? "Pause voice intro" : "Play voice intro from Kaushal"}
-          className={`relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-t-lime text-on-accent transition-transform hover:scale-105 active:scale-95 ${
+          className={`grid h-16 w-16 shrink-0 place-items-center rounded-full bg-t-lime text-on-accent transition-transform hover:scale-105 active:scale-95 ${
             playing ? "" : "voice-pulse"
           }`}
         >
-          <Icon name={playing ? "pause" : "play"} className="h-5 w-5" strokeWidth={2.5} fill={playing ? "none" : "currentColor"} />
+          <Icon name={playing ? "pause" : "play"} className="h-6 w-6" strokeWidth={2.5} fill={playing ? "none" : "currentColor"} />
         </button>
+        <div className="min-w-0">
+          <p className="font-display text-[28px] leading-tight text-text-primary sm:text-[32px]">{voiceIntro.title}</p>
+          <p className="mt-1 text-[15px] text-text-secondary">{voiceIntro.hint}</p>
+        </div>
+      </div>
 
-        <div className="min-w-0 flex-1">
-          <div className="flex items-baseline justify-between gap-2">
-            <p className="truncate text-sm font-semibold text-text-primary">{voiceIntro.label}</p>
-            <span className="shrink-0 font-mono text-[11px] tabular-nums text-text-muted">
-              {playing || time > 0 ? fmt(time) : duration ? fmt(duration) : voiceIntro.fallbackDuration}
-            </span>
+      {/* Waveform doubles as the progress bar; the range input on top makes it seekable. */}
+      <div className="mt-6 rounded-xl border border-border-strong/70 bg-raised/60 px-4 pb-3 pt-4">
+        <div className="relative h-10">
+          <div className="flex h-full items-center gap-[6px]" aria-hidden="true">
+            {BARS.map((h, i) => {
+              const filled = i / BARS.length < progress;
+              return (
+                <span
+                  key={i}
+                  className={`w-[5px] shrink-0 rounded-full transition-colors bg-t-lime ${
+                    playing ? "voice-bar" : ""
+                  }`}
+                  style={{ height: `${h}%`, opacity: filled || playing ? 1 : 0.35 + (i % 3) * 0.25, animationDelay: `${(i % 7) * 90}ms` }}
+                />
+              );
+            })}
           </div>
-
-          {/* Waveform doubles as the progress bar; the range input on top makes it seekable. */}
-          <div className="relative mt-2 h-7">
-            <div className="flex h-full items-center gap-[3px]" aria-hidden="true">
-              {BARS.map((h, i) => {
-                const filled = i / BARS.length < progress;
-                return (
-                  <span
-                    key={i}
-                    className={`w-full rounded-full transition-colors ${filled ? "bg-t-lime" : "bg-text-muted/35"} ${
-                      playing ? "voice-bar" : ""
-                    }`}
-                    style={{ height: `${h}%`, animationDelay: `${(i % 7) * 90}ms` }}
-                  />
-                );
-              })}
-            </div>
-            <input
-              type="range"
-              min={0}
-              max={1000}
-              value={Math.round(progress * 1000)}
-              onChange={seek}
-              aria-label="Seek voice intro"
-              aria-valuetext={`${fmt(time)} of ${fmt(duration)}`}
-              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
-            />
-          </div>
-          <p className="mt-1 text-[11px] text-text-muted">{voiceIntro.hint}</p>
+          <input
+            type="range"
+            min={0}
+            max={1000}
+            value={Math.round(progress * 1000)}
+            onChange={seek}
+            aria-label="Seek voice intro"
+            aria-valuetext={`${fmt(time)} of ${fmt(duration)}`}
+            className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+          />
+        </div>
+        <div className="mt-2 flex justify-between font-mono text-[11px] uppercase tracking-[0.12em] text-text-muted">
+          <span>Voice intro</span>
+          <span className="tabular-nums">{shown}</span>
         </div>
       </div>
     </div>
