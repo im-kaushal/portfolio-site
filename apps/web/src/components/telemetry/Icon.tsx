@@ -34,6 +34,15 @@ const paths: Record<string, string> = {
   arrow: "M5 12h14M13 6l6 6-6 6",
   sun: "M12 8a4 4 0 110 8 4 4 0 010-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
   moon: "M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z",
+  play: "M8 5l11 7-11 7z",
+  pause: "M8 5v14M16 5v14",
+  award: "M12 3a6 6 0 110 12 6 6 0 010-12zM8.5 14l-1.5 7 5-3 5 3-1.5-7",
+  briefcase: "M4 8h16v12H4zM9 8V5h6v3M4 13h16",
+  quote: "M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6",
+  bolt: "M13 3L5 14h6l-1 7 8-11h-6z",
+  shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
+  mail: "M4 6h16v12H4zM4 7l8 6 8-6",
+  waveform: "M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2",
 };
 
 export type IconName = keyof typeof paths;

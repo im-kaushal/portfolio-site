@@ -25,7 +25,7 @@ export function Awards() {
       {/* Header */}
       <div className="flex flex-col max-w-2xl">
         <span className="section-label">
-            06. Honors & Validation
+            05. Honors & Validation
           </span>
         <h2 className="mt-2 font-display text-headline-lg-mobile text-text-primary md:text-headline-lg">
           Awards & Certifications

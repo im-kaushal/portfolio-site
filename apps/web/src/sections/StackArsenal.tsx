@@ -9,7 +9,7 @@ export function StackArsenal() {
     <section id="stack" aria-labelledby="stack-title" className="mx-auto w-full max-w-shell scroll-mt-24 px-4 py-10 md:px-12 md:py-14">
       <SectionHeader
         id="stack-title"
-        index="04"
+        index="07"
         label="System primitives"
         title="Production Stack Arsenal"
         description="Battle-tested libraries, client engines, state management and quality frameworks I've used in mission-critical apps."

@@ -18,7 +18,7 @@ export const engineer: Engineer = {
   identity: {
     handle: "im-kaushal",
     fullName: "${site.name}",
-    role: "Frontend Software Engineer (SDE II)",
+    role: "Frontend Software Engineer (SDE-1)",
     experienceYears: 3.5,
     location: "Bengaluru, India",
     focus: "Frontend, Mobile & Full-Stack",
@@ -299,7 +299,7 @@ export function WorkspaceInspector() {
     <section id="architecture" aria-labelledby="inspector-title" className="mx-auto w-full max-w-shell scroll-mt-24 px-4 py-10 md:px-12 md:py-14">
       <SectionHeader
         id="inspector-title"
-        index="03"
+        index="06"
         label="Workspace inspector"
         title="Code Editor & Enterprise Architecture Flow"
         description="Typed definitions of how I work on the left, with tab switching and one-click copy. The client data plane I build for on the right."

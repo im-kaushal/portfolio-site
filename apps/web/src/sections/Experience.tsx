@@ -97,7 +97,7 @@ export function Experience() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <ScrollReveal className="max-w-2xl">
           <span className="section-label">
-            05. Career Progression
+            04. Career Progression
           </span>
           <h2 className="mt-2 font-display text-headline-lg-mobile text-text-primary md:text-headline-lg">
             Professional Experience

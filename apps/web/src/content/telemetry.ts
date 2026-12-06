@@ -43,7 +43,7 @@ export const heroTelemetry = {
   headlineLead: "Architecting",
   headlineAccent: "zero-latency",
   headlineTail: ", resilient client systems at Tier-1 enterprise scale.",
-  lead: `${site.name}, Frontend Software Engineer (SDE II) at ${site.employer}. I build React, Angular and React Native products for banking and hospitality enterprises, with a focus on Core Web Vitals, virtualized data grids and tested, accessible UI.`,
+  lead: `${site.name}, Frontend Software Engineer (SDE-1) at ${site.employer}. I build React, Angular and React Native products for banking and hospitality enterprises, with a focus on Core Web Vitals, virtualized data grids and tested, accessible UI.`,
 };
 
 export const heroMetrics: { label: string; value: string; note: string; tone: Tone }[] = [

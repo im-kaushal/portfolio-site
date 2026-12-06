@@ -23,7 +23,7 @@ function bootEntry(): Entry {
           <TickBadge />
         </div>
         <div className="text-text-muted">
-          engineer.service: {site.name} (SDE II, {site.employer}) loaded.
+          engineer.service: {site.name} (SDE-1, {site.employer}) loaded.
         </div>
         <div className="text-text-secondary">
           Type <span className="text-t-lime">help</span> or tap a command chip above to inspect the record.
@@ -240,7 +240,7 @@ export function TerminalRunner() {
           <Block>
             <div className="grid grid-cols-[auto_1fr] gap-x-3 text-text-secondary">
               <span className="text-t-lime">user</span><span>im-kaushal@kausal.in</span>
-              <span className="text-t-lime">role</span><span>Frontend Software Engineer (SDE II)</span>
+              <span className="text-t-lime">role</span><span>Frontend Software Engineer (SDE-1)</span>
               <span className="text-t-lime">uptime</span><span>{site.years} years in production</span>
               <span className="text-t-lime">runtime</span><span>React · Angular · React Native · TypeScript</span>
               <span className="text-t-lime">certs</span><span>AWS DVA · Claude CCA-F / CCDV-F</span>

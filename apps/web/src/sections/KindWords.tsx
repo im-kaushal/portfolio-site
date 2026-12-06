@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { kindWords, type KindWord } from "../content/site";
+import { annualReview, kindWords, type KindWord } from "../content/site";
 import { CardSpotlight } from "../components/ui/CardSpotlight";
 
 function QuoteBlock({
@@ -74,15 +74,58 @@ export function KindWords() {
       {/* Header */}
       <div className="flex flex-col max-w-2xl">
         <span className="section-label">
-            07. Leadership Endorsements
+            03. What people say
           </span>
         <h2 className="mt-2 font-display text-headline-lg-mobile text-text-primary md:text-headline-lg">
-          Kind Words & Feedback
+          Kind words from leads & stakeholders
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-text-muted md:text-base">
           {kindWords.intro}
         </p>
       </div>
+
+      {/* 2026 annual review: overall verdict up front, one card per pillar */}
+      <motion.div
+        initial={reduce ? false : { opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.4 }}
+        className="spatial-card mt-10 rounded-3xl p-6 sm:p-8"
+      >
+        <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+          <div className="max-w-3xl">
+            <p className="text-xs font-medium uppercase tracking-wide text-text-muted">
+              {annualReview.title} · {annualReview.context}
+            </p>
+            <blockquote className="mt-3">
+              <p className="font-display text-xl leading-snug text-text-primary sm:text-2xl">
+                <span aria-hidden="true" className="mr-1 font-display text-4xl leading-none text-t-lime align-[-0.35em]">&ldquo;</span>
+                {annualReview.summary}
+              </p>
+              <footer className="mt-3 text-sm text-text-secondary">{annualReview.summarySource}</footer>
+            </blockquote>
+          </div>
+          <div className="shrink-0 rounded-2xl border border-t-lime/40 bg-t-lime/10 px-5 py-4 text-center">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-text-muted">Overall rating</p>
+            <p className="mt-1 font-display text-3xl font-bold text-t-lime">{annualReview.overall}</p>
+            <p className="text-xs text-text-secondary">expectations</p>
+          </div>
+        </div>
+
+        <ul className="mt-7 grid gap-4 md:grid-cols-2">
+          {annualReview.pillars.map((p) => (
+            <li key={p.id} className="rounded-2xl border border-border-subtle bg-raised/50 p-5">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="text-sm font-semibold text-text-primary">{p.label}</h3>
+                <span className="rounded-full border border-t-emerald/40 bg-t-emerald/10 px-2.5 py-0.5 text-[11px] font-semibold text-t-emerald">
+                  {p.rating}
+                </span>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-text-secondary">&ldquo;{p.quote}&rdquo;</p>
+            </li>
+          ))}
+        </ul>
+      </motion.div>
 
       {/* Featured Testimonials */}
       <div className="mt-10 space-y-6">

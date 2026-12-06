@@ -72,18 +72,12 @@ export function Layout() {
         }`}
       >
         <div className="mx-auto flex h-16 w-full max-w-shell items-center justify-between gap-4 px-4 md:px-6">
-          {/* Prompt identity */}
+          {/* Identity */}
           <div className="flex min-w-0 items-center gap-3">
-            <Link to="/" className="group flex shrink-0 items-center gap-2 font-mono text-sm font-semibold text-t-lime" aria-label={`${site.name}, home`}>
+            <Link to="/" className="group flex shrink-0 items-center gap-2.5 font-display text-base font-semibold text-text-primary" aria-label={`${site.name}, home`}>
               <span className="h-2.5 w-2.5 rounded-full bg-t-lime shadow-glow-sm" />
-              <span className="hidden sm:inline">kaushal@hashedin:~#</span>
-              <span className="sm:hidden">kaushal:~#</span>
-              <span className="h-4 w-2 animate-blink bg-t-lime motion-reduce:animate-none" aria-hidden="true" />
+              {site.name}
             </Link>
-            <span className="hidden items-center gap-2 whitespace-nowrap rounded border border-border-subtle bg-card px-2.5 py-1 font-mono text-[11px] xl:inline-flex">
-              <span className="text-t-emerald">systemd</span>
-              <span className="text-text-muted">active (running)</span>
-            </span>
           </div>
 
           {/* Desktop tabs */}
@@ -128,15 +122,15 @@ export function Layout() {
             <button
               type="button"
               onClick={() => downloadResume("Kaushal_Kumar_Resume.pdf")}
-              className="hidden h-9 items-center gap-2 rounded border border-border-strong bg-card px-3 font-mono text-xs text-text-primary transition-colors hover:border-t-lime/50 sm:inline-flex"
+              className="hidden h-9 items-center gap-2 rounded border border-border-strong bg-card px-3 text-sm font-medium text-text-primary transition-colors hover:border-t-lime/50 sm:inline-flex"
             >
-              <Icon name="download" className="h-4 w-4" /> Fetch Resume
+              <Icon name="download" className="h-4 w-4" /> Resume
             </button>
             <Link
               to="/#contact"
-              className="hidden h-9 items-center gap-2 rounded bg-t-lime px-3 font-mono text-xs font-bold uppercase tracking-wide text-on-accent shadow-glow transition-transform hover:-translate-y-px md:inline-flex"
+              className="hidden h-9 items-center gap-2 rounded bg-t-lime px-3 text-sm font-semibold text-on-accent shadow-glow transition-transform hover:-translate-y-px md:inline-flex"
             >
-              <Icon name="send" className="h-4 w-4" /> Execute Ping
+              <Icon name="send" className="h-4 w-4" /> Contact me
             </Link>
             <button
               type="button"
@@ -151,18 +145,6 @@ export function Layout() {
           </div>
         </div>
 
-        {/* Mobile service strip (from the mobile board) */}
-        <div className="flex items-center justify-between border-t border-border-subtle bg-subtle/80 px-4 py-2 font-mono text-[11px] lg:hidden">
-          <span className="flex items-center gap-2 text-text-muted">
-            SERVICE:
-            <span className="inline-flex items-center gap-1.5 rounded border border-t-emerald/30 bg-t-emerald/10 px-2 py-0.5 text-t-emerald">
-              <span className="h-1.5 w-1.5 rounded-full bg-t-emerald" /> active (running)
-            </span>
-          </span>
-          <span className="flex items-center gap-1 text-text-muted">
-            <Icon name="pin" className="h-3.5 w-3.5" /> BLR, IND
-          </span>
-        </div>
       </header>
 
       <AnimatePresence>
@@ -215,7 +197,7 @@ export function Layout() {
                   }}
                   className="flex items-center justify-center gap-2 rounded bg-t-lime px-3 py-2.5 font-bold text-on-accent"
                 >
-                  <Icon name="download" className="h-4 w-4" /> Fetch Resume
+                  <Icon name="download" className="h-4 w-4" /> Resume
                 </button>
                 <button
                   type="button"
@@ -246,7 +228,7 @@ export function Layout() {
               <span className="h-2 w-2 rounded-full bg-t-lime" /> PROD_OK
             </span>
             <span>
-              © {new Date().getFullYear()} {site.name} (SDE II, {site.employer}). Bengaluru, UTC+5:30.
+              © {new Date().getFullYear()} {site.name} (SDE-1, {site.employer}). Bengaluru, UTC+5:30.
             </span>
           </p>
           <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-text-secondary">

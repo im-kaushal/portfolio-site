@@ -97,9 +97,9 @@ export const site = {
 export const nav = [
   { id: "overview", label: "Overview", href: "/#overview" },
   { id: "impact", label: "Impact", href: "/#impact" },
-  { id: "architecture", label: "Inspector", href: "/#architecture" },
-  { id: "stack", label: "Stack", href: "/#stack" },
-  { id: "experience", label: "Timeline", href: "/#experience" },
+  { id: "kind-words", label: "Reviews", href: "/#kind-words" },
+  { id: "experience", label: "Experience", href: "/#experience" },
+  { id: "stack", label: "Skills", href: "/#stack" },
   { id: "blog", label: "Blog", href: "/blog" },
   { id: "contact", label: "Contact", href: "/#contact" },
 ] as const;
@@ -589,7 +589,7 @@ export type KindWord = {
 
 export const kindWords = {
   intro:
-    "Sharing some kind words from my manager and leads that mean a lot to me:",
+    "What managers, delivery leads and client stakeholders said after working with me.",
   items: [
     {
       id: "coordinator-leads",
@@ -651,6 +651,46 @@ export const kindWords = {
         "Deloitte Spot Award letter recognizing Kaushal Kumar for frontend initiative and a backend utility that cut manual testing effort by 60 percent. The award value on the letter is redacted.",
     },
   ] satisfies KindWord[],
+} as const;
+
+/** 2026 annual review (HashedIn by Deloitte), written by delivery leads after the hospitality coordinator release. */
+export const annualReview = {
+  title: "2026 annual review",
+  context: "Manager & delivery-lead feedback · Global hospitality engagement",
+  overall: "Above",
+  summary:
+    "Kaushal is a dependable, high-performing engineer who delivers under pressure and communicates well across teams. He is ready to take on greater scope.",
+  summarySource: "Overall manager assessment",
+  pillars: [
+    {
+      id: "delivery",
+      label: "Delivery & process",
+      rating: "Above",
+      quote:
+        "Consistently delivered features, bug fixes, migrations, and testing across multiple workstreams while sustaining sprint velocity. During the 9/30 release he showed exceptional accountability and urgency, resolving critical issues under tight timelines. He single-handedly delivered the Coordinator persona on the front end.",
+    },
+    {
+      id: "communication",
+      label: "Business communication",
+      rating: "Above",
+      quote:
+        "Communicates clearly and proactively, and escalates blockers with actionable context. He coordinates well with Design, Backend, QA, and DevOps and contributes to stakeholder demos.",
+    },
+    {
+      id: "expertise",
+      label: "Role expertise",
+      rating: "Above",
+      quote:
+        "Shows growing technical depth. He independently resolved performance issues, created reusable component patterns, and advanced test coverage. He picks up new tools quickly and pursues certifications on his own initiative.",
+    },
+    {
+      id: "leadership",
+      label: "Leadership & org contribution",
+      rating: "Meets Above",
+      quote:
+        "Created the team's frontend standards document and contributed to organisation-level talent evaluation while keeping up his delivery commitments. He also completed three certifications.",
+    },
+  ],
 } as const;
 
 export type EducationEntry = {
