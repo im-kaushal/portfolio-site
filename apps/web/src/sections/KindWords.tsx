@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { annualReview, kindWords, type KindWord } from "../content/site";
 import { CardSpotlight } from "../components/ui/CardSpotlight";
+import { Arrow, Scribble } from "../components/Scribble";
 
 function QuoteBlock({
   item,
@@ -105,7 +106,11 @@ export function KindWords() {
               <footer className="mt-3 text-sm text-text-secondary">{annualReview.summarySource}</footer>
             </blockquote>
           </div>
-          <div className="shrink-0 rounded-2xl border border-t-lime/40 bg-t-lime/10 px-5 py-4 text-center">
+          <div className="relative shrink-0 rounded-2xl border border-t-lime/40 bg-t-lime/10 px-5 py-4 text-center">
+            <div aria-hidden="true" className="pointer-events-none absolute -top-12 right-full mr-2 hidden items-end md:flex">
+              <Scribble className="-rotate-3 whitespace-nowrap">their words, not mine</Scribble>
+              <Arrow dir="down-right" className="h-10 w-14 translate-y-6 text-t-amber" />
+            </div>
             <p className="text-[11px] font-medium uppercase tracking-wide text-text-muted">Overall rating</p>
             <p className="mt-1 font-display text-3xl font-bold text-t-lime">{annualReview.overall}</p>
             <p className="text-xs text-text-secondary">expectations</p>

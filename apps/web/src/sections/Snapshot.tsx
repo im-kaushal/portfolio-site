@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { snapshot } from "../content/recruiter";
 import { Icon } from "../components/telemetry/Icon";
+import { Scribble } from "../components/Scribble";
 
 /** "At a glance": six plain-English answers a recruiter checks first. */
 export function Snapshot() {
@@ -11,7 +12,7 @@ export function Snapshot() {
         <h2 id="snapshot-title" className="font-display text-headline-md text-text-primary md:text-headline-lg">
           At a glance
         </h2>
-        <p className="text-sm text-text-muted">The short version, for a quick read.</p>
+        <Scribble className="-rotate-2">the 20-second version</Scribble>
       </div>
 
       <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

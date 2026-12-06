@@ -4,6 +4,7 @@ import { site } from "../content/site";
 import { recruiterHero } from "../content/recruiter";
 import { Icon } from "../components/telemetry/Icon";
 import { VoiceIntro } from "../components/VoiceIntro";
+import { Arrow, Scribble } from "../components/Scribble";
 import { downloadResume } from "../lib/downloadResume";
 
 /**
@@ -72,6 +73,10 @@ export function Hero() {
         </motion.div>
 
         <motion.div {...rise(0.08)} className="lg:hidden">
+          <div className="mb-1 flex items-end gap-1 pl-2" aria-hidden="true">
+            <Scribble className="-rotate-2">Hear me out to know me quickly</Scribble>
+            <Arrow dir="down" className="h-10 w-7 shrink-0 translate-y-3 text-t-amber" />
+          </div>
           <VoiceIntro />
         </motion.div>
 
@@ -171,6 +176,16 @@ export function Hero() {
                 </div>
               ))}
             </dl>
+          </div>
+
+          {/* Handwritten pointer at the voice intro (desktop) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-52 top-[92px] hidden w-48 flex-col items-end xl:flex"
+            style={{ transform: "translateZ(40px)" }}
+          >
+            <Scribble className="-rotate-6 text-right">Hear me out to know me quickly</Scribble>
+            <Arrow dir="down-right" className="-mr-6 mt-1 h-14 w-20 text-t-amber" />
           </div>
 
           {/* Floating badges sit in front of the card */}

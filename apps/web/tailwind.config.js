@@ -51,6 +51,7 @@ export default {
         display: ['"Space Grotesk"', '"Inter"', "system-ui", "sans-serif"],
         serif: ['"Space Grotesk"', '"Inter"', "system-ui", "sans-serif"],
         sans: ['"Inter"', "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", "sans-serif"],
+        hand: ['"Caveat"', '"Segoe Print"', "cursive"],
         mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       fontSize: {
