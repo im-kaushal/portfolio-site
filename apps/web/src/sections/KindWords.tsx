@@ -1,33 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { annualReview, kindWords } from "../content/site";
+import { annualReview, kindWords, type KindWord } from "../content/site";
 import { Arrow, Scribble } from "../components/Scribble";
 import { SectionTitle } from "./Editorial";
 
-type Quote = { id: string; text: string; who: string; context: string; letter?: boolean };
+const items: readonly KindWord[] = kindWords.items;
+const featured = items.filter((k) => k.variant === "featured");
+const highlights = items.filter((k) => k.variant === "highlight");
+const byId = (id: string) => items.find((k) => k.id === id);
 
-/** The two pillar quotes the v5 design features, then the strongest quotes from earlier reviews. */
-const pillarQuotes: Quote[] = [
-  {
-    id: "delivery",
-    text: "During the 9/30 release he showed exceptional accountability and urgency, resolving critical issues under tight timelines. He single-handedly delivered the Coordinator persona on the front end.",
-    who: "Delivery leads",
-    context: "Delivery & process",
-  },
-  {
-    id: "communication",
-    text: "Communicates clearly and proactively, and escalates blockers with actionable context. He coordinates well with Design, Backend, QA, and DevOps.",
-    who: "Delivery leads",
-    context: "Business communication",
-  },
-];
-
-const byId = (id: string) => kindWords.items.find((k) => k.id === id);
-const earlier: Quote[] = [
-  { id: "coordinator-leads", text: byId("coordinator-leads")?.quote ?? "", who: "Himanshu Mahajan & Amit Bhavikatti", context: "Engineering leads · Marriott project" },
-  { id: "citi-overall", text: byId("citi-overall")?.quote ?? "", who: "Delivery leadership", context: "Annual review · Citi engagement" },
-  { id: "spot-award", text: byId("spot-award")?.quote ?? "", who: "Deloitte Spot Award letter", context: "Citi engagement · May 2025", letter: true },
-].filter((q) => q.text);
+/** "Name · context" sources become a name line and a small-caps context line. */
+function splitSource(source: string) {
+  const [who, ...rest] = source.split(" · ");
+  return { who, context: rest.join(" · ") };
+}
 
 function Attribution({ who, context }: { who: string; context: string }) {
   return (
@@ -92,35 +78,56 @@ export function KindWords() {
       </motion.blockquote>
 
       <div className="mt-6 grid gap-6 md:grid-cols-2">
-        {pillarQuotes.map((q, i) => (
-          <motion.blockquote key={q.id} {...reveal(i + 1)} className="card-elevation p-8">
-            <p className="font-display text-[26px] leading-[1.2] text-text-primary md:text-[30px]">&ldquo;{q.text}&rdquo;</p>
-            <Attribution who={q.who} context={q.context} />
+        {annualReview.pillars.map((p, i) => (
+          <motion.blockquote key={p.id} {...reveal(i + 1)} className="card-elevation flex flex-col p-8">
+            <span className="w-fit rounded-full bg-t-lime/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-t-lime">
+              Rated {p.rating}
+            </span>
+            <p className="mt-5 font-display text-[24px] leading-[1.25] text-text-primary md:text-[26px]">&ldquo;{p.quote}&rdquo;</p>
+            <div className="mt-auto">
+              <Attribution who={p.label} context="2026 annual review · Marriott project" />
+            </div>
           </motion.blockquote>
         ))}
       </div>
 
       <h3 className="mt-14 font-mono text-[12px] uppercase tracking-[0.12em] text-text-muted">Earlier reviews</h3>
-      <div className="mt-5 grid gap-6 md:grid-cols-3">
-        {earlier.map((q, i) => (
-          <motion.blockquote key={q.id} {...reveal(i)} className="card-elevation flex flex-col p-7">
-            <p className="text-[16px] leading-relaxed text-text-secondary">&ldquo;{q.text}&rdquo;</p>
-            <div className="mt-auto">
-              <Attribution who={q.who} context={q.context} />
-              {q.letter && spot?.letterSrc && (
-                <button
-                  type="button"
-                  onClick={() => setLetterOpen(true)}
-                  aria-haspopup="dialog"
-                  className="mt-5 text-sm font-medium text-t-lime hover:underline"
-                >
-                  View the award letter →
-                </button>
-              )}
-            </div>
-          </motion.blockquote>
-        ))}
+      <div className="mt-5 grid gap-6 md:grid-cols-2">
+        {featured.map((q, i) => {
+          const { who, context } = splitSource(q.source);
+          return (
+            <motion.blockquote key={q.id} {...reveal(i)} className="card-elevation flex flex-col p-7">
+              <p className="text-[16px] leading-relaxed text-text-secondary">&ldquo;{q.quote}&rdquo;</p>
+              <div className="mt-auto">
+                <Attribution who={who} context={context} />
+                {q.letterSrc && (
+                  <button
+                    type="button"
+                    onClick={() => setLetterOpen(true)}
+                    aria-haspopup="dialog"
+                    className="mt-5 text-sm font-medium text-t-lime hover:underline"
+                  >
+                    View the award letter →
+                  </button>
+                )}
+              </div>
+            </motion.blockquote>
+          );
+        })}
       </div>
+
+      <ul className="mt-6 grid gap-4 md:grid-cols-3" aria-label="Review highlights">
+        {highlights.map((q, i) => {
+          const { who, context } = splitSource(q.source);
+          return (
+            <motion.li key={q.id} {...reveal(i)} className="rounded-2xl border border-border-strong/70 bg-raised/50 p-6">
+              <p className="text-[15px] leading-relaxed text-text-secondary">&ldquo;{q.quote}&rdquo;</p>
+              <p className="mt-4 text-sm font-medium text-text-primary">{who}</p>
+              <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.12em] text-text-muted">{context}</p>
+            </motion.li>
+          );
+        })}
+      </ul>
 
       {letterOpen && spot?.letterSrc && (
         <div

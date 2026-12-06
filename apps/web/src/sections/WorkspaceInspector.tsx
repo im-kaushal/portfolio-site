@@ -212,7 +212,7 @@ function Topology() {
       </div>
 
       <div className="-mx-1 mt-4 overflow-x-auto px-1" data-lenis-prevent>
-      <svg viewBox="0 0 580 330" className="w-full min-w-[520px]" role="img" aria-label="Data flow: web and mobile clients go through a shared state and cache layer to the settlements ledger, incident operations APIs and a virtualized grid.">
+      <svg viewBox="0 0 580 330" className="w-full" role="img" aria-label="Data flow: web and mobile clients go through a shared state and cache layer to the settlements ledger, incident operations APIs and a virtualized grid.">
         {links.map(([a, b, color]) => {
           const A = byId[a];
           const B = byId[b];
@@ -281,7 +281,7 @@ function Topology() {
 
 export function WorkspaceInspector() {
   return (
-    <section id="architecture" aria-labelledby="inspector-title" className="mx-auto w-full max-w-shell scroll-mt-24 px-4 py-10 md:px-12 md:py-14">
+    <section id="architecture" aria-labelledby="inspector-title" className="mx-auto w-full max-w-page scroll-mt-24 border-t border-border-strong/70 px-6 py-16 md:px-12 md:py-20">
       <SectionHeader
         id="inspector-title"
         index="06"

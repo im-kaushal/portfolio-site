@@ -8,6 +8,9 @@ import { Arrow, Scribble } from "../components/Scribble";
 import { downloadResume } from "../lib/downloadResume";
 
 /** Stitch v5 hero: serif headline and facts on the left, identity + voice intro cards on the right. */
+const chip =
+  "inline-flex items-center gap-2 rounded-full border border-border-strong bg-card px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-text-primary transition-colors hover:border-t-lime/60 hover:text-t-lime";
+
 export function Hero() {
   const reduce = useReducedMotion();
   const [resumeState, setResumeState] = useState<"idle" | "downloading" | "success" | "error">("idle");
@@ -71,6 +74,14 @@ export function Hero() {
               <Icon name="linkedin" className="h-4 w-4" /> View LinkedIn
             </a>
           </motion.div>
+          <motion.p {...rise(0.18)} className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] text-text-secondary">
+            <a href={`mailto:${site.publicEmail}`} className="inline-flex items-center gap-2 hover:text-t-lime">
+              <Icon name="mail" className="h-4 w-4 text-t-lime" /> {site.publicEmail}
+            </a>
+            <a href={site.whatsappLinks.recruiter} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-t-lime">
+              <Icon name="chat" className="h-4 w-4 text-t-emerald" /> WhatsApp · {site.phoneDisplay}
+            </a>
+          </motion.p>
 
           <motion.ul
             {...rise(0.2)}
@@ -133,10 +144,18 @@ export function Hero() {
           <p className="mt-3 text-[17px] text-text-secondary">{hero.clients}</p>
         </div>
         <ul className="flex flex-wrap gap-2 md:justify-start" aria-label="Awards">
+          <li>
+            <a href="#kind-words" className={chip}>
+              <Icon name="spark" className="h-3.5 w-3.5 text-t-lime" />
+              Rated “Above” · 2026 review
+            </a>
+          </li>
           {hero.awards.map((a) => (
-            <li key={a} className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-card px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-text-primary">
-              <Icon name="verified" className="h-3.5 w-3.5 text-t-lime" />
-              {a}
+            <li key={a}>
+              <a href="#awards" className={chip}>
+                <Icon name="verified" className="h-3.5 w-3.5 text-t-lime" />
+                {a}
+              </a>
             </li>
           ))}
         </ul>

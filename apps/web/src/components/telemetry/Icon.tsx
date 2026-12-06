@@ -85,10 +85,10 @@ export function SectionHeader({
   id?: string;
 }) {
   return (
-    <div className="flex flex-col gap-4 border-b border-border-subtle pb-6 lg:flex-row lg:items-end lg:justify-between">
-      <div className="space-y-2">
+    <div className="flex flex-col gap-4 pb-2 lg:flex-row lg:items-end lg:justify-between">
+      <div className="space-y-3">
         <span className="section-label">
-          {index}. {label}
+          {index} / {label}
         </span>
         <h2
           id={id}
@@ -98,7 +98,7 @@ export function SectionHeader({
         </h2>
       </div>
       {description && (
-        <p className="max-w-xl text-sm leading-relaxed text-text-muted md:text-base">{description}</p>
+        <p className="max-w-xl text-base leading-relaxed text-text-secondary">{description}</p>
       )}
     </div>
   );

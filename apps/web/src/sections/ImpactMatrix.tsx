@@ -5,7 +5,7 @@ import { ScrollReveal } from "../components/ui/ScrollReveal";
 
 export function ImpactMatrix() {
   return (
-    <section id="impact" aria-labelledby="impact-title" className="mx-auto w-full max-w-shell scroll-mt-24 px-4 py-10 md:px-12 md:py-14">
+    <section id="impact" aria-labelledby="impact-title" className="mx-auto w-full max-w-page scroll-mt-24 border-t border-border-strong/70 px-6 py-16 md:px-12 md:py-20">
       <SectionHeader
         id="impact-title"
         index="02"
@@ -18,11 +18,6 @@ export function ImpactMatrix() {
         {impactMatrix.map((c, i) => {
           const body = (
             <>
-              {/* corner wash */}
-              <div
-                className={`pointer-events-none absolute right-0 top-0 h-28 w-28 opacity-[0.07] ${toneDot[c.metricTone]}`}
-                aria-hidden="true"
-              />
               <div className="relative flex items-center justify-between gap-3">
                 <span className={`inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-[11px] ${toneChip[c.sectorTone]}`}>
                   <span className={`h-1.5 w-1.5 rounded-full ${toneDot[c.sectorTone]}`} />
@@ -30,11 +25,11 @@ export function ImpactMatrix() {
                 </span>
                 <span className={`font-mono text-[11px] ${c.highlight ? "text-t-amber" : "text-text-muted"}`}>{c.tag}</span>
               </div>
-              <h3 className="relative mt-4 font-display text-headline-sm text-text-primary md:text-[20px]">{c.title}</h3>
+              <h3 className="relative mt-4 font-display text-[26px] leading-tight text-text-primary">{c.title}</h3>
               <p className="relative mt-2 text-sm leading-relaxed text-text-muted">{c.body}</p>
 
               <div className="relative mt-5 border-t border-border-subtle pt-4">
-                <div className={`phosphor-glow font-mono text-metric-huge-mobile md:text-metric-huge ${toneText[c.metricTone]}`}>
+                <div className={`font-display text-[40px] leading-none md:text-[48px] ${toneText[c.metricTone]}`}>
                   {c.metric}
                 </div>
                 <div className="mt-2 flex items-center justify-between gap-3 font-mono text-[11px]">

@@ -14,11 +14,11 @@ const ACADEMIC_DISCIPLINES = [
 
 export function Education() {
   return (
-    <section id="education" className="relative mx-auto w-full max-w-shell scroll-mt-24 px-4 py-10 md:px-12 md:py-14">
+    <section id="education" className="relative mx-auto w-full max-w-page scroll-mt-24 border-t border-border-strong/70 px-6 py-16 md:px-12 md:py-20">
       {/* Header */}
       <div className="flex flex-col max-w-2xl">
         <span className="section-label">
-            10. Academic Foundations
+            10 / Academic Foundations
           </span>
         <h2 className="mt-2 font-display text-headline-lg-mobile text-text-primary md:text-headline-lg">
           Education & Languages
