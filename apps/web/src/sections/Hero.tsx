@@ -154,7 +154,7 @@ export function Hero() {
               />
               <div className="min-w-0">
                 <p className="font-display text-xl font-semibold text-text-primary">{site.name}</p>
-                <p className="text-sm text-text-secondary">Software Engineer · {site.employer}</p>
+                <p className="text-sm text-text-secondary">Software Engineer I · {site.employer}</p>
                 <p className="mt-1 inline-flex items-center gap-1 text-xs text-text-muted">
                   <Icon name="pin" className="h-3.5 w-3.5" /> {site.location}
                 </p>
@@ -164,11 +164,7 @@ export function Hero() {
             <VoiceIntro className="mt-5 hidden lg:block" />
 
             <dl className="mt-5 grid grid-cols-3 gap-2 text-center">
-              {[
-                { k: "Years", v: site.years },
-                { k: "Apps shipped", v: "3" },
-                { k: "Faster pages", v: "35%" },
-              ].map((s) => (
+              {recruiterHero.stats.map((s) => (
                 <div key={s.k} className="rounded-xl border border-border-subtle bg-raised/60 px-2 py-3">
                   <dd className="font-display text-2xl font-bold text-text-primary">{s.v}</dd>
                   <dt className="mt-0.5 text-[11px] text-text-muted">{s.k}</dt>
@@ -192,7 +188,7 @@ export function Hero() {
             style={{ transform: "translateZ(80px)" }}
           >
             <Icon name="award" className="h-4 w-4 text-t-amber" />
-            2 Deloitte awards
+            3 awards at Deloitte
           </a>
         </motion.div>
       </motion.div>

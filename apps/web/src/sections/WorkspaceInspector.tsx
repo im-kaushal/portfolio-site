@@ -12,57 +12,46 @@ const files: FileTab[] = [
     icon: "file",
     iconTone: "text-t-cyan",
     lang: "TypeScript",
-    code: `import { Engineer, EnterpriseScale } from "@hashedin/deloitte";
+    code: `import { Engineer } from "@hashedin/deloitte";
 
+// Every value below matches my resume.
 export const engineer: Engineer = {
   identity: {
     handle: "im-kaushal",
     fullName: "${site.name}",
-    role: "Frontend Software Engineer (SDE-1)",
+    role: "Software Engineer I",
     experienceYears: 3.5,
     location: "Bengaluru, India",
-    focus: "Frontend, Mobile & Full-Stack",
+    focus: "Full-stack: React, Angular, TypeScript, Python",
   },
-  enterprisePortfolio: {
-    employer: "${site.employer}",
-    domains: ["Banking & Financial Services", "Hospitality Operations"],
-    shipped: ["Coordinator workspace", "Settlements desk", "3 store apps"],
-    aiAndTooling: [
-      "Claude Certified Architect (CCA-F)",
-      "Claude Certified Developer (CCDV-F)",
-      "LLM code-review & RAG tooling",
-    ],
-    award: "Rising Star (-70% manual QA effort)",
+  clients: {
+    marriott: "Incident management: Coordinator dashboard, Mar–Nov 2026",
+    citi: "Trade settlement: Angular, Kafka, Airflow, Aug 2024–Feb 2026",
+    colina: "Insurance mobile app: React Native, Jul 2023–Feb 2024",
   },
-  systemBenchmarks: {
-    lighthousePerf: 94,
-    lcpImprovement: "-35%",
-    bundleReduction: "-28%",
-    testCoverage: "90%+",
-    accessibility: "WCAG 2.1 AA",
-    status: "OPEN_TO_CONVERSATIONS",
-  },
-} satisfies EnterpriseScale;`,
+  genAI: ["RAG over a vector store", "LLM tool calling", "Guardrails", "Prompt caching"],
+  awards: ["Excellence Award, Jun 2026", "Excellence Award, Jan 2026", "Rising Star, May 2025"],
+  certifications: ["CCDV-F", "CCA-F", "AWS DVA", "AWS CCP", "JS Security"],
+};`,
   },
   {
     id: "perf",
-    name: "performance.json",
+    name: "outcomes.json",
     icon: "braces",
     iconTone: "text-t-amber",
     lang: "JSON",
     code: `{
-  "coordinatorWorkspace": {
-    "lcp": { "before": "3.2s", "after": "2.1s", "delta": "-35%" },
-    "jsBundle": { "before": "412 KB", "after": "296 KB", "delta": "-28%" },
-    "techniques": ["route code-splitting", "asset preloading", "query caching"]
+  "marriottCoordinatorDashboard": {
+    "lcp": { "before": "~13-14s", "after": "~5.8s" },
+    "techniques": ["route-based code splitting", "lazy loading", "dynamic imports", "asset optimization"]
   },
-  "settlementsDesk": {
-    "pageLoad": { "before": "4.1s", "after": "2.6s" },
-    "techniques": ["virtualized rows", "bulk ops", "lazy modules"]
+  "citiTradeMatchingUtility": {
+    "manualQaEffort": "-70%",
+    "stack": ["Python", "React"]
   },
-  "quality": {
-    "coverage": { "before": "62%", "after": "91%" },
-    "lighthouse": { "performance": 94, "accessibility": 100, "bestPractices": 100, "seo": 92 }
+  "citiSettlementScreens": {
+    "bulkExcelBatchSize": 1000,
+    "data": ["Kafka", "Flink", "Airflow"]
   }
 }`,
   },
@@ -72,18 +61,14 @@ export const engineer: Engineer = {
     icon: "mobile",
     iconTone: "text-t-indigo",
     lang: "TSX",
-    code: `// React Native release pipeline, Damco Solutions & HuntsJob
-import { Realm } from "@realm/react";
-import messaging from "@react-native-firebase/messaging";
-
-export const mobileRuntime = {
-  platforms: ["iOS App Store", "Google Play"],
-  productionApps: 3,
-  criticalDefectsResolved: 180,
-  offline: { store: Realm, sync: "on-reconnect" },
-  auth: "JWT + secure token refresh",
-  notifications: messaging, // FCM real-time engagement
-  mentoring: "3 junior developers",
+    code: `// Colina Insurance app at Damco Solutions
+export const mobileApp = {
+  framework: "React Native + TypeScript",
+  state: "Redux Toolkit",
+  auth: ["Firebase Authentication", "JWT"],
+  offline: "data sync when the connection returns",
+  releases: ["App Store", "Google Play"],
+  defectsResolved: "180+ across dev and UAT",
 };`,
   },
 ];
@@ -198,9 +183,9 @@ const nodes: Node[] = [
   { id: "web", x: 30, y: 40, w: 150, title: "React / Angular", sub: "Enterprise web apps", tone: "text-t-lime", stroke: "rgb(var(--telemetry-lime))" },
   { id: "rn", x: 30, y: 230, w: 150, title: "React Native", sub: "iOS & Android", tone: "text-t-lime", stroke: "rgb(var(--telemetry-lime))" },
   { id: "cache", x: 215, y: 130, w: 150, title: "State + Cache", sub: "TanStack Query · Redux", tone: "text-t-cyan", stroke: "rgb(var(--telemetry-cyan))" },
-  { id: "ledger", x: 400, y: 40, w: 150, title: "Settlements Ledger", sub: "Kafka · Spring Boot", tone: "text-t-cyan", stroke: "rgb(var(--border-strong))" },
-  { id: "ops", x: 400, y: 230, w: 150, title: "Incident Ops", sub: "Enterprise REST", tone: "text-t-emerald", stroke: "rgb(var(--border-strong))" },
-  { id: "grid", x: 215, y: 260, w: 150, title: "Virtualized Grid", sub: "Windowed rendering", tone: "text-t-indigo", stroke: "rgb(var(--telemetry-indigo))", dashed: true },
+  { id: "ledger", x: 400, y: 40, w: 150, title: "Citi Settlements", sub: "Kafka · Airflow", tone: "text-t-cyan", stroke: "rgb(var(--border-strong))" },
+  { id: "ops", x: 400, y: 230, w: 150, title: "Marriott Incidents", sub: "FastAPI · ServiceNow", tone: "text-t-emerald", stroke: "rgb(var(--border-strong))" },
+  { id: "grid", x: 215, y: 260, w: 150, title: "LLM Layer", sub: "RAG · Tool calling", tone: "text-t-indigo", stroke: "rgb(var(--telemetry-indigo))", dashed: true },
 ];
 
 const links: [string, string, string][] = [
@@ -302,7 +287,7 @@ export function WorkspaceInspector() {
         index="06"
         label="Workspace inspector"
         title="Code Editor & Enterprise Architecture Flow"
-        description="Typed definitions of how I work on the left, with tab switching and one-click copy. The client data plane I build for on the right."
+        description="My resume as typed code on the left, and the systems I have worked on, on the right."
       />
       <div className="tm-window mt-8 grid overflow-hidden lg:grid-cols-2">
         <CodeEditor />

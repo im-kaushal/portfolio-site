@@ -9,9 +9,9 @@ export function ImpactMatrix() {
       <SectionHeader
         id="impact-title"
         index="02"
-        label="Measured outcomes"
-        title="Production Engineering Impact Matrix"
-        description="Real performance budgets and delivery wins shipped for Fortune 500 banking and hospitality teams. Every number here comes from production."
+        label="What I shipped"
+        title="Work at Marriott, Citi and Colina Insurance"
+        description="Each card matches a line on my resume. Open a case study for the details."
       />
 
       <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">

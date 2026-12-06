@@ -31,7 +31,7 @@ export function Awards() {
           Awards & Certifications
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-text-muted md:text-base">
-          Industry-recognized cloud architecture certifications and corporate spot awards received for engineering excellence, performance optimization, and automation tooling.
+          Three awards at Deloitte in two years, and five certifications from AWS, Anthropic and Coursera / Infosec.
         </p>
       </div>
 
@@ -40,7 +40,7 @@ export function Awards() {
         <div className="flex items-center gap-2 mb-4">
           <span className="h-2 w-2 rounded-full bg-amber animate-pulse" />
           <h3 className="text-xs font-bold text-paper uppercase tracking-wider font-mono">
-            Deloitte Spot & Excellence Honors Showcase
+            Awards at Deloitte
           </h3>
         </div>
 

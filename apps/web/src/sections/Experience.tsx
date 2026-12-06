@@ -19,26 +19,26 @@ interface CompanyMeta {
 
 const COMPANY_DETAILS: Record<string, CompanyMeta> = {
   hashedin: {
-    badgeName: "Deloitte / Enterprise Delivery",
+    badgeName: "Deloitte / Citi & Marriott",
     badgeBg: "bg-emerald-500/10",
     badgeBorder: "border-emerald-500/30",
     badgeText: "text-emerald-400",
     glowColor: "rgba(56, 189, 248, 0.2)",
     metrics: [
-      { label: "LCP Optimization", value: "−35%" },
-      { label: "Data Grid Load", value: "4.1s → 2.6s" },
-      { label: "Test Coverage", value: "90%+" },
+      { label: "Marriott LCP", value: "~13–14s → 5.8s" },
       { label: "Manual QA Reduction", value: "−70%" },
+      { label: "Releases Led", value: "2" },
+      { label: "Awards", value: "3" },
     ],
     stack: [
       "React.js",
       "Angular",
       "TypeScript",
-      "TanStack Query",
-      "REST APIs",
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "LLM APIs",
       "Kafka",
-      "Spring Boot",
-      "Jasmine",
       "Harness",
     ],
   },
@@ -62,25 +62,22 @@ const COMPANY_DETAILS: Record<string, CompanyMeta> = {
     ],
   },
   damco: {
-    badgeName: "Damco / Enterprise Mobile",
+    badgeName: "Damco / Colina Insurance",
     badgeBg: "bg-cyan-500/10",
     badgeBorder: "border-cyan-500/30",
     badgeText: "text-cyan-400",
     glowColor: "rgba(34, 211, 238, 0.2)",
     metrics: [
-      { label: "Critical Defects Fixed", value: "180+" },
-      { label: "Production Apps", value: "3 Apps" },
-      { label: "Offline Sync", value: "Realm DB" },
+      { label: "Defects Fixed", value: "180+" },
+      { label: "Store Releases", value: "iOS & Android" },
+      { label: "Offline Sync", value: "Yes" },
     ],
     stack: [
       "React Native",
       "TypeScript",
       "Firebase",
-      "Realm DB",
-      "Redux",
+      "Redux Toolkit",
       "JWT Auth",
-      "iOS Xcode",
-      "Android Studio",
     ],
   },
 };
@@ -103,7 +100,7 @@ export function Experience() {
             Professional Experience
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-text-muted md:text-base">
-            3.5+ years of delivering high-concurrency enterprise web and mobile solutions at HashedIn by Deloitte for Fortune 500 financial, hospitality, and insurance leaders.
+            3.5+ years building production web and mobile apps: Citi and Marriott at HashedIn by Deloitte, and Colina Insurance at Damco Solutions.
           </p>
         </ScrollReveal>
 
