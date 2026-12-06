@@ -262,7 +262,7 @@ export const timeline: Role[] = [
     location: "Noida, India",
     clientBadge: "Colina Insurance",
     points: [
-      "Colina Insurance mobile app (Jul 2023–Feb 2024): built React Native (TypeScript) features with Redux Toolkit, Firebase authentication, JWT and offline data sync.",
+      "Worked on 3 apps. The main one was Colina Insurance's mobile app (Jul 2023–Feb 2024), where I built React Native (TypeScript) features with Redux Toolkit, Firebase authentication, JWT and offline data sync.",
       "Contributed to releases on the App Store and Google Play.",
       "Resolved 180+ UI and REST API integration defects across development and UAT.",
       "Completed a five-month training programme in advanced JavaScript and React Native.",

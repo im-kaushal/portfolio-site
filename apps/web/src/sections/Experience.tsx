@@ -68,9 +68,9 @@ const COMPANY_DETAILS: Record<string, CompanyMeta> = {
     badgeText: "text-cyan-400",
     glowColor: "rgba(34, 211, 238, 0.2)",
     metrics: [
+      { label: "Apps Worked On", value: "3" },
       { label: "Defects Fixed", value: "180+" },
       { label: "Store Releases", value: "iOS & Android" },
-      { label: "Offline Sync", value: "Yes" },
     ],
     stack: [
       "React Native",

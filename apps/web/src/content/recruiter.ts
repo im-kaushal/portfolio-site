@@ -55,7 +55,7 @@ export const snapshot: SnapshotTile[] = [
     icon: "pin",
     label: "Right now",
     value: "HashedIn by Deloitte",
-    note: "Software Engineer I since Jul 2024 · Bengaluru",
+    note: "Software Engineer I since Jul 2024 · 60-day notice, can join in 30–45 days if needed",
   },
   {
     id: "clients",
