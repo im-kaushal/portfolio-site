@@ -44,9 +44,9 @@ const COMPANY_DETAILS: Record<string, CompanyMeta> = {
   },
   huntsjob: {
     badgeName: "HuntsJob / Mobile",
-    badgeBg: "bg-purple-500/10",
-    badgeBorder: "border-purple-500/30",
-    badgeText: "text-purple-400",
+    badgeBg: "bg-t-indigo/10",
+    badgeBorder: "border-t-indigo/30",
+    badgeText: "text-t-indigo",
     glowColor: "rgba(168, 85, 247, 0.2)",
     metrics: [
       { label: "Mentees Guided", value: "3 Devs" },

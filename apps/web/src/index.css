@@ -31,6 +31,12 @@
   --on-accent: 0 33 7; /* #002107 */
 
   --grid-line: rgba(255, 255, 255, 0.025);
+
+  /* Spacing scale: every gap/padding snaps to these steps */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+  /* Type scale */
+  --text-xs: 12px; --text-sm: 14px; --text-base: 16px; --text-lg: 18px;
 }
 
 /* Light theme: same structure, paper surfaces and darker telemetry inks for contrast. */
@@ -134,7 +140,7 @@ h4 {
 
 /* Phosphor glow for huge metrics */
 .phosphor-glow {
-  text-shadow: 0 0 18px currentColor;
+  text-shadow: 0 0 10px rgb(var(--telemetry-lime) / 0.25);
 }
 
 html.light .phosphor-glow {
@@ -159,7 +165,7 @@ html.light .phosphor-glow {
   height: 8px;
   border-radius: 9999px;
   background: rgb(var(--telemetry-lime));
-  box-shadow: 0 0 8px rgb(var(--telemetry-lime) / 0.8);
+  
 }
 
 :focus-visible {
@@ -241,41 +247,15 @@ html.lenis body {
   color: rgb(var(--telemetry-lime));
 }
 
-.shimmer-badge {
-  background: linear-gradient(
-    90deg,
-    rgb(var(--telemetry-lime) / 0.06) 0%,
-    rgb(var(--telemetry-lime) / 0.16) 50%,
-    rgb(var(--telemetry-lime) / 0.06) 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 6s infinite linear;
+
+/* Hairline figures inherit the telemetry palette */
+.hairline-figure {
+  --hairline-stroke: rgb(var(--text-secondary));
+  --hairline-accent: rgb(var(--telemetry-lime));
+  color: rgb(var(--text-secondary));
 }
-
-@keyframes shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-/* Reference-reel polish: clean premium, diagram-first, Gen Z energy in motion */
-@keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
-@keyframes dash-flow { to { stroke-dashoffset: -24; } }
-.glass-panel,.glass-chamfer-card{transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s,box-shadow .35s}
-.glass-panel:hover,.glass-chamfer-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgb(0 0 0/.14)}
-a{transition:color .25s,opacity .25s,transform .25s}
-section{scroll-margin-top:96px}
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-
-/* UX polish pass: accessible focus, tactile feedback, diagram-first motion */
-html { scroll-behavior: smooth; }
-::selection { background: rgb(var(--telemetry-lime) / 0.35); }
-:focus-visible { outline: 2px solid rgb(var(--telemetry-lime)); outline-offset: 3px; border-radius: 4px; }
+section { scroll-margin-top: 96px; }
 button, [role="button"] { transition: transform .18s cubic-bezier(.22,1,.36,1), opacity .18s, background-color .18s; }
 button:active, [role="button"]:active { transform: scale(.97); }
-.glass-panel:focus-within, .glass-chamfer-card:focus-within { border-color: rgb(var(--telemetry-lime) / 0.55); box-shadow: 0 18px 40px rgb(0 0 0 / .14); }
 img { max-width: 100%; height: auto; }
-@media (hover: none) { .glass-panel:hover, .glass-chamfer-card:hover { transform: none; box-shadow: none; } }
+@media (hover: none) { .tm-card-interactive:hover { transform: none; } }
