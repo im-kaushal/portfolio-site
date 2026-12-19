@@ -174,7 +174,7 @@ export function BlogPostPage() {
             "@type": "Person",
             "name": "Kaushal Kumar",
             "url": "https://kausal.in/",
-            "jobTitle": "Frontend Software Engineer (SDE-2)"
+            "jobTitle": "Full-Stack & GenAI Engineer"
           },
           "publisher": {
             "@type": "Person",

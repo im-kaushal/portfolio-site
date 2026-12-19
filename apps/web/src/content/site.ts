@@ -1,6 +1,6 @@
 export const site = {
   name: "Kaushal Kumar",
-  callsign: "KK.FE",
+  callsign: "KK.FS",
   title: "Full-Stack Software Engineer · React, TypeScript, Python & GenAI",
   headline:
     "Software Engineer @ HashedIn (Deloitte) — shipping React, Angular, React Native & production GenAI products for Banking & Hospitality Enterprises. Read less, learn more.",
@@ -89,7 +89,7 @@ export const site = {
     ],
   },
   openToWork: {
-    headline: "Frontend & Mobile Engineering",
+    headline: "Full-Stack, GenAI & Forward Deployed Engineering",
     detail: "Based in Bengaluru, India · Open for technical discussions & collaborations",
   },
   bookCall: {
