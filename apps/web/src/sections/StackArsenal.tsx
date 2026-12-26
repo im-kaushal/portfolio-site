@@ -1,10 +1,13 @@
 import { useState } from "react";
+import { useAutoAnimate } from "@formkit/auto-animate/react";
+import { Marquee } from "../components/ui/Marquee";
 import { skillGroups } from "../content/site";
 import { stackArsenal, toneText } from "../content/telemetry";
 import { Icon, SectionHeader } from "../components/telemetry/Icon";
 
 export function StackArsenal() {
   const [showAll, setShowAll] = useState(false);
+  const [matrixRef] = useAutoAnimate<HTMLDivElement>({ duration: 260 });
   return (
     <section id="stack" aria-labelledby="stack-title" className="mx-auto w-full max-w-shell scroll-mt-24 px-4 py-10 md:px-12 md:py-14">
       <SectionHeader
@@ -14,6 +17,17 @@ export function StackArsenal() {
         title="Production Stack Arsenal"
         description="Battle-tested libraries, client engines, state management and quality frameworks I've used in mission-critical apps."
       />
+
+      <Marquee className="mt-8" >
+        {stackArsenal.map((t) => (
+          <span
+            key={t.name}
+            className="whitespace-nowrap rounded border border-border-subtle bg-card px-3 py-1.5 font-mono text-[11px] text-text-secondary"
+          >
+            {t.name}
+          </span>
+        ))}
+      </Marquee>
 
       <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
         {stackArsenal.map((t) => (
@@ -48,7 +62,7 @@ export function StackArsenal() {
           {showAll ? "hide --all" : "ls --all skills"}
         </button>
         {showAll && (
-          <div id="full-skill-matrix" className="mt-4 grid gap-3 md:grid-cols-2">
+          <div ref={matrixRef} id="full-skill-matrix" className="mt-4 grid gap-3 md:grid-cols-2">
             {skillGroups.map((g) => (
               <div key={g.id} className="tm-card p-4">
                 <div className="font-mono text-[11px] uppercase tracking-wider text-t-lime">{g.label}</div>

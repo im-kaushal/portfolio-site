@@ -35,3 +35,47 @@ raw purple-500 classes were replaced with the t-indigo token. Inter is body
 text only; identity comes from Space Grotesk display and JetBrains Mono
 labels. No generic three-card hero pattern; metrics are five telemetry
 tiles and the stack is a dense grid.
+
+## Animation-tools pass, 26 December 2026
+
+Source: @gaurav.build reel listing 10 animation tools (GSAP, Lenis,
+Motion.dev, React Bits, Anime.js, React Spring, Auto Animate, Rive,
+Motion Primitives, Magic UI). Kaushal: "Use them in my portfolio".
+Not all 10 installed: duplicate animation engines cost bundle and
+conflict. Fitting subset applied, all existing content preserved.
+
+Already present before this pass:
+- Lenis 1.3 (smooth scroll, reduced-motion respected).
+- Motion lineage: framer-motion 11 (Motion.dev is its successor name;
+  migrating the import was skipped as churn with no visual gain).
+- React Bits / Magic UI style patterns already in ui/: BorderBeam,
+  CardSpotlight, Magnetic, SlidingNumber.
+
+Added in this pass:
+- GSAP 3.15 (free standard licence incl. plugins since Webflow made it
+  free in 2025; not MIT): hero headline word-stagger timeline only,
+  reduced-motion gated, cleanup on unmount.
+- AutoAnimate @formkit/auto-animate 0.11 (MIT, ~3kb): blog filter/search
+  grid transitions and stack skill-matrix expand; honours
+  prefers-reduced-motion itself. Replaced framer AnimatePresence there.
+- Motion Primitives pattern (MIT, copy-paste kit): TextLoop rotating
+  focus line in hero, rebuilt on existing framer-motion.
+- Magic UI pattern (MIT, copy-paste kit): CSS-only Marquee strip of
+  existing stack names above the stack grid, pause on hover,
+  duplicated copy aria-hidden, reduced-motion stops it.
+
+Skipped with reasons:
+- Anime.js (MIT): duplicates GSAP/framer tweening, no unique need.
+- React Spring (MIT): framer-motion useSpring already covers physics
+  (Magnetic, blog progress bar).
+- Rive (MIT runtime, editor is SaaS): no .riv asset exists and creating
+  one needs the editor/account; Hairline figures already cover
+  illustration. Revisit if Kaushal supplies an asset.
+- React Bits as a package: it is a copy-paste component kit
+  (MIT + Commons Clause), patterns already present; no new dependency.
+
+Build: npm run build --workspace=@portfolio/web passes (441 modules;
+pre-existing chunk-size warning only). No screenshot check possible in
+this environment; Kaushal still needs to view the PR preview.
+Resume PDF on this branch is still the old frontend PDF (binary push
+unsupported), unchanged by this pass.
