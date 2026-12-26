@@ -174,7 +174,7 @@ export function BlogPostPage() {
             "@type": "Person",
             "name": "Kaushal Kumar",
             "url": "https://kausal.in/",
-            "jobTitle": "Frontend Software Engineer (SDE-2)"
+            "jobTitle": "Full-Stack & GenAI Engineer"
           },
           "publisher": {
             "@type": "Person",
@@ -449,7 +449,7 @@ export function BlogPostPage() {
 
             {/* CCDV-F Certification Series Navigator Banner (Shared across all 3 parts) */}
             {CCDV_SERIES.some((s) => s.slug === post.slug) && (
-              <div className="mt-8 rounded-2xl border border-amber/40 bg-gradient-to-br from-amber/10 via-ink-2 to-ink-3 p-5 sm:p-6 shadow-card">
+              <div className="mt-8 rounded-2xl border border-amber/40 bg-ink-2 p-5 sm:p-6 shadow-card">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line/50 pb-4">
                   <div>
                     <div className="inline-flex items-center gap-2 rounded-full bg-amber/20 border border-amber/30 px-2.5 py-0.5 text-[11px] font-mono text-amber">

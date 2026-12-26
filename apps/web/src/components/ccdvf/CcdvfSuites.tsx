@@ -51,7 +51,7 @@ export function CcdvfPart1Suite() {
   return (
     <div className="mt-14 space-y-14" id="ccdvf-part1-suite">
       {/* Part 1 Header Banner */}
-      <div className="rounded-3xl border border-amber/40 bg-gradient-to-br from-amber/10 via-ink-2 to-ink-3 p-6 sm:p-8 shadow-card relative overflow-hidden">
+      <div className="rounded-3xl border border-amber/40 bg-ink-2 p-6 sm:p-8 shadow-card relative overflow-hidden">
         <div className="absolute -right-8 -top-8 w-40 h-40 bg-amber/10 rounded-full blur-3xl pointer-events-none" />
         <div className="space-y-3 relative z-10">
           <div className="inline-flex items-center gap-2 rounded-full bg-amber/20 border border-amber/30 px-3 py-1 text-xs font-mono text-amber">
@@ -245,7 +245,7 @@ export function CcdvfPart2Suite({
   return (
     <div className="mt-14 space-y-14" id="ccdvf-part2-suite">
       {/* Part 2 Command Center Banner */}
-      <div className="rounded-3xl border border-amber/40 bg-gradient-to-br from-amber/10 via-ink-2 to-ink-3 p-6 sm:p-8 shadow-card relative overflow-hidden">
+      <div className="rounded-3xl border border-amber/40 bg-ink-2 p-6 sm:p-8 shadow-card relative overflow-hidden">
         <div className="absolute -right-8 -top-8 w-40 h-40 bg-amber/10 rounded-full blur-3xl pointer-events-none" />
         <div className="space-y-3 relative z-10">
           <div className="inline-flex items-center gap-2 rounded-full bg-amber/20 border border-amber/30 px-3 py-1 text-xs font-mono text-amber">
@@ -469,7 +469,7 @@ export function CcdvfPart3Suite({
   return (
     <div className="mt-14 space-y-14" id="ccdvf-part3-suite">
       {/* Part 3 Command Center Banner with Live Score Counter */}
-      <div className="rounded-3xl border border-amber/40 bg-gradient-to-br from-amber/15 via-ink-2 to-ink-3 p-6 sm:p-8 shadow-card relative overflow-hidden">
+      <div className="rounded-3xl border border-amber/40 bg-ink-2 p-6 sm:p-8 shadow-card relative overflow-hidden">
         <div className="absolute -right-8 -top-8 w-40 h-40 bg-amber/10 rounded-full blur-3xl pointer-events-none" />
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
           <div className="space-y-3">
@@ -508,7 +508,7 @@ export function CcdvfPart3Suite({
 
         {/* Explicit Author Notice & Preparation Guarantee Banner */}
         <div className="mt-6 pt-5 border-t border-line/50">
-          <div className="rounded-2xl border border-amber/40 bg-gradient-to-r from-amber/10 via-ink-1 to-ink-2 p-5 sm:p-6 shadow-card">
+          <div className="rounded-2xl border border-amber/40 bg-ink-2 p-5 sm:p-6 shadow-card">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
               <img
                 src={site.headshotSrc}
@@ -675,7 +675,7 @@ export function CcdvfPart3Suite({
                           ? "bg-emerald-500/15 text-emerald-400"
                           : scenario.difficulty === "Advanced"
                           ? "bg-amber/15 text-amber"
-                          : "bg-purple-500/15 text-purple-400"
+                          : "bg-t-indigo/15 text-t-indigo"
                       }`}
                     >
                       {scenario.difficulty}
