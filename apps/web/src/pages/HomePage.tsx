@@ -12,6 +12,7 @@ import { StackArsenal } from "../sections/StackArsenal";
 import { WorkspaceInspector } from "../sections/WorkspaceInspector";
 import { KindWords } from "../sections/KindWords";
 import { Services } from "../sections/Services";
+import { TerminalRunner } from "../components/telemetry/TerminalRunner";
 // import { MtrustDeskDemo } from "../sections/MtrustDeskDemo";
 
 export function HomePage() {
@@ -36,6 +37,11 @@ export function HomePage() {
       <Hero />
       <ImpactMatrix />
       <Services />
+      <section aria-label="Interactive terminal" className="mx-auto w-full max-w-shell px-4 pb-4 md:px-12">
+        <p className="section-label">For the curious</p>
+        <h2 className="mb-6 mt-3 font-display text-headline-lg text-text-primary">Ask the terminal</h2>
+        <TerminalRunner />
+      </section>
       <WorkspaceInspector />
       <StackArsenal />
       {/* Interactive Architecture Simulation / Incident Coordinator Desk (temporarily disabled) */}
