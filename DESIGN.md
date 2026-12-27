@@ -195,3 +195,11 @@ older frontend PDF (binary route pending).
   kaushal-headshot.png) before merge; until then the live preview still
   shows the old photo. Prepared file: workspace/your_files/
   kaushal-avatar-portrait.jpg. Same pending-binary caveat as resume PDF.
+
+## SEO / metadata — 2027-ready (27 Dec 2026, PR #34)
+- Title/description/keywords/canonical/OG/Twitter rewritten around natural target queries (software engineer Bengaluru/Bangalore, frontend/backend/full-stack developer, GenAI/AI engineer, React TypeScript, Python FastAPI, forward deployed engineer India, freelance full-stack/GenAI, enterprise experience). No keyword stuffing, no hidden text, no ranking guarantee.
+- Experience corrected to 4 years (since Jan 2023; HashedIn by Deloitte since Jul 2024) across meta, JSON-LD, site data and Experience lede — stale "3.5+" removed from those surfaces.
+- JSON-LD: Person + WebSite + ProfilePage, jobTitle, hasOccupation (Bengaluru), knowsAbout, Bengaluru address, sameAs LinkedIn/GitHub/Instagram (personal + @kaushalll.ai)/YouTube. Phone and postal code removed from structured data.
+- Per-route meta via `src/lib/seo.ts` `usePageSeo` on /, /profile, /craft, /blog, /work/:slug (blog posts already set their own). Static index.html defaults remain for non-JS crawlers.
+- Sitemap: /profile and /craft entries formatted with priority/changefreq, all lastmod 2026-12-27; robots.txt already allows all + sitemap reference.
+- Honest caveat: ranking depends on Google indexing, backlinks, competition and content freshness; after merge, resubmit sitemap in Google Search Console and request indexing for /.

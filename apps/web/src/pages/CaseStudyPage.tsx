@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { caseStudies } from "../content/site";
 import { Reveal } from "../components/ui/Chapter";
+import { usePageSeo } from "../lib/seo";
 
 function SectionHead({ no, children }: { no: string; children: string }) {
   return (
@@ -14,6 +15,11 @@ function SectionHead({ no, children }: { no: string; children: string }) {
 export function CaseStudyPage() {
   const { slug } = useParams();
   const study = caseStudies.find((s) => s.slug === slug);
+  usePageSeo(
+    study ? `${study.title} — Kaushal Kumar, Software Engineer` : "Case study — Kaushal Kumar",
+    study ? `${study.blurb} Enterprise software case study by Kaushal Kumar, full-stack and GenAI engineer in Bengaluru.` : "Enterprise software case studies by Kaushal Kumar.",
+    study ? `/work/${study.slug}` : "/",
+  );
 
   if (!study) {
     return (

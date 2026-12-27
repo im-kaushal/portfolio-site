@@ -7,6 +7,7 @@ import { KindWords } from "../sections/KindWords";
 import { Services } from "../sections/Services";
 import { Reveal } from "../components/ui/Chapter";
 import { impact } from "../content/site";
+import { usePageSeo } from "../lib/seo";
 
 // Short-scan landing (27 Dec 2026, Kaushal's correction: the old landing
 // dumped every chapter into one long scroll). Home is now a 30-second
@@ -65,6 +66,11 @@ function ProofAndExplore() {
 }
 
 export function HomePage() {
+  usePageSeo(
+    "Kaushal Kumar — Software Engineer in Bengaluru | Full-Stack, Frontend, Backend & GenAI",
+    "Kaushal Kumar is a software engineer in Bengaluru (Bangalore) with 4 years of enterprise experience: React/TypeScript frontend, Python/FastAPI backend, and production GenAI with RAG, MCP and LangGraph at HashedIn by Deloitte. Open to full-stack, GenAI, forward deployed and freelance work.",
+    "/",
+  );
   const location = useLocation();
   useEffect(() => {
     if (location.hash) {

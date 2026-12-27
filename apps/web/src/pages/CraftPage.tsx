@@ -3,13 +3,18 @@ import { useLocation } from "react-router-dom";
 import { WorkspaceInspector } from "../sections/WorkspaceInspector";
 import { TerminalRunner } from "../components/telemetry/TerminalRunner";
 import { ChapterHead } from "../components/ui/Chapter";
+import { usePageSeo } from "../lib/seo";
 
 // Interactive craft pieces, moved off the landing page (27 Dec 2026
 // short-scan redesign): workspace inspector + terminal, preserved intact.
 export function CraftPage() {
+  usePageSeo(
+    "Craft — Kaushal Kumar, React & TypeScript Developer",
+    "Interactive craft pieces by Kaushal Kumar, a Bengaluru software engineer: workspace inspector and terminal over his enterprise frontend, backend and GenAI work.",
+    "/craft",
+  );
   const location = useLocation();
   useEffect(() => {
-    document.title = "Craft — Kaushal Kumar";
     if (location.hash) {
       const el = document.getElementById(location.hash.replace("#", ""));
       if (el) {
