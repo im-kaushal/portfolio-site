@@ -38,7 +38,7 @@ function PullQuote({
   );
 }
 
-export function KindWords() {
+export function KindWords({ no = "No. 07" }: { no?: string } = {}) {
   const [letterOpen, setLetterOpen] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
 
@@ -66,7 +66,7 @@ export function KindWords() {
     <section id="kind-words" aria-labelledby="kind-words-title" className="chapter">
       <div className="shell">
         <ChapterHead
-          no="No. 07"
+          no={no}
           label="Kind words"
           id="kind-words-title"
           title={

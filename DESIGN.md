@@ -174,3 +174,13 @@ older frontend PDF (binary route pending).
   untouched. Verified: tsc clean, root npm run build passes (pre-existing
   chunk-size warning only), greeting.mp3 present in dist. This also unblocks
   React-19-only packages (e.g. Astryx) noted above.
+- Short-scan landing (27 Dec 2026, Kaushal: scroll too long, tons of data):
+  home is now hero (audio intro + dual CTA) -> ticker -> selected work
+  (3 case studies, compact) -> services -> Kind Words (manager
+  appreciations + Deloitte Spot Award letter, kept prominent on landing
+  per Kaushal) -> proof strip -> explore index -> contact. Detail moved,
+  not deleted: /profile (experience, stack, further outcomes, awards,
+  kind words, builds, education, featured blogs) and /craft (workspace
+  inspector + terminal), both lazy routes; nav updated (Profile/Craft),
+  sitemap extended. Landing main chunk dropped ~731KB -> ~536KB
+  (gzip 245KB -> 172KB) as profile/craft split out.
