@@ -184,3 +184,14 @@ older frontend PDF (binary route pending).
   inspector + terminal), both lazy routes; nav updated (Profile/Craft),
   sitemap extended. Landing main chunk dropped ~731KB -> ~536KB
   (gzip 245KB -> 172KB) as profile/craft split out.
+- Avatar portrait (27 Dec 2026): Kaushal's updated black-polo avatar
+  (fairer/enhanced reference sheet) cropped to the left portrait panel,
+  640x800 JPEG, prepared as replacement for apps/web/public/
+  kaushal-headshot.png (same filename, so hero/about/blog/OG/Twitter/
+  JSON-LD references all pick it up with no code change). Binary upload
+  pending: GitHub connector push is UTF-8 text only and SSH is blocked in
+  this environment, so the file must be uploaded byte-safe via GitHub web
+  UI on branch react-19-upgrade (replace apps/web/public/
+  kaushal-headshot.png) before merge; until then the live preview still
+  shows the old photo. Prepared file: workspace/your_files/
+  kaushal-avatar-portrait.jpg. Same pending-binary caveat as resume PDF.
