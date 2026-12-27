@@ -16,7 +16,7 @@ const inkRule = "border-[rgb(var(--ink-panel-text)/0.22)]";
 const inkGhost =
   "btn-ghost !border-[rgb(var(--ink-panel-text)/0.35)] !text-[rgb(var(--ink-panel-text))]";
 const fieldClass =
-  "mt-2 w-full border border-[rgb(var(--ink-panel-text)/0.3)] bg-transparent px-4 py-3 text-[15px] text-[rgb(var(--ink-panel-text))] outline-none transition-colors placeholder:text-[rgb(var(--ink-panel-text)/0.4)] focus:border-[rgb(var(--gold))]";
+  "mt-2 w-full border border-[rgb(var(--ink-panel-text)/0.3)] bg-transparent px-4 py-3 text-base text-[rgb(var(--ink-panel-text))] outline-none transition-colors placeholder:text-[rgb(var(--ink-panel-text)/0.4)] focus:border-[rgb(var(--gold))]";
 const labelClass =
   "block text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--ink-panel-text)/0.68)]";
 
@@ -139,7 +139,7 @@ export function Contact() {
           </div>
         </Reveal>
 
-        <div className="mt-20 grid gap-16 lg:grid-cols-2 lg:gap-20">
+        <div className="mt-12 grid gap-12 md:mt-20 lg:grid-cols-2 lg:gap-20">
           {/* Direct lines */}
           <Reveal>
             <div className="flex items-baseline justify-between gap-4">
@@ -182,7 +182,7 @@ export function Contact() {
                 <button
                   type="button"
                   onClick={() => handleCopy(site.publicEmail, "email")}
-                  className="shrink-0 rounded-full border border-[rgb(var(--ink-panel-text)/0.35)] px-4 py-1.5 text-xs font-semibold transition-colors hover:border-[rgb(var(--gold))]"
+                  className="shrink-0 rounded-full border border-[rgb(var(--ink-panel-text)/0.35)] min-h-[44px] px-4 py-2 text-xs font-semibold transition-colors hover:border-[rgb(var(--gold))]"
                 >
                   {copiedKey === "email" ? "✓ Copied" : "Copy"}
                 </button>
@@ -198,7 +198,7 @@ export function Contact() {
                 <button
                   type="button"
                   onClick={() => handleCopy(site.phoneDisplay, "phone")}
-                  className="shrink-0 rounded-full border border-[rgb(var(--ink-panel-text)/0.35)] px-4 py-1.5 text-xs font-semibold transition-colors hover:border-[rgb(var(--gold))]"
+                  className="shrink-0 rounded-full border border-[rgb(var(--ink-panel-text)/0.35)] min-h-[44px] px-4 py-2 text-xs font-semibold transition-colors hover:border-[rgb(var(--gold))]"
                 >
                   {copiedKey === "phone" ? "✓ Copied" : "Copy"}
                 </button>
@@ -251,7 +251,7 @@ export function Contact() {
                     playChime();
                     downloadResume("Kaushal_Kumar_Resume.pdf");
                   }}
-                  className="shrink-0 rounded-full border border-[rgb(var(--ink-panel-text)/0.35)] px-4 py-1.5 text-xs font-semibold transition-colors hover:border-[rgb(var(--gold))]"
+                  className="shrink-0 rounded-full border border-[rgb(var(--ink-panel-text)/0.35)] min-h-[44px] px-4 py-2 text-xs font-semibold transition-colors hover:border-[rgb(var(--gold))]"
                 >
                   Download PDF ↓
                 </button>

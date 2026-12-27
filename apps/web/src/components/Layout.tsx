@@ -33,7 +33,7 @@ export function Layout(){
     <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden">
       <SkipLink/>
       <header className={`sticky top-0 z-40 w-full transition-colors ${scrolled?"border-b border-border-subtle bg-canvas/90 backdrop-blur-xl":"bg-canvas/60 backdrop-blur-md"}`}>
-        <div className="shell flex h-[72px] items-center justify-between gap-4">
+        <div className="shell flex h-[68px] items-center justify-between gap-3 md:h-[72px] md:gap-4">
           <Link to="/" className="shrink-0" aria-label={`${site.name}, home`}>
             <span className="font-display text-[22px] leading-none text-text-primary">Kaushal <em className="text-t-lime">Kumar</em></span>
             <span className="mt-1 hidden text-[11px] font-medium uppercase tracking-[0.18em] text-text-muted sm:block">Full-Stack &amp; GenAI · Bengaluru</span>
@@ -57,7 +57,7 @@ export function Layout(){
             <Link to="/#contact" className="hidden h-10 items-center rounded-full bg-t-lime px-4 text-sm font-semibold text-on-accent transition hover:-translate-y-px md:inline-flex">Contact</Link>
             <button type="button" aria-expanded={mobileNavOpen} aria-controls="mobile-navigation"
               aria-label={mobileNavOpen?"Close menu":"Open menu"} onClick={()=>setMobileNavOpen(o=>!o)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle text-text-secondary lg:hidden">
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border-subtle text-text-secondary lg:hidden">
               <Icon name={mobileNavOpen?"close":"menu"} className="h-4 w-4"/>
             </button>
           </div>
@@ -78,12 +78,12 @@ export function Layout(){
           <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setMobileNavOpen(false)}
             className="fixed inset-0 z-30 bg-canvas/70 backdrop-blur-sm lg:hidden" aria-hidden="true"/>
           <motion.nav id="mobile-navigation" aria-label="Mobile" initial={{opacity:0,y:-8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}}
-            transition={{duration:0.18}} className="fixed inset-x-0 top-[72px] z-40 border-b border-border-strong bg-canvas px-5 py-6 lg:hidden">
+            transition={{duration:0.18}} className="fixed inset-x-0 top-[68px] z-40 md:top-[72px] border-b border-border-strong bg-canvas px-5 py-6 lg:hidden">
             <ul className="mx-auto max-w-lg">
               {nav.map((item,i)=>{const on=isActive(item);return(
                 <li key={item.id} className="border-t border-border-subtle first:border-t-0">
                   <Link to={item.href} onClick={()=>setMobileNavOpen(false)}
-                    className={`flex items-baseline justify-between py-3.5 font-display text-2xl ${on?"text-t-lime":"text-text-primary"}`}>
+                    className={`flex min-h-[52px] items-center justify-between py-3 font-display text-2xl ${on?"text-t-lime":"text-text-primary"}`}>
                     <span><span className="mr-3 text-sm italic text-text-muted">{String(i+1).padStart(2,"0")}</span>{item.label}</span>
                     <span aria-hidden="true">→</span>
                   </Link>

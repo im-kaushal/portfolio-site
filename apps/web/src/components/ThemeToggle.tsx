@@ -22,7 +22,7 @@ export function ThemeToggle({ className = "" }: ThemeToggleProps) {
       role="switch"
       aria-checked={isDark}
       aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
-      className={`group relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-ink-2/80 text-steel transition-all duration-200 hover:border-amber hover:text-amber focus:outline-none focus-visible:ring-2 focus-visible:ring-amber [perspective:600px] ${className}`}
+      className={`group relative inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-ink-2/80 text-steel transition-all duration-200 hover:border-amber hover:text-amber focus:outline-none focus-visible:ring-2 focus-visible:ring-amber [perspective:600px] ${className}`}
     >
       <motion.div
         className="relative h-5 w-5 [transform-style:preserve-3d]"

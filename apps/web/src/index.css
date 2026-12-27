@@ -101,3 +101,28 @@ button:active,[role="button"]:active{transform:scale(.97)}
 @media(hover:none){.tm-card-interactive:hover{transform:none}}
 ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:rgb(var(--border-strong));border-radius:3px}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth iframe{pointer-events:none}
+
+/* Mobile friendliness pass (27 Dec 2026): audited at 360/390/430px.
+   No horizontal scroll, 44px+ tap targets, readable type, no iOS zoom. */
+@media(max-width:640px){
+  .shell{padding-inline:18px}
+  .chapter{padding-block:56px}
+  section{scroll-margin-top:76px}
+  .display-huge{font-size:clamp(42px,13vw,54px);line-height:1.02}
+  .display-lg{font-size:clamp(32px,9.5vw,40px)}
+  .display-md{font-size:clamp(24px,7vw,30px)}
+  .lede{font-size:16.5px;line-height:1.6}
+  .kicker{letter-spacing:.14em;gap:10px}
+  .kicker::after{min-width:20px}
+  .btn-ink,.btn-accent,.btn-ghost{min-height:48px;padding:13px 22px;justify-content:center;text-align:center}
+  .chip{min-height:32px}
+  .portrait-frame{margin-right:14px}
+  .portrait-frame::after{inset:10px -10px -10px 10px}
+  .eq span:nth-child(n+9){display:none}
+  input,select,textarea{font-size:16px!important}
+  pre{overflow-x:auto;max-width:100%}
+  table{display:block;overflow-x:auto;max-width:100%}
+  a,button{-webkit-tap-highlight-color:transparent}
+  footer nav a{display:inline-flex;align-items:center;min-height:44px}
+}
+body{overflow-wrap:break-word}

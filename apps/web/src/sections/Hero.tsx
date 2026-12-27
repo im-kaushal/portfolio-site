@@ -7,9 +7,9 @@ export function Hero() {
   const reduce = useReducedMotion();
   const rise = (delay:number)=> reduce?{}:{initial:{opacity:0,y:28},animate:{opacity:1,y:0},transition:{duration:0.8,delay,ease:[0.22,1,0.36,1]}};
   return (
-    <section id="overview" aria-labelledby="hero-title" className="shell pb-20 pt-14 md:pb-28 md:pt-24">
+    <section id="overview" aria-labelledby="hero-title" className="shell pb-14 pt-10 md:pb-28 md:pt-24">
       <motion.p {...rise(0)} className="kicker">{site.name} — {site.role}, {site.employer} · {site.location}</motion.p>
-      <div className="mt-10 grid gap-14 lg:grid-cols-12 lg:gap-8">
+      <div className="mt-8 grid gap-12 md:mt-10 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-8">
           <motion.h1 {...rise(0.06)} id="hero-title" className="display-huge text-text-primary">
             Software,<br/>composed with<br/><em className="text-t-lime">intent.</em>
@@ -19,10 +19,10 @@ export function Hero() {
             React/TypeScript frontends, Python/FastAPI backends and production GenAI — RAG, agents,
             MCP and LangGraph — for banking and hospitality enterprises. Read less, learn more.
           </motion.p>
-          <motion.div {...rise(0.24)} className="mt-10 flex flex-wrap items-center gap-4">
+          <motion.div {...rise(0.24)} className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <a href="#impact" className="btn-ink">See selected work <span aria-hidden="true">↓</span></a>
             <a href="#services" className="btn-accent">Hire me for a project</a>
-            <button type="button" onClick={()=>void downloadResume()} className="link-line text-sm text-text-primary">Download résumé</button>
+            <button type="button" onClick={()=>void downloadResume()} className="link-line inline-flex min-h-[44px] items-center justify-center text-sm text-text-primary sm:justify-start">Download résumé</button>
           </motion.div>
           <motion.p {...rise(0.3)} className="mt-10 max-w-xl text-sm leading-relaxed text-text-muted">
             For recruiters: full-stack, GenAI and forward-deployed roles. For clients: select
@@ -32,7 +32,7 @@ export function Hero() {
         <motion.figure {...rise(0.2)} className="lg:col-span-4 lg:pt-24">
           <div className="portrait-frame">
             <img src={site.headshotSrc} alt={`${site.name}, Full-Stack and GenAI Engineer`}
-              className="aspect-[4/5] w-full object-cover grayscale-[15%]" loading="eager"/>
+              className="aspect-[4/5] w-full object-cover grayscale-[15%]" loading="eager" fetchPriority="high" decoding="async" width={640} height={800}/>
           </div>
           <figcaption className="mt-5 flex items-baseline justify-between text-sm text-text-muted">
             <span className="font-display italic text-text-secondary">{site.name}</span><span>Bengaluru, India</span>
@@ -41,7 +41,7 @@ export function Hero() {
         </motion.figure>
       </div>
       <motion.ul {...rise(0.36)} aria-label="Key metrics"
-        className="mt-20 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-border-strong pt-10 md:grid-cols-5">
+        className="mt-14 grid grid-cols-2 gap-x-5 gap-y-8 md:mt-20 md:gap-x-8 md:gap-y-10 border-t border-border-strong pt-10 md:grid-cols-5">
         {heroMetrics.map((m,i)=>(
           <li key={m.label}>
             <span className="font-display text-sm italic text-t-lime">{String(i+1).padStart(2,"0")}</span>

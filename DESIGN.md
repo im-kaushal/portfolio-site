@@ -203,3 +203,6 @@ older frontend PDF (binary route pending).
 - Per-route meta via `src/lib/seo.ts` `usePageSeo` on /, /profile, /craft, /blog, /work/:slug (blog posts already set their own). Static index.html defaults remain for non-JS crawlers.
 - Sitemap: /profile and /craft entries formatted with priority/changefreq, all lastmod 2026-12-27; robots.txt already allows all + sitemap reference.
 - Honest caveat: ranking depends on Google indexing, backlinks, competition and content freshness; after merge, resubmit sitemap in Google Search Console and request indexing for /.
+
+## Mobile friendliness pass (27 Dec 2026, PR #34)
+Audited layout primitives/components for 360/390/430px (no screenshot tool in this environment; CSS-level audit): smaller display type and chapter padding on phones, 18px shell gutters, hero CTAs stack full-width with 48px targets, résumé link 44px, nav/theme buttons 44px, mobile menu rows 52px, footer links 44px, contact copy buttons 44px, form inputs 16px (no iOS auto-zoom), portrait gold frame kept inside viewport, audio player compact with fewer EQ bars, metrics tighter 2-col, pre/table scroll inside their box, headshot preloaded + fetchPriority high for mobile LCP, audio preload=metadata only (930KB mp3 not forced). No horizontal scroll: body overflow-x hidden plus frame/ticker containment.
