@@ -121,7 +121,7 @@ the diff; routes /, /blog, /blog/:slug, /work/:slug, 404 unchanged; audio intro
 older frontend PDF (binary route pending).
 
 ### Codebase analysis (drove the change)
-- Architecture: pnpm monorepo (112 tracked files). apps/web = React 18 + Vite 6 +
+- Architecture: pnpm monorepo (112 tracked files). apps/web = React 19 + Vite 6 +
   TS + Tailwind 3 SPA (~20k LOC src); apps/api = NestJS contact/health API with
   Jest specs; api/index.ts + vercel.json serverless rewrites; scripts/ = one-off
   Python content builders. Root deps carry Nest/GenAI/Resend for API + dev proxy
@@ -156,8 +156,21 @@ older frontend PDF (binary route pending).
   canonical, robots, sitemap 14 URLs, verification file); SPA caveat — blog/case
   pages set document.title only, no per-route meta/SSR, so crawlers see home meta.
 - Assets/build: Vercel build = root npm run build (api + web + copy script),
-  output dist, SPA rewrite + /api function. Deps current-ish (React 18, Vite 6,
+  output dist, SPA rewrite + /api function. Deps current-ish (React 19, Vite 6,
   Tailwind 3.4, framer-motion 11, gsap, lenis, auto-animate, hairline);
   packageManager pnpm@9.15.4 but scripts call npm workspaces — pick one.
 - Build verified locally 27 Dec: tsc clean, vite build passes (chunk-size
   warning only). No screenshot in this environment; Vercel preview is the check.
+
+- React 19 upgrade (27 Dec 2026, Kaushal approved, PR #32 branch):
+  react/react-dom ^18.3.1 -> ^19.0.0 (resolved 19.3.0), @types/react
+  ^18.3.18 -> ^19.0.0 (19.3.4), @types/react-dom ^18.3.5 -> ^19.0.0
+  (19.3.0). No peer upgrades needed: framer-motion 11.18.2, react-router-dom
+  6.30.6, @vercel/analytics 2.0.1, lenis 1.3.26, @lucasmarkes/hairline 0.5.1,
+  @formkit/auto-animate, gsap, @vitejs/plugin-react 4.7/Vite 6.4 and
+  Tailwind 3.4 all declare React 19-compatible peers. No code changes were
+  required (createRoot already used; no legacy context/defaultProps/
+  ReactDOM.render; all useRef calls pass an initial arg). NestJS API
+  untouched. Verified: tsc clean, root npm run build passes (pre-existing
+  chunk-size warning only), greeting.mp3 present in dist. This also unblocks
+  React-19-only packages (e.g. Astryx) noted above.
