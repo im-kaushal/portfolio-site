@@ -1,4 +1,7 @@
+import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import gsap from "gsap";
+import { TextLoop } from "../components/ui/TextLoop";
 import { site } from "../content/site";
 import { heroMetrics, heroTelemetry, toneDot, toneText } from "../content/telemetry";
 import { Icon } from "../components/telemetry/Icon";
@@ -14,6 +17,32 @@ export function Hero() {
           animate: { opacity: 1, y: 0 },
           transition: { duration: 0.5, delay, ease: [0.23, 1, 0.32, 1] },
         };
+
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+
+  // GSAP (free standard licence, incl. plugins since 2025): one precise
+  // timeline for the headline word stagger. Everything else stays on
+  // framer-motion; GSAP is used only where a timeline beats variants.
+  useEffect(() => {
+    if (reduce || !headlineRef.current) return;
+    const words = headlineRef.current.querySelectorAll("[data-hero-word]");
+    const tween = gsap.fromTo(
+      words,
+      { yPercent: 110, opacity: 0 },
+      {
+        yPercent: 0,
+        opacity: 1,
+        duration: 0.7,
+        stagger: 0.055,
+        ease: "power3.out",
+        delay: 0.05,
+      },
+    );
+    return () => {
+      tween.kill();
+      gsap.set(words, { clearProps: "all" });
+    };
+  }, [reduce]);
 
   return (
     <section
@@ -36,20 +65,44 @@ export function Hero() {
           </span>
         </motion.div>
 
-        <motion.h1
-          {...rise(0.05)}
+        <h1
+          ref={headlineRef}
           id="hero-title"
+          aria-label={`${heroTelemetry.headlineLead} ${heroTelemetry.headlineAccent}${heroTelemetry.headlineTail}`}
           className="font-display text-display-hero-mobile text-text-primary md:text-display-hero lg:text-[64px] lg:leading-[72px]"
         >
-          {heroTelemetry.headlineLead}{" "}
-          <span className="text-t-lime underline decoration-t-lime/60 decoration-2 underline-offset-[6px]">
-            {heroTelemetry.headlineAccent}
+          <span aria-hidden="true">
+            {heroTelemetry.headlineLead.split(" ").map((w) => (
+              <span key={w} className="inline-block overflow-hidden pb-1 align-bottom">
+                <span data-hero-word className="inline-block">{w}&nbsp;</span>
+              </span>
+            ))}
+            <span className="inline-block overflow-hidden pb-1 align-bottom">
+              <span
+                data-hero-word
+                className="inline-block text-t-lime underline decoration-t-lime/60 decoration-2 underline-offset-[6px]"
+              >
+                {heroTelemetry.headlineAccent}
+              </span>
+            </span>
+            {heroTelemetry.headlineTail.split(" ").filter(Boolean).map((w, i) => (
+              <span key={`${w}-${i}`} className="inline-block overflow-hidden pb-1 align-bottom">
+                <span data-hero-word className="inline-block">&nbsp;{w}</span>
+              </span>
+            ))}
           </span>
-          {heroTelemetry.headlineTail}
-        </motion.h1>
+        </h1>
 
         <motion.p {...rise(0.1)} className="max-w-2xl text-base leading-relaxed text-text-secondary md:text-lg">
           {heroTelemetry.lead}
+        </motion.p>
+
+        <motion.p {...rise(0.13)} className="font-mono text-xs uppercase tracking-wider text-text-muted">
+          Currently shipping{" "}
+          <TextLoop
+            className="text-t-lime"
+            items={["production RAG", "MCP servers", "LangGraph agents", "React systems"]}
+          />
         </motion.p>
 
         {/* Metric tiles */}

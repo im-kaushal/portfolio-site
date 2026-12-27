@@ -416,7 +416,7 @@ export function LcpInteractiveLab() {
               <motion.div
                 layout
                 style={{ width: `${(metrics.loadDuration / metrics.totalMs) * 100}%` }}
-                className="bg-purple-500/80 hover:bg-purple-500 transition-colors relative group cursor-pointer"
+                className="bg-t-indigo/80 hover:bg-t-indigo transition-colors relative group cursor-pointer"
                 title={`Resource Load Duration: ${metrics.loadDuration}ms`}
               />
               <motion.div
@@ -448,7 +448,7 @@ export function LcpInteractiveLab() {
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-sm bg-purple-500/80 shrink-0" />
+                <span className="h-3 w-3 rounded-sm bg-t-indigo/80 shrink-0" />
                 <div className="leading-tight">
                   <span className="text-steel block">3. Load Duration</span>
                   <strong className="text-paper font-bold">{metrics.loadDuration}ms</strong>

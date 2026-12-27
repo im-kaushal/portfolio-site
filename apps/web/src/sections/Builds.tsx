@@ -1,11 +1,13 @@
 import { personalProjects, type PersonalProject } from "../content/site";
 import { CardSpotlight } from "../components/ui/CardSpotlight";
+import { Branches } from "@lucasmarkes/hairline/react";
 
 export function Builds() {
   return (
     <section id="builds" className="relative mx-auto w-full max-w-shell scroll-mt-24 px-4 py-10 md:px-12 md:py-14">
       {/* Header */}
-      <div className="flex flex-col max-w-2xl">
+      <div className="flex items-end justify-between gap-8">
+        <div className="flex flex-col max-w-2xl">
         <span className="section-label">
             09. Open Source & Experimental
           </span>
@@ -15,6 +17,8 @@ export function Builds() {
         <p className="mt-3 text-sm leading-relaxed text-text-muted md:text-base">
           Open-source developer tools, AI-assisted agents, and web applications exploring emerging patterns in modern frontend engineering, LLM orchestration, and high-performance client architectures.
         </p>
+        </div>
+        <Branches play intensity={0.6} label="Isometric line figure of a branching commit graph" className="hairline-figure hidden w-56 shrink-0 lg:block" />
       </div>
 
       {/* Grid */}

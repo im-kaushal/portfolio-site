@@ -1,11 +1,15 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
+import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { blogPosts, blogCategories } from "../content/blogs";
 import { CardSpotlight } from "../components/ui/CardSpotlight";
 import { BorderBeam } from "../components/ui/BorderBeam";
 
 export function BlogListPage() {
+  // AutoAnimate (MIT, ~3kb): filter/search list transitions with zero
+  // config; honours prefers-reduced-motion itself.
+  const [gridRef] = useAutoAnimate<HTMLDivElement>({ duration: 260 });
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
@@ -165,18 +169,9 @@ export function BlogListPage() {
       </div>
 
       {/* Articles Grid */}
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
-        <AnimatePresence>
+      <div ref={gridRef} className="mt-8 grid gap-6 md:grid-cols-2">
           {filteredPosts.map((post) => (
-            <motion.div
-              key={post.slug}
-              layout
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.25 }}
-              className="h-full"
-            >
+            <div key={post.slug} className="h-full">
               <Link to={`/blog/${post.slug}`} className="block h-full group">
                 <CardSpotlight className="h-full p-6 sm:p-7 flex flex-col justify-between border border-line/70 bg-ink-2/80 hover:-translate-y-1 hover:border-amber/40 transition-all">
                   <div>
@@ -225,9 +220,8 @@ export function BlogListPage() {
                   </div>
                 </CardSpotlight>
               </Link>
-            </motion.div>
+            </div>
           ))}
-        </AnimatePresence>
       </div>
 
       {filteredPosts.length === 0 && (

@@ -240,7 +240,7 @@ export function TerminalRunner() {
           <Block>
             <div className="grid grid-cols-[auto_1fr] gap-x-3 text-text-secondary">
               <span className="text-t-lime">user</span><span>im-kaushal@kausal.in</span>
-              <span className="text-t-lime">role</span><span>Frontend Software Engineer (SDE II)</span>
+              <span className="text-t-lime">role</span><span>Full-Stack & GenAI Engineer</span>
               <span className="text-t-lime">uptime</span><span>{site.years} years in production</span>
               <span className="text-t-lime">runtime</span><span>React · Angular · React Native · TypeScript</span>
               <span className="text-t-lime">certs</span><span>AWS DVA · Claude CCA-F / CCDV-F</span>

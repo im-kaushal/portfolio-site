@@ -18,10 +18,10 @@ export const engineer: Engineer = {
   identity: {
     handle: "im-kaushal",
     fullName: "${site.name}",
-    role: "Frontend Software Engineer (SDE II)",
+    role: "Full-Stack & GenAI Engineer",
     experienceYears: 3.5,
     location: "Bengaluru, India",
-    focus: "Frontend, Mobile & Full-Stack",
+    focus: "Full-Stack, GenAI, Frontend & Mobile",
   },
   enterprisePortfolio: {
     employer: "${site.employer}",
