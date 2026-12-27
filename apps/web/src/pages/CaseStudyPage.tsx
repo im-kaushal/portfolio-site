@@ -1,7 +1,15 @@
 import { Link, useParams } from "react-router-dom";
 import { caseStudies } from "../content/site";
-import { CardSpotlight } from "../components/ui/CardSpotlight";
-import { BorderBeam } from "../components/ui/BorderBeam";
+import { Reveal } from "../components/ui/Chapter";
+
+function SectionHead({ no, children }: { no: string; children: string }) {
+  return (
+    <div className="flex items-baseline gap-4">
+      <span className="font-display text-lg italic text-t-lime">{no}</span>
+      <h2 className="display-md text-text-primary">{children}</h2>
+    </div>
+  );
+}
 
 export function CaseStudyPage() {
   const { slug } = useParams();
@@ -9,126 +17,127 @@ export function CaseStudyPage() {
 
   if (!study) {
     return (
-      <main id="main" className="mx-auto max-w-4xl px-4 sm:px-6 py-24 text-center">
-        <h1 className="text-3xl font-bold text-paper">Case Study Not Found</h1>
-        <p className="mt-2 text-sm text-steel">The requested project profile could not be located.</p>
-        <Link
-          to="/"
-          className="mt-6 inline-flex items-center gap-1.5 rounded-xl bg-amber px-5 py-2.5 text-xs font-semibold text-on-accent hover:bg-amber-dim transition-colors"
-        >
-          ← Return to Portfolio Overview
+      <main id="main" className="shell chapter">
+        <p className="kicker">
+          <span className="no">—</span> Case study
+        </p>
+        <h1 className="display-lg mt-8 text-text-primary">Case study not found.</h1>
+        <p className="lede mt-6 max-w-xl">
+          The requested project profile could not be located.
+        </p>
+        <Link to="/" className="btn-ink mt-10">
+          ← Return to portfolio overview
         </Link>
       </main>
     );
   }
 
+  const meta = [
+    { label: "Client", value: study.client },
+    { label: "Period", value: study.period },
+    { label: "Role", value: study.role },
+  ];
+
   return (
-    <article className="relative mx-auto max-w-4xl px-4 sm:px-6 md:px-8 py-12 md:py-20">
-      {/* Breadcrumb Navigation */}
-      <Link
-        to="/#impact"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-steel hover:text-amber transition-colors mb-8"
-      >
-        <span>← Back to Selected Work</span>
-      </Link>
-
-      {/* Header */}
-      <div className="flex flex-wrap items-center gap-2.5">
-        <span className="rounded-lg bg-phosphor/10 border border-phosphor/30 px-3 py-1 text-xs font-semibold text-phosphor">
-          {study.client}
-        </span>
-        <span className="text-xs font-mono text-steel">{study.period}</span>
-      </div>
-
-      <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight text-paper">
-        {study.title}
-      </h1>
-      <p className="mt-2 font-mono text-xs text-amber font-semibold">
-        {study.role}
-      </p>
-
-      <p className="mt-6 text-base sm:text-lg leading-relaxed text-steel">
-        {study.blurb}
-      </p>
-
-      {/* Tech Stack Chips */}
-      <div className="mt-8 border-y border-line/60 py-6">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-paper font-mono">
-          Technologies & Tools Deployed
-        </h2>
-        <ul className="mt-3 flex flex-wrap gap-2">
-          {study.stack.map((s) => (
-            <li
-              key={s}
-              className="rounded-lg border border-line/80 bg-ink-2/80 px-3 py-1 font-mono text-xs text-paper"
-            >
-              {s}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Highlights Spotlight Card */}
-      <section className="mt-10">
-        <h2 className="text-xl font-bold text-paper">Key Engineering Highlights</h2>
-        <CardSpotlight className="mt-4 p-6 sm:p-8">
-          <BorderBeam size={200} duration={10} colorFrom="#00ff66" colorTo="#38bdf8" />
-          <ul className="space-y-3.5">
-            {study.highlights.map((h, i) => (
-              <li key={i} className="flex items-start gap-3 text-sm text-steel leading-relaxed">
-                <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-amber" />
-                <span>{h}</span>
-              </li>
-            ))}
-          </ul>
-        </CardSpotlight>
-      </section>
-
-      {/* Measurable Outcomes Grid */}
-      <section className="mt-10">
-        <h2 className="text-xl font-bold text-paper">Measurable Outcomes</h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {study.outcomes.map((o, i) => (
-            <CardSpotlight key={i} className="p-5 flex items-start gap-3">
-              <span className="text-phosphor text-lg font-bold">✓</span>
-              <p className="text-sm font-medium text-paper leading-relaxed">{o}</p>
-            </CardSpotlight>
-          ))}
-        </div>
-      </section>
-
-      {/* Architecture & Decisions */}
-      <section className="mt-10">
-        <h2 className="text-xl font-bold text-paper">Architectural Patterns & Solutions</h2>
-        <CardSpotlight className="mt-4 p-6 sm:p-8">
-          <ul className="space-y-3.5">
-            {study.architecture.map((item, i) => (
-              <li key={i} className="flex items-start gap-3 text-sm text-steel leading-relaxed">
-                <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-phosphor" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </CardSpotlight>
-      </section>
-
-      {/* Bottom Action */}
-      <div className="mt-12 pt-8 border-t border-line/60 flex items-center justify-between">
+    <article className="shell chapter">
+      <Reveal>
         <Link
           to="/#impact"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-ink-2 px-4 py-2.5 text-xs font-medium text-paper hover:border-amber hover:text-amber transition-colors"
+          className="text-sm font-semibold text-text-muted transition-colors hover:text-t-lime"
         >
-          ← Return to All Case Studies
+          ← Back to selected work
         </Link>
 
+        <p className="kicker mt-12">
+          <span className="no">Case study</span> {study.client}
+        </p>
+        <h1 className="display-lg mt-8 max-w-4xl text-text-primary">{study.title}</h1>
+        <p className="lede mt-8 max-w-3xl">{study.blurb}</p>
+
+        {/* Ruled meta */}
+        <dl className="mt-14 grid gap-x-10 border-b border-border-subtle sm:grid-cols-3">
+          {meta.map((m) => (
+            <div key={m.label} className="border-t border-border-strong py-5">
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-text-muted">
+                {m.label}
+              </dt>
+              <dd className="mt-2 font-display text-xl italic text-text-primary">{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {/* Technologies */}
+        <div className="mt-10">
+          <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-text-muted">
+            Technologies &amp; tools
+          </h2>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {study.stack.map((s) => (
+              <li key={s} className="chip">{s}</li>
+            ))}
+          </ul>
+        </div>
+      </Reveal>
+
+      {/* Highlights */}
+      <Reveal className="mt-20">
+        <SectionHead no="01">Key engineering highlights</SectionHead>
+        <div className="mt-6">
+          {study.highlights.map((h, i) => (
+            <div key={i} className="index-row md:grid-cols-[80px_1fr] md:gap-8">
+              <span className="font-display text-xl italic text-t-lime">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <p className="max-w-3xl text-base leading-relaxed text-text-secondary">{h}</p>
+            </div>
+          ))}
+          <div className="rule" aria-hidden="true" />
+        </div>
+      </Reveal>
+
+      {/* Outcomes */}
+      <Reveal className="mt-20">
+        <SectionHead no="02">Measurable outcomes</SectionHead>
+        <div className="mt-6 grid gap-x-12 md:grid-cols-2">
+          {study.outcomes.map((o, i) => (
+            <div key={i} className="flex items-start gap-4 border-t border-border-subtle py-6">
+              <span aria-hidden="true" className="font-display text-xl italic text-t-lime">✓</span>
+              <p className="text-[15px] leading-relaxed text-text-primary">{o}</p>
+            </div>
+          ))}
+        </div>
+        <div className="rule" aria-hidden="true" />
+      </Reveal>
+
+      {/* Architecture */}
+      <Reveal className="mt-20">
+        <SectionHead no="03">Architectural patterns &amp; solutions</SectionHead>
+        <div className="mt-6">
+          {study.architecture.map((item, i) => (
+            <div key={i} className="index-row md:grid-cols-[80px_1fr] md:gap-8">
+              <span className="font-display text-xl italic text-t-lime">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <p className="max-w-3xl text-base leading-relaxed text-text-secondary">{item}</p>
+            </div>
+          ))}
+          <div className="rule" aria-hidden="true" />
+        </div>
+      </Reveal>
+
+      {/* Bottom actions */}
+      <div className="mt-16 flex flex-wrap items-center justify-between gap-4">
+        <Link to="/#impact" className="btn-ghost">
+          ← Return to all case studies
+        </Link>
         <a
           href="#contact"
           onClick={() => {
             window.location.href = "/#contact";
           }}
-          className="rounded-xl bg-amber px-4 py-2.5 text-xs font-semibold text-on-accent hover:bg-amber-dim transition-colors"
+          className="btn-ink"
         >
-          Discuss This Project →
+          Discuss this project →
         </a>
       </div>
     </article>

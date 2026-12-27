@@ -3,13 +3,18 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { blogPosts, blogCategories } from "../content/blogs";
-import { CardSpotlight } from "../components/ui/CardSpotlight";
-import { BorderBeam } from "../components/ui/BorderBeam";
+import { Reveal } from "../components/ui/Chapter";
+
+const PART_BADGES: Record<string, string> = {
+  "anthropic-claude-certified-developer-foundations-ccdv-f-guide": "Part 1 · Blueprint",
+  "anthropic-ccdv-f-exam-quick-tips-trap-elimination-guide": "Part 2 · Tips & cheat sheet",
+  "anthropic-ccdv-f-interactive-mock-test-practice-scenarios": "Part 3 · Mock exam",
+};
 
 export function BlogListPage() {
   // AutoAnimate (MIT, ~3kb): filter/search list transitions with zero
   // config; honours prefers-reduced-motion itself.
-  const [gridRef] = useAutoAnimate<HTMLDivElement>({ duration: 260 });
+  const [listRef] = useAutoAnimate<HTMLDivElement>({ duration: 260 });
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
@@ -30,86 +35,70 @@ export function BlogListPage() {
   const featuredPost = blogPosts.find((p) => p.featured) ?? blogPosts[0];
 
   return (
-    <div className="relative mx-auto max-w-7xl px-4 sm:px-6 md:px-8 py-12 md:py-20 w-full min-w-0">
+    <div className="shell chapter">
       {/* Header */}
-      <div className="max-w-3xl">
-        <div className="flex items-center gap-2">
-          <span className="font-mono text-xs font-semibold uppercase tracking-wider text-amber">
-            Engineering Insights
-          </span>
-          <span className="rounded-full bg-phosphor/10 border border-phosphor/30 px-2 py-0.5 font-mono text-[10px] text-phosphor">
-            Technical Blog
-          </span>
-        </div>
-        <h1 className="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight text-paper leading-[1.1]">
-          Architecture, Performance & Systems Engineering
-        </h1>
-        <p className="mt-4 text-base sm:text-lg text-steel leading-relaxed">
-          In-depth technical writeups on web performance optimization, virtualized data grids, offline-first mobile architecture, and JavaScript runtime internals from enterprise production deployments at scale.
+      <Reveal>
+        <p className="kicker">
+          <span className="no">Writing</span> Engineering insights
         </p>
-      </div>
+        <h1 className="display-lg mt-8 max-w-4xl text-text-primary">
+          Architecture, performance &amp; <em className="italic text-t-lime">systems engineering.</em>
+        </h1>
+        <p className="lede mt-8 max-w-3xl">
+          In-depth technical writeups on web performance optimization, virtualized data grids,
+          offline-first mobile architecture, and JavaScript runtime internals from enterprise
+          production deployments at scale.
+        </p>
+      </Reveal>
 
-      {/* Featured Article Card with BorderBeam */}
+      {/* Featured article */}
       {selectedCategory === "All" && !searchQuery && (
-        <div className="mt-10">
-          <span className="text-xs font-mono uppercase tracking-wider text-steel block mb-3">
-            Featured Deep Dive
-          </span>
-          <Link to={`/blog/${featuredPost.slug}`} className="block group">
-            <CardSpotlight className="relative p-6 sm:p-9 border border-line/80 bg-ink-2/90 overflow-hidden hover:border-amber/50 transition-all">
-              <BorderBeam size={220} duration={9} colorFrom="#00ff66" colorTo="#38bdf8" />
+        <Reveal className="mt-16">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-text-muted">
+            Featured deep dive
+          </p>
+          <Link
+            to={`/blog/${featuredPost.slug}`}
+            className="group mt-4 block border-y border-border-strong py-10 md:py-12"
+          >
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 text-sm text-text-muted">
+              <span className="font-semibold uppercase tracking-[0.14em] text-t-lime">
+                {featuredPost.category}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>{featuredPost.readTime}</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-display italic">{featuredPost.publishedAt}</span>
+              {featuredPost.views && (
+                <span className="ml-auto">{featuredPost.views} reads</span>
+              )}
+            </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-steel">
-                <div className="flex items-center gap-2.5">
-                  <span className="rounded-md bg-amber/10 border border-amber/30 px-2.5 py-0.5 text-amber font-medium">
-                    {featuredPost.category}
-                  </span>
-                  <span>•</span>
-                  <span>{featuredPost.readTime}</span>
-                  <span>•</span>
-                  <span>{featuredPost.publishedAt}</span>
-                </div>
-                {featuredPost.views && (
-                  <span className="text-phosphor font-medium">
-                    👁 {featuredPost.views} reads
-                  </span>
-                )}
-              </div>
+            <h2 className="display-md mt-6 max-w-4xl text-text-primary transition-colors group-hover:text-t-lime md:text-[44px] md:leading-[1.15]">
+              {featuredPost.title}
+            </h2>
 
-              <h2 className="mt-4 text-xl sm:text-3xl font-bold text-paper group-hover:text-amber transition-colors leading-tight">
-                {featuredPost.title}
-              </h2>
+            <p className="mt-5 max-w-3xl text-base leading-relaxed text-text-secondary">
+              {featuredPost.description}
+            </p>
 
-              <p className="mt-3 text-sm sm:text-base text-steel leading-relaxed max-w-4xl">
-                {featuredPost.description}
-              </p>
-
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-line/60">
-                <div className="flex flex-wrap gap-1.5">
-                  {featuredPost.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-lg border border-line/70 bg-ink-3/70 px-2.5 py-0.5 text-[11px] font-mono text-steel"
-                    >
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-amber group-hover:underline">
-                  <span>Read Deep Dive</span>
-                  <span>→</span>
-                </span>
-              </div>
-            </CardSpotlight>
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+              <ul className="flex flex-wrap gap-2">
+                {featuredPost.tags.map((tag) => (
+                  <li key={tag} className="chip">#{tag}</li>
+                ))}
+              </ul>
+              <span className="link-line text-sm text-text-primary">
+                Read deep dive <span aria-hidden="true">→</span>
+              </span>
+            </div>
           </Link>
-        </div>
+        </Reveal>
       )}
 
-      {/* Filter Tabs & Search Bar */}
-      <div className="mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line/60 pb-5">
-        {/* Category Pills */}
-        <div className="flex flex-wrap gap-1.5">
+      {/* Filters & search */}
+      <div className="mt-16 flex flex-col justify-between gap-6 border-b border-border-strong pb-6 lg:flex-row lg:items-end">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
           {blogCategories.map((cat) => {
             const isActive = selectedCategory === cat;
             return (
@@ -117,15 +106,18 @@ export function BlogListPage() {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                  isActive ? "text-paper font-semibold" : "text-steel hover:text-paper"
+                aria-pressed={isActive}
+                className={`relative rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
+                  isActive
+                    ? "text-canvas"
+                    : "text-text-secondary hover:text-text-primary"
                 }`}
               >
                 {isActive && (
-                  <motion.div
+                  <motion.span
                     layoutId="activeBlogCat"
-                    className="absolute inset-0 rounded-full bg-ink-3 border border-line/80 shadow-sm"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-text-primary"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
                 <span className="relative z-10">{cat}</span>
@@ -134,20 +126,24 @@ export function BlogListPage() {
           })}
         </div>
 
-        {/* Search Input */}
-        <div className="relative w-full sm:w-64">
+        <div className="relative w-full lg:w-72">
+          <label htmlFor="blog-search" className="sr-only">
+            Search articles
+          </label>
           <input
+            id="blog-search"
             type="text"
-            placeholder="Search articles, tags..."
+            placeholder="Search articles, tags…"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-xl border border-line/80 bg-ink-2/80 px-3.5 py-2 pl-9 text-xs text-paper placeholder-steel/60 outline-none focus:border-amber transition-colors"
+            className="w-full border-b border-border-strong bg-transparent py-2.5 pl-8 pr-8 text-sm text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-t-lime"
           />
           <svg
-            className="absolute left-3 top-2.5 h-3.5 w-3.5 text-steel"
+            className="absolute left-0 top-3 h-4 w-4 text-text-muted"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
+            aria-hidden="true"
           >
             <path
               strokeLinecap="round"
@@ -160,7 +156,8 @@ export function BlogListPage() {
             <button
               type="button"
               onClick={() => setSearchQuery("")}
-              className="absolute right-2.5 top-2 text-xs text-steel hover:text-paper"
+              aria-label="Clear search"
+              className="absolute right-0 top-2.5 text-sm text-text-muted hover:text-text-primary"
             >
               ✕
             </button>
@@ -168,75 +165,64 @@ export function BlogListPage() {
         </div>
       </div>
 
-      {/* Articles Grid */}
-      <div ref={gridRef} className="mt-8 grid gap-6 md:grid-cols-2">
-          {filteredPosts.map((post) => (
-            <div key={post.slug} className="h-full">
-              <Link to={`/blog/${post.slug}`} className="block h-full group">
-                <CardSpotlight className="h-full p-6 sm:p-7 flex flex-col justify-between border border-line/70 bg-ink-2/80 hover:-translate-y-1 hover:border-amber/40 transition-all">
-                  <div>
-                    <div className="flex items-center justify-between text-xs font-mono text-steel">
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="rounded bg-amber/10 border border-amber/20 px-2 py-0.5 text-amber text-[11px] font-medium">
-                          {post.category}
-                        </span>
-                        {post.slug === "anthropic-claude-certified-developer-foundations-ccdv-f-guide" && (
-                          <span className="rounded bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 text-emerald-400 text-[10px] font-bold">
-                            PART 1 • BLUEPRINT
-                          </span>
-                        )}
-                        {post.slug === "anthropic-ccdv-f-exam-quick-tips-trap-elimination-guide" && (
-                          <span className="rounded bg-amber/15 border border-amber/30 px-1.5 py-0.5 text-amber text-[10px] font-bold">
-                            PART 2 • TIPS & CHEAT SHEET
-                          </span>
-                        )}
-                        {post.slug === "anthropic-ccdv-f-interactive-mock-test-practice-scenarios" && (
-                          <span className="rounded bg-phosphor/15 border border-phosphor/30 px-1.5 py-0.5 text-phosphor text-[10px] font-bold">
-                            PART 3 • MOCK EXAM
-                          </span>
-                        )}
-                      </div>
-                      <span>{post.readTime}</span>
-                    </div>
+      {/* Article index */}
+      <div ref={listRef}>
+        {filteredPosts.map((post) => (
+          <div key={post.slug}>
+            <Link
+              to={`/blog/${post.slug}`}
+              className="index-row group md:grid-cols-[160px_1fr_160px] md:gap-10"
+            >
+              <div>
+                <p className="font-display text-lg italic text-t-lime">{post.publishedAt}</p>
+                <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-text-muted">
+                  {post.category}
+                </p>
+                {PART_BADGES[post.slug] && (
+                  <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-t-lime">
+                    {PART_BADGES[post.slug]}
+                  </p>
+                )}
+              </div>
 
-                    <h3 className="mt-3.5 text-lg sm:text-xl font-bold text-paper group-hover:text-amber transition-colors leading-snug">
-                      {post.title}
-                    </h3>
+              <div>
+                <h3 className="display-md text-text-primary transition-colors group-hover:text-t-lime">
+                  {post.title}
+                </h3>
+                <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-text-secondary line-clamp-3">
+                  {post.description}
+                </p>
+              </div>
 
-                    <p className="mt-2.5 text-xs sm:text-sm text-steel leading-relaxed line-clamp-3">
-                      {post.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 pt-4 border-t border-line/60 flex items-center justify-between text-xs">
-                    <span className="font-mono text-[11px] text-steel">
-                      {post.publishedAt}
-                    </span>
-
-                    <span className="font-mono text-xs font-semibold text-amber group-hover:underline flex items-center gap-1">
-                      <span>Read Article</span>
-                      <span>→</span>
-                    </span>
-                  </div>
-                </CardSpotlight>
-              </Link>
-            </div>
-          ))}
+              <div className="flex items-baseline gap-4 text-sm text-text-muted md:flex-col md:items-end md:gap-2 md:text-right">
+                <span>{post.readTime}</span>
+                <span className="link-line text-text-primary">
+                  Read article <span aria-hidden="true">→</span>
+                </span>
+              </div>
+            </Link>
+          </div>
+        ))}
+        {filteredPosts.length > 0 && <div className="rule" aria-hidden="true" />}
       </div>
 
       {filteredPosts.length === 0 && (
-        <div className="mt-12 rounded-2xl border border-line/60 bg-ink-2/50 p-12 text-center">
-          <p className="text-paper font-semibold">No articles found matching &quot;{searchQuery}&quot;</p>
-          <p className="mt-1 text-xs text-steel">Try searching for other keywords like performance, React, or SQLite.</p>
+        <div className="border-b border-border-subtle py-16 text-center">
+          <p className="font-display text-2xl italic text-text-primary">
+            No articles found matching &ldquo;{searchQuery}&rdquo;
+          </p>
+          <p className="mt-3 text-sm text-text-muted">
+            Try searching for other keywords like performance, React, or SQLite.
+          </p>
           <button
             type="button"
             onClick={() => {
               setSearchQuery("");
               setSelectedCategory("All");
             }}
-            className="mt-4 rounded-xl bg-ink-3 border border-line px-4 py-2 text-xs font-mono text-amber hover:border-amber transition-colors"
+            className="btn-ghost mt-8"
           >
-            Clear Filters
+            Clear filters
           </button>
         </div>
       )}

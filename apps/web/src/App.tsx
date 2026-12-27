@@ -1,13 +1,15 @@
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { Route, Routes } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import { Layout } from "./components/Layout";
 import { ThemeContext, type Theme } from "./lib/theme";
-import { CaseStudyPage } from "./pages/CaseStudyPage";
 import { HomePage } from "./pages/HomePage";
-import { NotFoundPage } from "./pages/NotFoundPage";
-import { BlogListPage } from "./pages/BlogListPage";
-import { BlogPostPage } from "./pages/BlogPostPage";
+// Route-level code splitting: blog/case-study chunks (incl. large content
+// datasets) stay out of the home bundle. See DESIGN.md codebase analysis.
+const CaseStudyPage = lazy(() => import("./pages/CaseStudyPage").then((m) => ({ default: m.CaseStudyPage })));
+const NotFoundPage = lazy(() => import("./pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage })));
+const BlogListPage = lazy(() => import("./pages/BlogListPage").then((m) => ({ default: m.BlogListPage })));
+const BlogPostPage = lazy(() => import("./pages/BlogPostPage").then((m) => ({ default: m.BlogPostPage })));
 import { SmoothScrollProvider } from "./components/ui/SmoothScrollProvider";
 
 function readTheme(): Theme {
@@ -42,6 +44,7 @@ export function App() {
   return (
     <ThemeContext.Provider value={value}>
       <SmoothScrollProvider>
+        <Suspense fallback={null}>
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<HomePage />} />
@@ -51,6 +54,7 @@ export function App() {
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
+        </Suspense>
         <Analytics />
       </SmoothScrollProvider>
     </ThemeContext.Provider>

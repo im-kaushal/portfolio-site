@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { site } from "../content/site";
-import { Icon, SectionHeader } from "../components/telemetry/Icon";
+import { Icon } from "../components/telemetry/Icon";
+import { ChapterHead, Reveal } from "../components/ui/Chapter";
 import { copyToClipboard } from "../lib/clipboard";
 
 type FileTab = { id: string; name: string; icon: string; iconTone: string; lang: string; code: string };
@@ -139,7 +140,7 @@ function CodeEditor() {
                 onClick={() => setActive(f.id)}
                 className={`flex shrink-0 items-center gap-2 border-t-2 px-4 py-2.5 font-mono text-xs transition-colors ${
                   on
-                    ? "border-t-t-cyan bg-subtle text-text-primary"
+                    ? "border-t-t-lime bg-subtle text-text-primary"
                     : "border-t-transparent text-text-muted hover:text-text-secondary"
                 }`}
               >
@@ -219,10 +220,10 @@ function Topology() {
     <div className="flex min-w-0 flex-col bg-card/60 p-5 md:p-6">
       <div className="flex items-center justify-between gap-3 border-b border-border-subtle pb-4">
         <h3 className="flex items-center gap-2 font-mono text-sm font-semibold text-text-primary">
-          <Icon name="network" className="h-4 w-4 text-t-cyan" /> Enterprise Data Flow Topology
+          <Icon name="network" className="h-4 w-4 text-t-lime" /> How data moves through the system
         </h3>
         <span className="flex shrink-0 items-center gap-1.5 rounded border border-t-lime/30 bg-t-lime/5 px-2 py-0.5 font-mono text-[11px] text-t-lime">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-t-lime" /> Packets: Active
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-t-lime" /> Live flow
         </span>
       </div>
 
@@ -296,17 +297,25 @@ function Topology() {
 
 export function WorkspaceInspector() {
   return (
-    <section id="architecture" aria-labelledby="inspector-title" className="mx-auto w-full max-w-shell scroll-mt-24 px-4 py-10 md:px-12 md:py-14">
-      <SectionHeader
-        id="inspector-title"
-        index="03"
-        label="Workspace inspector"
-        title="Code Editor & Enterprise Architecture Flow"
-        description="Typed definitions of how I work on the left, with tab switching and one-click copy. The client data plane I build for on the right."
-      />
-      <div className="tm-window mt-8 grid overflow-hidden lg:grid-cols-2">
-        <CodeEditor />
-        <Topology />
+    <section id="architecture" aria-labelledby="inspector-title" className="chapter">
+      <div className="shell">
+        <ChapterHead
+          no="No. 03"
+          label="Inside the work"
+          id="inspector-title"
+          title={
+            <>
+              How the work is <em className="italic text-t-lime">put together.</em>
+            </>
+          }
+          lede="Typed definitions of how I work on the left, with tab switching and one-click copy. The client data plane I build for on the right."
+        />
+        <Reveal className="mt-14">
+          <div className="grid overflow-hidden border border-border-strong bg-card shadow-card lg:grid-cols-2">
+            <CodeEditor />
+            <Topology />
+          </div>
+        </Reveal>
       </div>
     </section>
   );

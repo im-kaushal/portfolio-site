@@ -64,8 +64,8 @@ export default {
         "metric-huge-mobile": ["32px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }],
       },
       // ROUND_FOUR: machined, near-square corners across the whole site.
-      borderRadius: { sm: "8px", DEFAULT: "12px", md: "14px", lg: "18px", xl: "22px", "2xl": "26px", "3xl": "32px" },
-      maxWidth: { shell: "1240px" },
+      borderRadius: { sm: "2px", DEFAULT: "4px", md: "6px", lg: "8px", xl: "12px", "2xl": "16px", "3xl": "20px" },
+      maxWidth: { shell: "1360px" },
       boxShadow: {
         glow: "0 18px 40px -18px rgba(60,45,20,0.35)",
         "glow-sm": "0 8px 20px -10px rgba(60,45,20,0.35)",
