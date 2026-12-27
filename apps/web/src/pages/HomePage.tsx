@@ -11,6 +11,7 @@ import { ImpactMatrix } from "../sections/ImpactMatrix";
 import { StackArsenal } from "../sections/StackArsenal";
 import { WorkspaceInspector } from "../sections/WorkspaceInspector";
 import { KindWords } from "../sections/KindWords";
+import { Services } from "../sections/Services";
 // import { MtrustDeskDemo } from "../sections/MtrustDeskDemo";
 
 export function HomePage() {
@@ -34,6 +35,7 @@ export function HomePage() {
     <div className="w-full min-w-0">
       <Hero />
       <ImpactMatrix />
+      <Services />
       <WorkspaceInspector />
       <StackArsenal />
       {/* Interactive Architecture Simulation / Incident Coordinator Desk (temporarily disabled) */}

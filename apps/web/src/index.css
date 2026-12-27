@@ -5,64 +5,54 @@
 @tailwind utilities;
 
 /*
- * Obsidian Telemetry design tokens (Stitch board).
- * Channels are space-separated RGB so Tailwind can apply alpha (bg-card/80).
+ * "Editorial Atelier" design tokens (27 Dec 2026 rebuild).
+ * Warm ivory, ink and brass. Channels are space-separated RGB for Tailwind alpha.
+ * Legacy telemetry names are remapped so every preserved section inherits the new look.
  */
 :root {
-  color-scheme: dark;
-
-  --surface-canvas: 10 12 16; /* #0A0C10 */
-  --surface-subtle: 13 17 23; /* #0D1117 */
-  --surface-card: 18 21 29; /* #12151D */
-  --surface-raised: 22 27 34; /* #161B22 */
-  --border-subtle: 33 38 45; /* #21262D */
-  --border-strong: 48 54 61; /* #30363D */
-  --text-primary: 240 246 252; /* #F0F6FC */
-  --text-secondary: 201 209 217; /* #C9D1D9 */
-  --text-muted: 139 148 158; /* #8B949E */
-
-  --telemetry-lime: 0 255 102; /* #00FF66 */
-  --telemetry-emerald: 16 185 129; /* #10B981 */
-  --telemetry-cyan: 56 189 248; /* #38BDF8 */
-  --telemetry-indigo: 99 102 241; /* #6366F1 */
-  --telemetry-amber: 245 158 11; /* #F59E0B */
-  --telemetry-crimson: 239 68 68; /* #EF4444 */
-  --accent-dim: 0 229 91; /* #00E55B */
-  --on-accent: 0 33 7; /* #002107 */
-
-  --grid-line: rgba(255, 255, 255, 0.025);
-
-  /* Spacing scale: every gap/padding snaps to these steps */
+  color-scheme: light;
+  --surface-canvas: 250 247 240;
+  --surface-subtle: 244 239 230;
+  --surface-card: 255 253 248;
+  --surface-raised: 241 235 224;
+  --border-subtle: 228 220 205;
+  --border-strong: 205 193 171;
+  --text-primary: 28 25 21;
+  --text-secondary: 74 68 59;
+  --text-muted: 122 112 98;
+  --telemetry-lime: 146 108 44;
+  --telemetry-emerald: 47 94 74;
+  --telemetry-cyan: 62 92 112;
+  --telemetry-indigo: 84 74 110;
+  --telemetry-amber: 164 104 32;
+  --telemetry-crimson: 154 52 44;
+  --accent-dim: 120 88 34;
+  --on-accent: 255 251 240;
+  --grid-line: rgba(28, 25, 21, 0.035);
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
   --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
-  /* Type scale */
   --text-xs: 12px; --text-sm: 14px; --text-base: 16px; --text-lg: 18px;
 }
-
-/* Light theme: same structure, paper surfaces and darker telemetry inks for contrast. */
-html.light {
-  color-scheme: light;
-
-  --surface-canvas: 246 247 249;
-  --surface-subtle: 238 240 243;
-  --surface-card: 255 255 255;
-  --surface-raised: 241 243 246;
-  --border-subtle: 222 226 231;
-  --border-strong: 203 209 216;
-  --text-primary: 13 17 23;
-  --text-secondary: 55 65 81;
-  --text-muted: 100 110 122;
-
-  --telemetry-lime: 0 128 50;
-  --telemetry-emerald: 4 120 87;
-  --telemetry-cyan: 3 105 161;
-  --telemetry-indigo: 67 56 202;
-  --telemetry-amber: 180 83 9;
-  --telemetry-crimson: 185 28 28;
-  --accent-dim: 0 100 40;
-  --on-accent: 255 255 255;
-
-  --grid-line: rgba(13, 17, 23, 0.045);
+html.dark {
+  color-scheme: dark;
+  --surface-canvas: 20 18 16;
+  --surface-subtle: 26 23 20;
+  --surface-card: 32 29 25;
+  --surface-raised: 40 36 31;
+  --border-subtle: 56 50 42;
+  --border-strong: 84 75 61;
+  --text-primary: 243 238 228;
+  --text-secondary: 205 197 183;
+  --text-muted: 158 149 134;
+  --telemetry-lime: 205 168 96;
+  --telemetry-emerald: 116 176 148;
+  --telemetry-cyan: 132 168 188;
+  --telemetry-indigo: 168 156 196;
+  --telemetry-amber: 216 160 84;
+  --telemetry-crimson: 216 128 116;
+  --accent-dim: 184 148 80;
+  --on-accent: 28 22 12;
+  --grid-line: rgba(243, 238, 228, 0.03);
 }
 
 html {
@@ -90,7 +80,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  font-family: "Fraunces", Georgia, "Times New Roman", serif; letter-spacing: -0.01em;
 }
 
 /* Calibrated sub-pixel workstation grid */
@@ -115,7 +105,7 @@ h4 {
 .tm-card {
   background: rgb(var(--surface-card));
   border: 1px solid rgb(var(--border-subtle));
-  border-radius: 4px;
+  border-radius: 18px;
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
   transition:
     border-color 0.2s ease,
@@ -132,18 +122,16 @@ h4 {
 .tm-window {
   background: rgb(var(--surface-subtle));
   border: 1px solid rgb(var(--border-strong));
-  border-radius: 4px;
+  border-radius: 18px;
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
     0 16px 36px -12px rgba(0, 0, 0, 0.6);
 }
 
 /* Phosphor glow for huge metrics */
-.phosphor-glow {
-  text-shadow: 0 0 10px rgb(var(--telemetry-lime) / 0.25);
-}
+.phosphor-glow { text-shadow: none; }
 
-html.light .phosphor-glow {
+html.dark .phosphor-glow {
   text-shadow: none;
 }
 
@@ -151,8 +139,9 @@ html.light .phosphor-glow {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "Inter", system-ui, sans-serif;
   font-size: 12px;
+  font-weight: 600;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;

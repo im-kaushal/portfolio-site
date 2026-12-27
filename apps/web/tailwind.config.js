@@ -48,8 +48,8 @@ export default {
         steel: v("text-secondary"),
       },
       fontFamily: {
-        display: ['"Space Grotesk"', '"Inter"', "system-ui", "sans-serif"],
-        serif: ['"Space Grotesk"', '"Inter"', "system-ui", "sans-serif"],
+        display: ['"Fraunces"', "Georgia", '"Times New Roman"', "serif"],
+        serif: ['"Fraunces"', "Georgia", "serif"],
         sans: ['"Inter"', "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", "sans-serif"],
         mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
@@ -64,22 +64,12 @@ export default {
         "metric-huge-mobile": ["32px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }],
       },
       // ROUND_FOUR: machined, near-square corners across the whole site.
-      borderRadius: {
-        sm: "2px",
-        DEFAULT: "4px",
-        md: "4px",
-        lg: "4px",
-        xl: "6px",
-        "2xl": "8px",
-        "3xl": "10px",
-      },
-      maxWidth: {
-        shell: "1440px",
-      },
+      borderRadius: { sm: "8px", DEFAULT: "12px", md: "14px", lg: "18px", xl: "22px", "2xl": "26px", "3xl": "32px" },
+      maxWidth: { shell: "1240px" },
       boxShadow: {
-        glow: "0 0 24px -6px rgb(var(--telemetry-lime) / 0.45)",
-        "glow-sm": "0 0 12px -4px rgb(var(--telemetry-lime) / 0.5)",
-        card: "0 16px 36px -12px rgba(0,0,0,0.8)",
+        glow: "0 18px 40px -18px rgba(60,45,20,0.35)",
+        "glow-sm": "0 8px 20px -10px rgba(60,45,20,0.35)",
+        card: "0 24px 48px -24px rgba(60,45,20,0.35)",
         bevel: "inset 0 1px 0 0 rgba(255,255,255,0.04)",
         subtle: "0 1px 2px 0 rgba(0,0,0,0.05)",
       },

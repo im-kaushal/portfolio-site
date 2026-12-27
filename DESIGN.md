@@ -79,3 +79,24 @@ pre-existing chunk-size warning only). No screenshot check possible in
 this environment; Kaushal still needs to view the PR preview.
 Resume PDF on this branch is still the old frontend PDF (binary push
 unsupported), unchanged by this pass.
+
+## Editorial Atelier rebuild, 27 December 2026
+
+Kaushal's brief: rebuild from scratch, classy/elegant, recruiters + freelance
+clients, include audio introduction. "From scratch" = new design layered on
+the full preserved inventory (routes, case studies, timeline, awards, kind
+words, blogs, builds, education, contact, terminal/inspector, command
+palette, voice features, all assets). Nothing deleted.
+
+- Palette/type: warm ivory, ink, brass; Fraunces serif display + Inter body;
+  light default, warm-charcoal dark retained; legacy token names remapped so
+  preserved sections inherit the look. No neon, no purple gradient.
+- Hero: editorial headline, dual CTAs (work/résumé/project), headshot,
+  metrics as ruled strip, audio introduction (/greeting.mp3) with accessible
+  play/pause + progress, no autoplay. No transcript in repo.
+- New Services section: GenAI builds, full-stack builds, forward-deployed
+  engineering; process; email/LinkedIn CTA. Proof lines reuse verified
+  outcomes only; no invented testimonials/logos/pricing/metrics.
+- Nav: Overview, Work, Services, Craft, Stack, Experience, Blog, Contact.
+- Notice-period specifics removed from public content.
+- Résumé PDF still the older frontend PDF pending a byte-safe binary route.

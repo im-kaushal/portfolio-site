@@ -44,7 +44,6 @@ export const site = {
     currentRole: "Software Engineer at HashedIn by Deloitte",
     targetRoles: ["Full-Stack Engineer", "GenAI Engineer", "Forward Deployed Engineer", "Senior Frontend Engineer", "Mobile Engineer (React Native)"],
     location: "Bengaluru, Karnataka, India",
-    noticePeriod: "30–45 Days",
     primaryStack: [
       "React",
       "Angular",
@@ -101,10 +100,11 @@ export const site = {
 
 export const nav = [
   { id: "overview", label: "Overview", href: "/#overview" },
-  { id: "impact", label: "Impact", href: "/#impact" },
-  { id: "architecture", label: "Inspector", href: "/#architecture" },
+  { id: "impact", label: "Work", href: "/#impact" },
+  { id: "services", label: "Services", href: "/#services" },
+  { id: "architecture", label: "Craft", href: "/#architecture" },
   { id: "stack", label: "Stack", href: "/#stack" },
-  { id: "experience", label: "Timeline", href: "/#experience" },
+  { id: "experience", label: "Experience", href: "/#experience" },
   { id: "blog", label: "Blog", href: "/blog" },
   { id: "contact", label: "Contact", href: "/#contact" },
 ] as const;
