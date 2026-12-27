@@ -100,3 +100,64 @@ palette, voice features, all assets). Nothing deleted.
 - Nav: Overview, Work, Services, Craft, Stack, Experience, Blog, Contact.
 - Notice-period specifics removed from public content.
 - Résumé PDF still the older frontend PDF pending a byte-safe binary route.
+
+## Entire UI v2 "The Monograph" + codebase analysis, 27 December 2026
+
+Kaushal rejected PR #31 ("not appreciated — change the entire UI"); note PR #31
+had already been merged by Kaushal (merge 51fbb2f), so this work is a new branch
+`rebuild-entire-ui-2026` from that main, draft PR, not merged. V1's defect was
+remapping legacy tokens; v2 rewrites the presentation layer: new composition and
+chapter order, asymmetric oversized-serif hero with portrait + audio intro as a
+designed ink panel, slim numbered top bar + xl section-index rail, Marriott/Citi/
+Colina as large numbered editorial index rows, services as full-bleed ink chapter
+with numbered rows, stack/experience/blog/builds/education as ruled typographic
+indexes, kind words as serif pull-quotes, contact as ink finale, editorial
+case-study/blog/404 pages, discipline ticker, scroll reveals, reduced-motion
+support. Palette: gallery paper / ink / burgundy / gold; Fraunces + Inter.
+Telemetry jargon (PROD_OK, Execute Ping, arsenal/matrix) removed from UI copy.
+All content inventory preserved: content/*, public assets and API untouched in
+the diff; routes /, /blog, /blog/:slug, /work/:slug, 404 unchanged; audio intro
+/greeting.mp3 featured, no autoplay, no transcript in repo. Résumé PDF still the
+older frontend PDF (binary route pending).
+
+### Codebase analysis (drove the change)
+- Architecture: pnpm monorepo (112 tracked files). apps/web = React 18 + Vite 6 +
+  TS + Tailwind 3 SPA (~20k LOC src); apps/api = NestJS contact/health API with
+  Jest specs; api/index.ts + vercel.json serverless rewrites; scripts/ = one-off
+  Python content builders. Root deps carry Nest/GenAI/Resend for API + dev proxy
+  in vite.config.ts (Gemini live/transcribe/contact mocks).
+- Routes/content: 5 routes above; content is code, not CMS — site.ts (714 lines:
+  identity, case studies, timeline, skills, awards, certs, kind words, education),
+  telemetry.ts (metrics/impact/stack shaping), blogs.ts (1,157) plus large blog
+  datasets jsQuestionsData (4,637), hiringAgenciesData (2,181),
+  javascriptInterviewDataset (1,322), ccdvfExamData (768), imported only by
+  BlogPostPage. Root also holds source dumps (all_notion_blocks.json 1.1MB,
+  rendered_notion_a2z.md) — repo weight, not shipped.
+- Styling: CSS-variable tokens + Tailwind aliases (legacy telemetry names);
+  three design generations layered (Obsidian Telemetry → Editorial Atelier →
+  Monograph). V2 keeps variable names for preserved widgets but composition is new.
+- Dead/legacy (kept, inventory rule — flagging, not deleting): MtrustDeskDemo
+  (359 lines, commented out in HomePage), HudFrame, OperatorIdentityArt (232),
+  LiveVoiceUplink (454) and VoiceRecorder (647) unreferenced by routes,
+  duplicate public/greeting.mp3 at repo root (932KB) vs apps/web/public copy,
+  unused ui primitives (Magnetic/TextLoop/ProgressiveBlur/SlidingNumber/BorderBeam
+  partially used). Recommend a separate cleanup PR with Kaushal's OK.
+- Performance: no route code-splitting before v2 — blog datasets shipped in the
+  home bundle. V2 lazy-loads BlogList/BlogPost/CaseStudy/404: build now emits
+  BlogPostPage 472KB (gzip 136KB) as its own chunk; main index 656KB (gzip
+  223KB, framer-motion/gsap/lenis + blogs via command palette/featured).
+  sourcemap:true in prod build inflates deploy (2.4MB map) — consider disabling.
+  greeting.mp3 is 952KB, preload=metadata only; headshot 71KB fine.
+- Accessibility: skip link, aria labels (~80 aria attrs), focus-visible ring,
+  reduced-motion CSS + framer useReducedMotion; 11/12 imgs have alt. Watch:
+  burgundy-on-paper contrast for small text, ticker pause on hover, eq bars
+  aria-hidden. No transcript for audio intro (none in repo).
+- SEO: strong static head (title/description/OG/Twitter/JSON-LD Person+ProfilePage,
+  canonical, robots, sitemap 14 URLs, verification file); SPA caveat — blog/case
+  pages set document.title only, no per-route meta/SSR, so crawlers see home meta.
+- Assets/build: Vercel build = root npm run build (api + web + copy script),
+  output dist, SPA rewrite + /api function. Deps current-ish (React 18, Vite 6,
+  Tailwind 3.4, framer-motion 11, gsap, lenis, auto-animate, hairline);
+  packageManager pnpm@9.15.4 but scripts call npm workspaces — pick one.
+- Build verified locally 27 Dec: tsc clean, vite build passes (chunk-size
+  warning only). No screenshot in this environment; Vercel preview is the check.

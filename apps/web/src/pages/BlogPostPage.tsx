@@ -2,7 +2,6 @@ import { useState, useEffect, useMemo } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { blogPosts } from "../content/blogs";
-import { CardSpotlight } from "../components/ui/CardSpotlight";
 import { copyToClipboard } from "../lib/clipboard";
 import { site } from "../content/site";
 import { getAnswerForQuestion } from "../content/javascriptInterviewDataset";
@@ -352,12 +351,13 @@ export function BlogPostPage() {
 
   if (!post) {
     return (
-      <main className="mx-auto max-w-4xl px-4 sm:px-6 py-24 text-center">
-        <h1 className="text-3xl font-bold text-paper">Article Not Found</h1>
-        <p className="mt-2 text-sm text-steel">The requested technical deep dive could not be found.</p>
+      <main className="shell chapter">
+        <p className="kicker"><span className="no">—</span> Writing</p>
+        <h1 className="display-lg mt-8 text-text-primary">Article not found.</h1>
+        <p className="lede mt-6 max-w-xl">The requested technical deep dive could not be found.</p>
         <Link
           to="/blog"
-          className="mt-6 inline-flex items-center gap-1.5 rounded-xl bg-amber px-5 py-2.5 text-xs font-semibold text-on-accent hover:bg-amber-dim transition-colors"
+          className="btn-ink mt-10"
         >
           ← Back to Tech Blogs
         </Link>
@@ -374,21 +374,21 @@ export function BlogPostPage() {
     <>
       {/* Top Reading Progress Bar */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber to-phosphor z-50 origin-left"
+        className="fixed top-0 left-0 right-0 h-[3px] bg-t-lime z-50 origin-left"
         style={{ scaleX }}
       />
 
-      <article className="relative mx-auto max-w-7xl px-4 sm:px-6 md:px-8 py-10 md:py-16 w-full min-w-0">
+      <article className="shell w-full min-w-0 py-14 md:py-20">
         {/* Breadcrumb Navigation */}
-        <div className="flex items-center justify-between border-b border-line/60 pb-4 mb-8 text-xs font-mono">
+        <div className="mb-12 flex items-center justify-between gap-4 border-b border-border-strong pb-5 text-[11px] font-semibold uppercase tracking-[0.16em]">
           <Link
             to="/blog"
-            className="inline-flex items-center gap-1.5 text-steel hover:text-amber transition-colors font-medium"
+            className="inline-flex items-center gap-1.5 text-text-secondary hover:text-t-lime transition-colors font-medium"
           >
             <span>← Back to All Articles</span>
           </Link>
 
-          <div className="flex items-center gap-3 text-steel">
+          <div className="flex items-center gap-3 text-text-secondary">
             <span>{post.category}</span>
             <span>•</span>
             <span>{post.readTime}</span>
@@ -397,35 +397,35 @@ export function BlogPostPage() {
 
         {/* Main Content Layout with Sticky TOC Sidebar on Desktop */}
         <div className="grid gap-12 lg:grid-cols-[1fr_260px] items-start">
-          <div className="min-w-0 max-w-3xl">
+          <div className="min-w-0 max-w-[72ch]">
             {/* Post Header */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-lg bg-amber/10 border border-amber/30 px-2.5 py-0.5 text-xs font-semibold text-amber font-mono">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-t-lime">
                 {post.category}
               </span>
-              <span className="text-xs font-mono text-steel">Published {post.publishedAt}</span>
+              <span className="text-xs font-mono text-text-secondary">Published {post.publishedAt}</span>
               {post.views && (
-                <span className="text-xs font-mono text-phosphor ml-auto">
-                  👁 {post.views} views
+                <span className="text-xs font-mono text-t-emerald ml-auto">
+                  {post.views} views
                 </span>
               )}
             </div>
 
-            <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-paper leading-[1.12]">
+            <h1 className="display-lg mt-6 text-text-primary">
               {post.title}
             </h1>
 
             {/* Author Profile Strip */}
-            <div className="mt-6 flex items-center justify-between border-y border-line/60 py-4">
+            <div className="mt-6 flex items-center justify-between border-y border-border-subtle/60 py-4">
               <div className="flex items-center gap-3">
                 <img
                   src={site.headshotSrc}
                   alt={site.name}
-                  className="h-10 w-10 rounded-full border border-line object-cover"
+                  className="h-10 w-10 rounded-full border border-border-strong object-cover"
                 />
                 <div>
-                  <div className="text-xs font-bold text-paper">{site.name}</div>
-                  <div className="text-[11px] text-steel font-mono">Software Engineer @ HashedIn by Deloitte</div>
+                  <div className="text-xs font-bold text-text-primary">{site.name}</div>
+                  <div className="text-[11px] text-text-secondary font-mono">Software Engineer @ HashedIn by Deloitte</div>
                 </div>
               </div>
 
@@ -434,34 +434,34 @@ export function BlogPostPage() {
                 <button
                   type="button"
                   onClick={handleCopyPostLink}
-                  className="rounded-lg border border-line bg-ink-2 px-2.5 py-1 text-xs font-mono text-steel hover:border-amber hover:text-paper transition-colors"
+                  className="rounded-lg border border-border-strong bg-card px-2.5 py-1 text-xs font-mono text-text-secondary hover:border-t-lime hover:text-text-primary transition-colors"
                   title="Copy Article Link"
                 >
-                  {copiedLink ? "✓ Link Copied" : "🔗 Share"}
+                  {copiedLink ? "✓ Link Copied" : "Share"}
                 </button>
               </div>
             </div>
 
             {/* Lead Narrative */}
-            <div className="mt-8 rounded-2xl border border-line/70 bg-ink-2/70 p-5 sm:p-6 text-sm sm:text-base text-paper leading-relaxed italic border-l-4 border-l-amber">
+            <div className="mt-10 border-l-2 border-t-lime pl-6 font-display text-xl italic leading-relaxed text-text-primary md:text-2xl">
               {post.content.lead}
             </div>
 
             {/* CCDV-F Certification Series Navigator Banner (Shared across all 3 parts) */}
             {CCDV_SERIES.some((s) => s.slug === post.slug) && (
-              <div className="mt-8 rounded-2xl border border-amber/40 bg-ink-2 p-5 sm:p-6 shadow-card">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line/50 pb-4">
+              <div className="mt-12 border border-border-strong bg-card p-6 sm:p-8">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border-subtle/50 pb-4">
                   <div>
-                    <div className="inline-flex items-center gap-2 rounded-full bg-amber/20 border border-amber/30 px-2.5 py-0.5 text-[11px] font-mono text-amber">
-                      <span>⚡ ANTHROPIC CCDV-F CERTIFICATION SERIES</span>
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-t-lime">
+                      <span>Anthropic CCDV-F certification series</span>
                       <span>•</span>
-                      <span>3-PART MASTER GUIDE</span>
+                      <span>3-part master guide</span>
                     </div>
-                    <h3 className="text-base sm:text-lg font-bold text-paper mt-1">
+                    <h3 className="display-md mt-3 text-text-primary">
                       Curated 3-Part Exam Preparation Series
                     </h3>
                   </div>
-                  <div className="text-xs font-mono text-steel">
+                  <div className="text-xs font-mono text-text-secondary">
                     Official Passing Benchmark: 720/1000 (~72%)
                   </div>
                 </div>
@@ -472,42 +472,42 @@ export function BlogPostPage() {
                     return (
                       <div
                         key={item.slug}
-                        className={`rounded-xl border p-3.5 flex flex-col justify-between transition-all ${
+                        className={` border p-3.5 flex flex-col justify-between transition-all ${
                           isCurrent
-                            ? "border-amber bg-amber/10 ring-1 ring-amber/50 shadow-glow"
-                            : "border-line/70 bg-ink-2/80 hover:border-amber/40 hover:bg-ink-3"
+                            ? "border-t-lime bg-subtle"
+                            : "border-border-subtle bg-transparent hover:border-border-strong"
                         }`}
                       >
                         <div>
                           <div className="flex items-center justify-between gap-1 text-[11px] font-mono">
-                            <span className="font-bold text-amber">
+                            <span className="font-bold text-t-lime">
                               {item.icon} PART {item.part}
                             </span>
                             {isCurrent ? (
-                              <span className="rounded bg-amber px-1.5 py-0.5 text-[10px] font-bold text-on-accent">
+                              <span className="rounded bg-t-lime px-1.5 py-0.5 text-[10px] font-bold text-on-accent">
                                 CURRENT
                               </span>
                             ) : (
-                              <span className="text-steel text-[10px]">{item.readTime}</span>
+                              <span className="text-text-secondary text-[10px]">{item.readTime}</span>
                             )}
                           </div>
-                          <h4 className="mt-2 text-xs font-bold text-paper leading-snug">
+                          <h4 className="mt-2 text-xs font-bold text-text-primary leading-snug">
                             {item.title}
                           </h4>
-                          <p className="mt-1 text-[11px] text-steel leading-relaxed line-clamp-2">
+                          <p className="mt-1 text-[11px] text-text-secondary leading-relaxed line-clamp-2">
                             {item.summary}
                           </p>
                         </div>
 
-                        <div className="mt-3 pt-2.5 border-t border-line/40">
+                        <div className="mt-3 pt-2.5 border-t border-border-subtle/40">
                           {isCurrent ? (
-                            <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-amber">
+                            <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-t-lime">
                               ✓ You are reading Part {item.part}
                             </span>
                           ) : (
                             <Link
                               to={`/blog/${item.slug}`}
-                              className="inline-flex items-center gap-1 text-[11px] font-mono text-steel hover:text-amber transition-colors font-medium"
+                              className="inline-flex items-center gap-1 text-[11px] font-mono text-text-secondary hover:text-t-lime transition-colors font-medium"
                             >
                               <span>Read Part {item.part}</span>
                               <span>→</span>
@@ -523,19 +523,17 @@ export function BlogPostPage() {
 
             {/* Original Source / Notion Badge Banner */}
             {post.sourceUrl && (
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-amber/40 bg-amber/5 p-4 sm:p-5 backdrop-blur-sm">
+              <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-y border-border-strong py-6">
                 <div className="flex items-center gap-3.5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber/20 border border-amber/30 text-amber text-xl">
-                    📑
-                  </div>
+                  <div aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center border border-border-strong font-display text-xl italic text-t-lime">N</div>
                   <div>
-                    <div className="text-sm font-bold text-paper flex items-center gap-2">
+                    <div className="text-sm font-bold text-text-primary flex items-center gap-2">
                       <span>Curated Notion Sheet</span>
-                      <span className="rounded bg-amber/20 px-1.5 py-0.2 text-[10px] font-mono text-amber font-semibold">
+                      <span className="rounded bg-t-lime/20 px-1.5 py-0.2 text-[10px] font-mono text-t-lime font-semibold">
                         ORIGINAL WORKSPACE
                       </span>
                     </div>
-                    <div className="text-xs text-steel mt-0.5">
+                    <div className="text-xs text-text-secondary mt-0.5">
                       Access, bookmark, or duplicate the live interactive curriculum on Notion
                     </div>
                   </div>
@@ -545,7 +543,7 @@ export function BlogPostPage() {
                   href={post.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-amber px-4 py-2 text-xs font-semibold text-on-accent shadow-glow hover:bg-amber-dim transition-all shrink-0"
+                  className="btn-ink shrink-0 !px-5 !py-2.5 text-[13px]"
                 >
                   <span>Open in Notion ↗</span>
                 </a>
@@ -556,37 +554,37 @@ export function BlogPostPage() {
             {post.content.sections.some((s) =>
               s.paragraphs.some((p) => p.startsWith("Q") && p.includes("\n🏷️"))
             ) && (
-              <div className="mt-6 rounded-2xl border border-line/80 bg-ink-2/95 p-3.5 sm:p-4 shadow-subtle">
+              <div className="mt-12 border border-border-strong bg-card p-5">
                 <div className="flex items-center gap-3">
-                  <span className="text-amber text-base">🔍</span>
+                  <span aria-hidden="true" className="font-display text-lg italic text-t-lime">?</span>
                   <input
                     type="text"
                     value={questionSearch}
                     onChange={(e) => setQuestionSearch(e.target.value)}
                     placeholder="Search 200 questions by topic, company (#Google, #Amazon, #Meta, #Razorpay), or keyword..."
-                    className="w-full bg-transparent text-xs sm:text-sm text-paper placeholder-steel/60 focus:outline-none font-sans"
+                    className="w-full bg-transparent text-xs sm:text-sm text-text-primary placeholder-text-muted/60 focus:outline-none font-sans"
                   />
                   {questionSearch && (
                     <button
                       type="button"
                       onClick={() => setQuestionSearch("")}
-                      className="text-xs font-mono text-steel hover:text-paper shrink-0 px-2 py-1 rounded bg-ink-3"
+                      className="text-xs font-mono text-text-secondary hover:text-text-primary shrink-0 px-2 py-1 rounded bg-subtle"
                     >
                       ✕ Clear
                     </button>
                   )}
                 </div>
                 {questionSearch && (
-                  <div className="mt-2 pt-2 border-t border-line/50 text-[11px] font-mono text-amber">
+                  <div className="mt-2 pt-2 border-t border-border-subtle/50 text-[11px] font-mono text-t-lime">
                     Showing questions matching &ldquo;{questionSearch}&rdquo;
                   </div>
                 )}
 
                 {/* Filter and Action Bar */}
-                <div className="mt-3 space-y-2 border-t border-line/50 pt-2.5">
+                <div className="mt-3 space-y-2 border-t border-border-subtle/50 pt-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
-                      <span className="text-steel">Difficulty:</span>
+                      <span className="text-text-secondary">Difficulty:</span>
                       {(["All", "Beginner", "Intermediate", "Advanced"] as const).map((diff) => (
                         <button
                           key={diff}
@@ -594,8 +592,8 @@ export function BlogPostPage() {
                           onClick={() => setSelectedDifficulty(diff)}
                           className={`rounded px-2 py-0.5 transition-colors ${
                             selectedDifficulty === diff
-                              ? "bg-amber text-on-accent font-semibold shadow-sm"
-                              : "bg-ink-3 text-steel hover:text-paper"
+                              ? "bg-t-lime text-on-accent font-semibold"
+                              : "bg-subtle text-text-secondary hover:text-text-primary"
                           }`}
                         >
                           {diff}
@@ -622,14 +620,14 @@ export function BlogPostPage() {
                           setExpandedQuestions(newExp);
                         }
                       }}
-                      className="font-mono text-[11px] text-amber hover:text-amber-dim font-semibold transition-colors"
+                      className="font-mono text-[11px] text-t-lime hover:text-t-lime font-semibold transition-colors"
                     >
-                      {allExpanded ? "⊟ Collapse All Answers" : "⊞ Expand All Answers"}
+                      {allExpanded ? "− Collapse all answers" : "+ Expand all answers"}
                     </button>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[10px] font-mono text-steel">
-                    <span className="text-steel/70">Top Targets:</span>
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[10px] font-mono text-text-secondary">
+                    <span className="text-text-secondary/70">Top Targets:</span>
                     {["#Google", "#Amazon", "#Meta", "#Razorpay", "#Flipkart", "#CRED", "#Zoho"].map((tag) => (
                       <button
                         key={tag}
@@ -637,8 +635,8 @@ export function BlogPostPage() {
                         onClick={() => setQuestionSearch(questionSearch === tag ? "" : tag)}
                         className={`rounded px-1.5 py-0.5 border transition-colors ${
                           questionSearch === tag
-                            ? "bg-amber/20 border-amber text-amber font-semibold"
-                            : "bg-ink border-line/60 text-steel hover:border-amber hover:text-amber"
+                            ? "bg-t-lime/20 border-t-lime text-t-lime font-semibold"
+                            : "bg-canvas border-border-subtle/60 text-text-secondary hover:border-t-lime hover:text-t-lime"
                         }`}
                       >
                         {tag}
@@ -679,7 +677,7 @@ export function BlogPostPage() {
                     id={`section-${idx}`}
                     className="scroll-mt-24 space-y-4"
                   >
-                    <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-paper flex items-center justify-between gap-3">
+                    <h2 className="display-md flex items-center justify-between gap-3 border-t border-border-strong pt-10 text-text-primary">
                       <span>{section.heading}</span>
                     </h2>
 
@@ -699,10 +697,10 @@ export function BlogPostPage() {
 
                         const diffColor =
                           difficulty === "Beginner"
-                            ? "bg-phosphor/15 text-phosphor border-phosphor/30"
+                            ? "bg-t-emerald/15 text-t-emerald border-t-emerald/30"
                             : difficulty === "Advanced"
-                            ? "bg-rose-500/15 text-rose-400 border-rose-500/30"
-                            : "bg-amber/15 text-amber border-amber/30";
+                            ? "bg-t-crimson/15 text-t-crimson border-t-crimson/30"
+                            : "bg-t-lime/15 text-t-lime border-t-lime/30";
 
                         const qKey = `${idx}-${pIdx}`;
                         const qNumMatch = qTitle.match(/^Q(\d+)\./);
@@ -713,10 +711,10 @@ export function BlogPostPage() {
                         return (
                           <div
                             key={pIdx}
-                            className="my-3 rounded-xl border border-line/70 bg-ink-2/80 p-4 transition-all hover:border-amber/40 hover:bg-ink-3/60 group shadow-sm"
+                            className="group border-t border-border-subtle py-6"
                           >
                             <div className="flex items-start justify-between gap-3">
-                              <span className="font-semibold text-sm sm:text-base text-paper leading-snug">
+                              <span className="font-display text-xl leading-snug text-text-primary">
                                 {qTitle}
                               </span>
                               <button
@@ -726,7 +724,7 @@ export function BlogPostPage() {
                                   setCopiedQuestionKey(qKey);
                                   setTimeout(() => setCopiedQuestionKey(null), 2000);
                                 }}
-                                className="shrink-0 opacity-80 group-hover:opacity-100 rounded border border-line/60 bg-ink-3 px-2 py-0.5 text-[10px] font-mono text-steel hover:text-amber hover:border-amber transition-colors"
+                                className="shrink-0 opacity-80 group-hover:opacity-100 rounded border border-border-subtle/60 bg-subtle px-2 py-0.5 text-[10px] font-mono text-text-secondary hover:text-t-lime hover:border-t-lime transition-colors"
                                 title="Copy Question and Tags"
                               >
                                 {copiedQuestionKey === qKey ? "✓ Copied" : "Copy"}
@@ -735,14 +733,14 @@ export function BlogPostPage() {
 
                             <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
                               {topic && (
-                                <span className="rounded bg-ink px-2 py-0.5 border border-line/80 text-steel">
-                                  🏷️ {topic}
+                                <span className="rounded bg-canvas px-2 py-0.5 border border-border-subtle/80 text-text-secondary">
+                                  {topic}
                                 </span>
                               )}
                               {companies?.map((comp) => (
                                 <span
                                   key={comp}
-                                  className="rounded bg-ink px-1.5 py-0.5 border border-line/60 text-paper font-medium"
+                                  className="rounded bg-canvas px-1.5 py-0.5 border border-border-subtle/60 text-text-primary font-medium"
                                 >
                                   {comp}
                                 </span>
@@ -751,13 +749,13 @@ export function BlogPostPage() {
                                 <span
                                   className={`ml-auto rounded px-2 py-0.5 border font-semibold ${diffColor}`}
                                 >
-                                  🎯 {difficulty}
+                                  {difficulty}
                                 </span>
                               )}
                             </div>
 
                             {/* Collapsible Answer & Senior Interview Guide */}
-                            <div className="mt-3 pt-2.5 border-t border-line/50 flex items-center justify-between">
+                            <div className="mt-3 pt-2.5 border-t border-border-subtle/50 flex items-center justify-between">
                               <button
                                 type="button"
                                 onClick={() =>
@@ -766,36 +764,36 @@ export function BlogPostPage() {
                                     [qKey]: !prev[qKey],
                                   }))
                                 }
-                                className="inline-flex items-center gap-1 text-xs font-semibold text-amber hover:text-amber-dim transition-colors group cursor-pointer"
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-t-lime hover:text-t-lime transition-colors group cursor-pointer"
                               >
                                 <span>{isExpanded ? "▾ Hide Answer & Notes" : "▸ Show Answer & Notes"}</span>
                               </button>
-                              <span className="text-[10px] font-mono text-steel">
+                              <span className="text-[10px] font-mono text-text-secondary">
                                 {isExpanded ? "Click to collapse" : "Intuition • Code • Gotchas"}
                               </span>
                             </div>
 
                             {isExpanded && answer && (
-                              <div className="mt-3.5 space-y-3 pt-3 border-t border-line/40 text-xs sm:text-sm">
+                              <div className="mt-3.5 space-y-3 pt-3 border-t border-border-subtle/40 text-xs sm:text-sm">
                                 {/* 1. Plain English Explanation */}
-                                <div className="rounded-lg bg-ink-3/70 p-3 border border-line/50">
-                                  <div className="flex items-center gap-1.5 font-semibold text-amber font-mono text-[11px] mb-1">
-                                    <span>💡 PLAIN-ENGLISH INTUITION</span>
+                                <div className="border-l-2 border-t-lime bg-subtle p-4">
+                                  <div className="flex items-center gap-1.5 font-semibold text-t-lime font-mono text-[11px] mb-1">
+                                    <span>Plain-English intuition</span>
                                   </div>
-                                  <p className="text-steel leading-relaxed text-xs sm:text-sm">
+                                  <p className="text-text-secondary leading-relaxed text-xs sm:text-sm">
                                     {answer.plainEnglish}
                                   </p>
                                 </div>
 
                                 {/* 1b. Runtime Mechanics & Concepts */}
                                 {answer.explanation && answer.explanation.length > 0 && (
-                                  <div className="rounded-lg bg-ink-2/90 p-3 border border-line/60">
-                                    <div className="flex items-center gap-1.5 font-semibold text-paper font-mono text-[11px] mb-1.5">
-                                      <span>⚙️ RUNTIME MECHANICS & DEEP DIVE</span>
+                                  <div className="border-l-2 border-border-strong bg-subtle p-4">
+                                    <div className="flex items-center gap-1.5 font-semibold text-text-primary font-mono text-[11px] mb-1.5">
+                                      <span>Runtime mechanics &amp; deep dive</span>
                                     </div>
-                                    <ul className="space-y-1 list-disc list-inside text-steel text-xs sm:text-sm leading-relaxed">
+                                    <ul className="space-y-1 list-disc list-inside text-text-secondary text-xs sm:text-sm leading-relaxed">
                                       {answer.explanation.map((item, itemIdx) => (
-                                        <li key={itemIdx} className="marker:text-amber">
+                                        <li key={itemIdx} className="marker:text-t-lime">
                                           <span>{item}</span>
                                         </li>
                                       ))}
@@ -805,8 +803,8 @@ export function BlogPostPage() {
 
                                 {/* 2. Clean Minimal Code Snippet */}
                                 {answer.codeSnippet && (
-                                  <div className="overflow-hidden rounded-lg border border-line/70 bg-ink-1 font-mono text-xs">
-                                    <div className="flex items-center justify-between bg-ink-3/90 px-3 py-1.5 border-b border-line/50 text-[11px] text-steel">
+                                  <div className="overflow-hidden border border-border-strong bg-subtle font-mono text-xs">
+                                    <div className="flex items-center justify-between border-b border-border-subtle bg-card px-3 py-2 text-[11px] text-text-secondary">
                                       <span>{answer.codeSnippet.language}</span>
                                       <button
                                         type="button"
@@ -815,17 +813,17 @@ export function BlogPostPage() {
                                           setCopiedSnippetKey(qKey);
                                           setTimeout(() => setCopiedSnippetKey(null), 2000);
                                         }}
-                                        className="text-[10px] text-amber hover:underline cursor-pointer"
+                                        className="text-[10px] text-t-lime hover:underline cursor-pointer"
                                       >
                                         {copiedSnippetKey === qKey ? "✓ Code Copied" : "Copy Code"}
                                       </button>
                                     </div>
-                                    <pre className="p-3 text-paper overflow-x-auto text-[11px] sm:text-xs leading-relaxed">
+                                    <pre className="p-3 text-text-primary overflow-x-auto text-[11px] sm:text-xs leading-relaxed">
                                       <code>{answer.codeSnippet.code}</code>
                                     </pre>
                                     {answer.codeSnippet.output && (
-                                      <div className="px-3 py-1.5 bg-ink/80 border-t border-line/40 text-[11px] text-phosphor font-mono">
-                                        <span className="text-steel">Output: </span>
+                                      <div className="px-3 py-1.5 bg-canvas/80 border-t border-border-subtle/40 text-[11px] text-t-emerald font-mono">
+                                        <span className="text-text-secondary">Output: </span>
                                         {answer.codeSnippet.output}
                                       </div>
                                     )}
@@ -835,20 +833,20 @@ export function BlogPostPage() {
                                 {/* 3. Interviewer Traps & Senior Signals */}
                                 {answer.interviewerGotchas && (
                                   <div className="grid sm:grid-cols-2 gap-2 text-xs">
-                                    <div className="rounded-lg border border-rose-500/30 bg-rose-500/5 p-2.5">
-                                      <div className="font-semibold text-rose-400 font-mono text-[11px] mb-1">
-                                        ⚠️ Interviewer Trap
+                                    <div className="rounded-lg border border-t-crimson/30 bg-t-crimson/5 p-2.5">
+                                      <div className="font-semibold text-t-crimson font-mono text-[11px] mb-1">
+                                        Interviewer trap
                                       </div>
-                                      <p className="text-steel leading-snug text-[11px]">
+                                      <p className="text-text-secondary leading-snug text-[11px]">
                                         {answer.interviewerGotchas.trap}
                                       </p>
                                     </div>
 
-                                    <div className="rounded-lg border border-phosphor/30 bg-phosphor/5 p-2.5">
-                                      <div className="font-semibold text-phosphor font-mono text-[11px] mb-1">
-                                        ⭐ Senior Candidate Signal
+                                    <div className="rounded-lg border border-t-emerald/30 bg-t-emerald/5 p-2.5">
+                                      <div className="font-semibold text-t-emerald font-mono text-[11px] mb-1">
+                                        Senior candidate signal
                                       </div>
-                                      <p className="text-steel leading-snug text-[11px]">
+                                      <p className="text-text-secondary leading-snug text-[11px]">
                                         {answer.interviewerGotchas.seniorSignal}
                                       </p>
                                     </div>
@@ -857,9 +855,9 @@ export function BlogPostPage() {
 
                                 {/* 4. Key Takeaway */}
                                 {answer.keyTakeaway && (
-                                  <div className="rounded-lg bg-amber/5 border border-amber/30 p-2.5 text-[11px] flex items-start gap-2">
-                                    <span className="font-bold text-amber shrink-0">🎯 Takeaway:</span>
-                                    <span className="text-paper leading-snug">{answer.keyTakeaway}</span>
+                                  <div className="flex items-start gap-2 border-l-2 border-t-lime bg-subtle p-3 text-[12px]">
+                                    <span className="font-bold text-t-lime shrink-0">Takeaway:</span>
+                                    <span className="text-text-primary leading-snug">{answer.keyTakeaway}</span>
                                   </div>
                                 )}
                               </div>
@@ -869,7 +867,7 @@ export function BlogPostPage() {
                       }
 
                       return (
-                        <p key={pIdx} className="text-sm sm:text-base text-steel leading-relaxed">
+                        <p key={pIdx} className="text-base leading-[1.85] text-text-secondary">
                           {p}
                         </p>
                       );
@@ -877,13 +875,13 @@ export function BlogPostPage() {
 
                     {/* Code Snippet Box with Copy Button */}
                     {section.codeSnippet && (!questionSearch.trim() || section.codeSnippet.code.toLowerCase().includes(questionSearch.toLowerCase())) && (
-                      <div className="mt-5 overflow-hidden rounded-xl border border-line/80 bg-ink-2/95 shadow-xl font-mono text-xs">
-                        <div className="flex items-center justify-between border-b border-line/60 bg-ink-3/90 px-4 py-2 text-steel">
+                      <div className="mt-6 overflow-hidden border border-border-strong bg-subtle font-mono text-xs">
+                        <div className="flex items-center justify-between border-b border-border-subtle bg-card px-4 py-2.5 text-text-secondary">
                           <div className="flex items-center gap-2">
-                            <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" />
-                            <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/70" />
-                            <span className="h-2.5 w-2.5 rounded-full bg-green-500/70" />
-                            <span className="ml-1.5 text-[11px] text-paper">
+                            <span className="h-2.5 w-2.5 rounded-full bg-t-crimson/70" />
+                            <span className="h-2.5 w-2.5 rounded-full bg-t-amber/70" />
+                            <span className="h-2.5 w-2.5 rounded-full bg-t-emerald/70" />
+                            <span className="ml-1.5 text-[11px] text-text-primary">
                               {section.codeSnippet.filename || `${section.codeSnippet.language}.ts`}
                             </span>
                           </div>
@@ -891,13 +889,13 @@ export function BlogPostPage() {
                           <button
                             type="button"
                             onClick={() => handleCopyCode(section.codeSnippet!.code, idx)}
-                            className="rounded border border-line/60 bg-ink px-2 py-0.5 text-[11px] text-steel hover:text-amber transition-colors"
+                            className="rounded border border-border-subtle/60 bg-canvas px-2 py-0.5 text-[11px] text-text-secondary hover:text-t-lime transition-colors"
                           >
                             {copiedCodeIndex === idx ? "✓ Copied" : "Copy Code"}
                           </button>
                         </div>
 
-                        <pre className="overflow-x-auto p-4 text-[12px] leading-relaxed text-paper">
+                        <pre className="overflow-x-auto p-4 text-[12px] leading-relaxed text-text-primary">
                           <code>{section.codeSnippet.code}</code>
                         </pre>
                       </div>
@@ -906,22 +904,22 @@ export function BlogPostPage() {
                     {/* Callout Box */}
                     {section.callout && (
                       <div
-                        className={`mt-4 rounded-xl border p-4 text-xs sm:text-sm leading-relaxed ${
+                        className={`mt-6 border-l-2 p-5 text-sm leading-relaxed ${
                           section.callout.type === "important"
-                            ? "border-amber/40 bg-amber/10 text-amber"
+                            ? "border-t-lime/40 bg-t-lime/10 text-t-lime"
                             : section.callout.type === "tip"
-                            ? "border-phosphor/40 bg-phosphor/10 text-phosphor"
-                            : "border-line bg-ink-2 text-steel"
+                            ? "border-t-emerald/40 bg-t-emerald/10 text-t-emerald"
+                            : "border-border-strong bg-card text-text-secondary"
                         }`}
                       >
                         <strong className="uppercase font-mono text-[10px] tracking-wider block mb-1">
                           {section.callout.type === "important"
-                            ? "⚠ Important Note"
+                            ? "Important note"
                             : section.callout.type === "tip"
-                            ? "💡 Architecture Pro-Tip"
-                            : "📌 Context"}
+                            ? "Architecture pro-tip"
+                            : "Context"}
                         </strong>
-                        <p className="font-sans text-paper/90">{section.callout.text}</p>
+                        <p className="font-sans text-text-primary/90">{section.callout.text}</p>
                       </div>
                     )}
                   </section>
@@ -933,16 +931,16 @@ export function BlogPostPage() {
             {post.slug === "top-tech-staffing-recruitment-agencies-india" && (
               <div className="mt-12 space-y-8" id="agency-directory">
                 {/* Directory Controls Panel */}
-                <div className="rounded-2xl border border-line/80 bg-ink-2/95 p-5 sm:p-6 shadow-card space-y-4">
+                <div className="space-y-5 border border-border-strong bg-card p-6 sm:p-8">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <h3 className="text-lg sm:text-xl font-bold text-paper flex items-center gap-2">
-                        <span>🏢 60 Verified Tech Recruitment Agencies</span>
-                        <span className="rounded-full bg-amber/15 border border-amber/30 px-2 py-0.5 text-xs font-mono text-amber">
+                      <h3 className="display-md flex flex-wrap items-center gap-3 text-text-primary">
+                        <span>60 verified tech recruitment agencies</span>
+                        <span className="rounded-full bg-t-lime/15 border border-t-lime/30 px-2 py-0.5 text-xs font-mono text-t-lime">
                           {filteredAgencies.length} Active
                         </span>
                       </h3>
-                      <p className="text-xs text-steel mt-0.5 font-sans">
+                      <p className="text-xs text-text-secondary mt-0.5 font-sans">
                         Filter by hiring domain, metropolitan hub, client companies, or tech roles
                       </p>
                     </div>
@@ -951,29 +949,27 @@ export function BlogPostPage() {
                       href={post.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="self-start sm:self-auto inline-flex items-center gap-1.5 rounded-xl border border-line bg-ink-3 px-3 py-1.5 text-xs font-mono text-paper hover:border-amber hover:text-amber transition-colors"
+                      className="self-start sm:self-auto inline-flex items-center gap-1.5  border border-border-strong bg-subtle px-3 py-1.5 text-xs font-mono text-text-primary hover:border-t-lime hover:text-t-lime transition-colors"
                     >
-                      <span>📊 Open Raw Google Sheet ↗</span>
+                      <span>Open raw Google Sheet ↗</span>
                     </a>
                   </div>
 
                   {/* Search Bar */}
                   <div className="relative">
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-steel text-sm">
-                      🔍
-                    </span>
+                    <span aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 font-display text-base italic text-t-lime">?</span>
                     <input
                       type="text"
                       value={agencySearch}
                       onChange={(e) => setAgencySearch(e.target.value)}
                       placeholder="Search by agency, client (e.g. Swiggy, Amazon, Citi), location (Bengaluru), or role (React)..."
-                      className="w-full rounded-xl border border-line bg-ink-1 pl-10 pr-10 py-2.5 text-xs sm:text-sm text-paper placeholder-steel/60 focus:border-amber focus:outline-none transition-colors"
+                      className="w-full  border border-border-strong bg-subtle pl-10 pr-10 py-2.5 text-xs sm:text-sm text-text-primary placeholder-text-muted/60 focus:border-t-lime focus:outline-none transition-colors"
                     />
                     {agencySearch && (
                       <button
                         type="button"
                         onClick={() => setAgencySearch("")}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-steel hover:text-paper px-1.5 py-0.5 rounded bg-ink-3"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-text-secondary hover:text-text-primary px-1.5 py-0.5 rounded bg-subtle"
                       >
                         ✕
                       </button>
@@ -982,7 +978,7 @@ export function BlogPostPage() {
 
                   {/* Category Filter Pills */}
                   <div className="space-y-2 pt-1">
-                    <div className="text-[11px] font-mono text-steel uppercase tracking-wider font-semibold">
+                    <div className="text-[11px] font-mono text-text-secondary uppercase tracking-wider font-semibold">
                       Hiring Category:
                     </div>
                     <div className="flex flex-wrap gap-1.5">
@@ -991,8 +987,8 @@ export function BlogPostPage() {
                         onClick={() => setAgencyCategory("All")}
                         className={`rounded-lg px-2.5 py-1 text-xs font-mono transition-colors ${
                           agencyCategory === "All"
-                            ? "bg-amber text-on-accent font-semibold shadow-sm"
-                            : "bg-ink-3 text-steel hover:text-paper"
+                            ? "bg-t-lime text-on-accent font-semibold"
+                            : "bg-subtle text-text-secondary hover:text-text-primary"
                         }`}
                       >
                         All Categories ({hiringAgenciesList.length})
@@ -1006,8 +1002,8 @@ export function BlogPostPage() {
                             onClick={() => setAgencyCategory(cat)}
                             className={`rounded-lg px-2.5 py-1 text-xs font-mono transition-colors ${
                               agencyCategory === cat
-                                ? "bg-amber text-on-accent font-semibold shadow-sm"
-                                : "bg-ink-3 text-steel hover:text-paper"
+                                ? "bg-t-lime text-on-accent font-semibold"
+                                : "bg-subtle text-text-secondary hover:text-text-primary"
                             }`}
                           >
                             {cat} ({count})
@@ -1018,8 +1014,8 @@ export function BlogPostPage() {
                   </div>
 
                   {/* Metropolitan Hub Filter Pills */}
-                  <div className="space-y-1.5 pt-1 border-t border-line/50">
-                    <div className="text-[11px] font-mono text-steel uppercase tracking-wider font-semibold">
+                  <div className="space-y-1.5 pt-1 border-t border-border-subtle/50">
+                    <div className="text-[11px] font-mono text-text-secondary uppercase tracking-wider font-semibold">
                       Major Indian Tech Hub:
                     </div>
                     <div className="flex flex-wrap gap-1.5 text-xs font-mono">
@@ -1038,8 +1034,8 @@ export function BlogPostPage() {
                           onClick={() => setAgencyHub(hub)}
                           className={`rounded px-2 py-0.5 border transition-colors ${
                             agencyHub === hub
-                              ? "bg-phosphor/20 border-phosphor text-phosphor font-semibold"
-                              : "bg-ink-3 border-line/60 text-steel hover:border-amber hover:text-paper"
+                              ? "bg-t-emerald/20 border-t-emerald text-t-emerald font-semibold"
+                              : "bg-subtle border-border-subtle/60 text-text-secondary hover:border-t-lime hover:text-text-primary"
                           }`}
                         >
                           {hub === "All" ? "All Hubs" : hub}
@@ -1058,29 +1054,29 @@ export function BlogPostPage() {
                     return (
                       <div
                         key={agency.id}
-                        className="rounded-2xl border border-line/70 bg-ink-2/80 p-5 sm:p-6 flex flex-col justify-between hover:border-amber/40 transition-all shadow-subtle group"
+                        className="group flex flex-col justify-between border border-border-subtle bg-card p-6 transition-colors hover:border-border-strong"
                       >
                         <div className="space-y-3.5">
                           {/* Top Badges */}
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="rounded bg-amber/10 border border-amber/30 px-2 py-0.5 text-[10px] font-mono font-semibold text-amber">
+                            <span className="rounded bg-t-lime/10 border border-t-lime/30 px-2 py-0.5 text-[10px] font-mono font-semibold text-t-lime">
                               {agency.category}
                             </span>
-                            <span className="text-[11px] font-mono text-steel truncate max-w-[200px]">
-                              📍 {agency.hubs[0] || "India"}
+                            <span className="text-[11px] font-mono text-text-secondary truncate max-w-[200px]">
+                              {agency.hubs[0] || "India"}
                             </span>
                           </div>
 
                           {/* Agency Title & Website Link */}
                           <div>
-                            <h4 className="text-base sm:text-lg font-bold text-paper group-hover:text-amber transition-colors flex items-center justify-between">
+                            <h4 className="flex items-center justify-between gap-3 font-display text-2xl text-text-primary transition-colors group-hover:text-t-lime">
                               <span>{agency.name}</span>
                               {agency.website && (
                                 <a
                                   href={agency.website}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-xs font-mono text-steel hover:text-amber font-normal transition-colors"
+                                  className="text-xs font-mono text-text-secondary hover:text-t-lime font-normal transition-colors"
                                   title="Visit Official Website"
                                 >
                                   website ↗
@@ -1092,14 +1088,14 @@ export function BlogPostPage() {
                           {/* Associated Client Companies */}
                           {agency.companies.length > 0 && (
                             <div>
-                              <div className="text-[10px] font-mono uppercase tracking-wider text-steel font-semibold mb-1">
+                              <div className="text-[10px] font-mono uppercase tracking-wider text-text-secondary font-semibold mb-1">
                                 Known Client Companies:
                               </div>
                               <div className="flex flex-wrap gap-1">
                                 {agency.companies.slice(0, 6).map((comp) => (
                                   <span
                                     key={comp}
-                                    className="rounded bg-ink px-1.5 py-0.5 border border-line/60 text-[10px] font-mono text-paper font-medium"
+                                    className="rounded bg-canvas px-1.5 py-0.5 border border-border-subtle/60 text-[10px] font-mono text-text-primary font-medium"
                                   >
                                     #{comp}
                                   </span>
@@ -1110,11 +1106,11 @@ export function BlogPostPage() {
 
                           {/* Tech Roles */}
                           {agency.roles.length > 0 && (
-                            <div className="text-xs text-steel">
-                              <span className="font-mono text-[10px] uppercase text-steel/70 font-semibold block mb-0.5">
+                            <div className="text-xs text-text-secondary">
+                              <span className="font-mono text-[10px] uppercase text-text-secondary/70 font-semibold block mb-0.5">
                                 Roles Recruited:
                               </span>
-                              <span className="text-paper/90 text-[11px] leading-relaxed">
+                              <span className="text-text-primary/90 text-[11px] leading-relaxed">
                                 {agency.roles.join(" · ")}
                               </span>
                             </div>
@@ -1122,18 +1118,18 @@ export function BlogPostPage() {
 
                           {/* Insider Notes / Hunting Tips */}
                           {agency.notes && (
-                            <div className="rounded-lg bg-ink-3/70 p-2.5 border border-line/50 text-[11px] text-steel leading-relaxed">
-                              <span className="font-bold text-amber font-mono mr-1">💡 Note:</span>
+                            <div className="rounded-lg bg-subtle/70 p-2.5 border border-border-subtle/50 text-[11px] text-text-secondary leading-relaxed">
+                              <span className="mr-1 font-semibold text-t-lime">Note:</span>
                               <span>{agency.notes}</span>
                             </div>
                           )}
                         </div>
 
                         {/* Recruiter Contact & Action Strip */}
-                        <div className="mt-5 pt-3.5 border-t border-line/60 space-y-2.5">
+                        <div className="mt-5 pt-3.5 border-t border-border-subtle/60 space-y-2.5">
                           {agency.contactInfo && (
-                            <div className="text-[11px] font-mono text-steel truncate">
-                              <span className="text-paper font-semibold">Contact: </span>
+                            <div className="text-[11px] font-mono text-text-secondary truncate">
+                              <span className="text-text-primary font-semibold">Contact: </span>
                               <span>{agency.contactInfo}</span>
                             </div>
                           )}
@@ -1143,20 +1139,20 @@ export function BlogPostPage() {
                               <button
                                 type="button"
                                 onClick={() => handleCopyAgencyEmail(agency.primaryEmail!, agency.id)}
-                                className="inline-flex items-center gap-1 rounded-lg border border-line bg-ink-3 px-2.5 py-1 text-[11px] font-mono text-steel hover:border-amber hover:text-amber transition-colors"
+                                className="inline-flex items-center gap-1 rounded-lg border border-border-strong bg-subtle px-2.5 py-1 text-[11px] font-mono text-text-secondary hover:border-t-lime hover:text-t-lime transition-colors"
                                 title={`Copy email: ${agency.primaryEmail}`}
                               >
-                                <span>{isCopiedEmail ? "✓ Email Copied" : "✉ Copy Email"}</span>
+                                <span>{isCopiedEmail ? "✓ Email copied" : "Copy email"}</span>
                               </button>
                             )}
 
                             <button
                               type="button"
                               onClick={() => handleCopyAgencyOutreach(agency)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-amber/40 bg-amber/10 px-2.5 py-1 text-[11px] font-mono text-amber hover:bg-amber hover:text-on-accent transition-colors"
+                              className="inline-flex items-center gap-1 rounded-lg border border-t-lime/40 bg-t-lime/10 px-2.5 py-1 text-[11px] font-mono text-t-lime hover:bg-t-lime hover:text-on-accent transition-colors"
                               title="Copy tailored recruiter outreach pitch"
                             >
-                              <span>{isCopiedOutreach ? "✓ Pitch Copied" : "📋 Copy Outreach"}</span>
+                              <span>{isCopiedOutreach ? "✓ Pitch copied" : "Copy outreach"}</span>
                             </button>
 
                             {agency.linkedinUrl && (
@@ -1164,7 +1160,7 @@ export function BlogPostPage() {
                                 href={agency.linkedinUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="ml-auto text-[11px] font-mono text-steel hover:text-amber transition-colors"
+                                className="ml-auto text-[11px] font-mono text-text-secondary hover:text-t-lime transition-colors"
                               >
                                 LinkedIn ↗
                               </a>
@@ -1175,7 +1171,7 @@ export function BlogPostPage() {
                                 href={agency.careersUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-[11px] font-mono text-steel hover:text-amber transition-colors"
+                                className="text-[11px] font-mono text-text-secondary hover:text-t-lime transition-colors"
                               >
                                 Jobs Portal ↗
                               </a>
@@ -1188,7 +1184,7 @@ export function BlogPostPage() {
                 </div>
 
                 {filteredAgencies.length === 0 && (
-                  <div className="rounded-2xl border border-line/60 bg-ink-2/60 p-8 text-center text-steel font-mono text-sm">
+                  <div className="border-y border-border-subtle py-12 text-center font-display text-xl italic text-text-secondary">
                     No agencies match your active filters. Try clearing the search query or selecting &quot;All Categories&quot;.
                   </div>
                 )}
@@ -1240,17 +1236,17 @@ export function BlogPostPage() {
             )}
 
             {/* Author Conversation Box */}
-            <div className="mt-14 rounded-2xl border border-amber/30 bg-amber/5 p-6 sm:p-8 backdrop-blur-sm">
+            <div className="mt-16 border-y border-border-strong py-10">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
                   <img
                     src={site.headshotSrc}
                     alt={site.name}
-                    className="h-14 w-14 rounded-full border-2 border-amber object-cover shadow-sm"
+                    className="h-14 w-14 rounded-full border-2 border-t-lime object-cover"
                   />
                   <div>
-                    <h4 className="text-base font-bold text-paper">Curated by {site.name}</h4>
-                    <p className="text-xs text-steel font-mono">
+                    <h4 className="font-display text-2xl text-text-primary">Curated by {site.name}</h4>
+                    <p className="text-xs text-text-secondary font-mono">
                       Software Engineer @ HashedIn by Deloitte · AWS Certified Developer
                     </p>
                   </div>
@@ -1261,32 +1257,32 @@ export function BlogPostPage() {
                     href={site.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-xl bg-amber px-4 py-2 text-xs font-semibold text-on-accent shadow-glow hover:bg-amber-dim transition-all"
+                    className="btn-accent !px-5 !py-2.5 text-[13px]"
                   >
-                    💬 Discuss on WhatsApp
+                    Discuss on WhatsApp
                   </a>
                   <a
                     href={site.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-xl border border-line bg-ink-2 px-3.5 py-2 text-xs font-medium text-paper hover:text-amber transition-colors"
+                    className="btn-ghost !px-5 !py-2.5 text-[13px]"
                   >
                     LinkedIn ↗
                   </a>
                 </div>
               </div>
-              <p className="mt-4 text-xs sm:text-sm text-paper/85 leading-relaxed">
+              <p className="mt-4 text-xs sm:text-sm text-text-primary/85 leading-relaxed">
                 Found this breakdown helpful? I regularly publish deep-dives on React 19, web performance, and enterprise frontend architecture. If you&apos;re preparing for engineering rounds or looking to collaborate, feel free to reach out!
               </p>
             </div>
 
             {/* Tags Cloud */}
-            <div className="mt-12 pt-6 border-t border-line/60 flex flex-wrap items-center gap-2">
-              <span className="font-mono text-xs text-steel uppercase tracking-wider">Tags:</span>
+            <div className="mt-12 pt-6 border-t border-border-subtle/60 flex flex-wrap items-center gap-2">
+              <span className="font-mono text-xs text-text-secondary uppercase tracking-wider">Tags:</span>
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-lg border border-line bg-ink-2 px-2.5 py-1 text-xs font-mono text-paper"
+                  className="chip"
                 >
                   #{tag}
                 </span>
@@ -1296,8 +1292,8 @@ export function BlogPostPage() {
 
           {/* Sticky Desktop Table of Contents Sidebar */}
           <aside className="hidden lg:block sticky top-28 space-y-6">
-            <CardSpotlight className="p-5 border border-line/70 bg-ink-2/80">
-              <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-paper">
+            <div className="border-t-2 border-t-lime pt-6">
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-text-muted">
                 Table of Contents
               </h3>
               <nav className="mt-3 space-y-2">
@@ -1309,8 +1305,8 @@ export function BlogPostPage() {
                       href={`#section-${i}`}
                       className={`block text-xs leading-snug transition-colors ${
                         isActive
-                          ? "text-amber font-semibold pl-2 border-l-2 border-amber"
-                          : "text-steel hover:text-paper"
+                          ? "text-t-lime font-semibold pl-2 border-l-2 border-t-lime"
+                          : "text-text-secondary hover:text-text-primary"
                       }`}
                     >
                       {sec.heading}
@@ -1319,35 +1315,35 @@ export function BlogPostPage() {
                 })}
               </nav>
 
-              <div className="mt-6 pt-4 border-t border-line/60">
+              <div className="mt-6 pt-4 border-t border-border-subtle/60">
                 <button
                   type="button"
                   onClick={handleCopyPostLink}
-                  className="w-full rounded-lg bg-amber px-3 py-2 text-xs font-semibold text-on-accent hover:bg-amber-dim transition-colors text-center shadow-glow"
+                  className="btn-ink w-full justify-center !py-3 text-[13px]"
                 >
                   {copiedLink ? "✓ Link Copied" : "Share This Article"}
                 </button>
               </div>
-            </CardSpotlight>
+            </div>
           </aside>
         </div>
 
         {/* Next Articles Navigation */}
-        <div className="mt-16 pt-12 border-t border-line/60">
-          <h2 className="text-xl font-bold text-paper">More Technical Articles</h2>
+        <div className="mt-16 pt-12 border-t border-border-subtle/60">
+          <h2 className="display-md text-text-primary">More technical articles</h2>
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             {relatedPosts.map((related) => (
               <Link key={related.slug} to={`/blog/${related.slug}`} className="group block">
-                <CardSpotlight className="h-full p-6 border border-line/70 bg-ink-2/80 hover:border-amber/50 transition-all">
-                  <div className="text-[11px] font-mono text-amber">{related.category}</div>
-                  <h3 className="mt-2 text-base font-bold text-paper group-hover:text-amber transition-colors">
+                <div className="border-t border-border-strong py-7">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-t-lime">{related.category}</div>
+                  <h3 className="mt-3 font-display text-2xl leading-snug text-text-primary transition-colors group-hover:text-t-lime">
                     {related.title}
                   </h3>
-                  <p className="mt-1.5 text-xs text-steel line-clamp-2">{related.description}</p>
-                  <div className="mt-4 text-[11px] font-mono text-steel group-hover:underline">
+                  <p className="mt-2 text-sm leading-relaxed text-text-secondary line-clamp-2">{related.description}</p>
+                  <div className="link-line mt-4 inline-block text-sm text-text-primary">
                     Read Article →
                   </div>
-                </CardSpotlight>
+                </div>
               </Link>
             ))}
           </div>
