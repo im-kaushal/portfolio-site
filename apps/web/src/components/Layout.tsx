@@ -74,15 +74,15 @@ export function Layout() {
         <div className="mx-auto flex h-16 w-full max-w-shell items-center justify-between gap-4 px-4 md:px-6">
           {/* Prompt identity */}
           <div className="flex min-w-0 items-center gap-3">
-            <Link to="/" className="group flex shrink-0 items-center gap-2 font-mono text-sm font-semibold text-t-lime" aria-label={`${site.name}, home`}>
+            <Link to="/" className="group flex shrink-0 items-center gap-2 font-display text-lg font-semibold text-text-primary" aria-label={`${site.name}, home`}>
               <span className="h-2.5 w-2.5 rounded-full bg-t-lime shadow-glow-sm" />
-              <span className="hidden sm:inline">kaushal@hashedin:~#</span>
-              <span className="sm:hidden">kaushal:~#</span>
-              <span className="h-4 w-2 animate-blink bg-t-lime motion-reduce:animate-none" aria-hidden="true" />
+              <span className="hidden sm:inline">Kaushal Kumar</span>
+              <span className="sm:hidden">Kaushal</span>
+              
             </Link>
             <span className="hidden items-center gap-2 whitespace-nowrap rounded border border-border-subtle bg-card px-2.5 py-1 font-mono text-[11px] xl:inline-flex">
-              <span className="text-t-emerald">systemd</span>
-              <span className="text-text-muted">active (running)</span>
+              <span className="text-t-emerald">Full-Stack &amp; GenAI</span>
+              <span className="text-text-muted">Bengaluru</span>
             </span>
           </div>
 
