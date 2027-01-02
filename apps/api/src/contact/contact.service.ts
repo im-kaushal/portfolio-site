@@ -1,6 +1,14 @@
 import { HttpException, HttpStatus, Inject, Injectable } from "@nestjs/common";
 import { Resend } from "resend";
-import { ContactDto } from "./contact.dto";
+import { ContactDto, ContactTopic } from "./contact.dto";
+
+const TOPIC_LABELS: Record<ContactTopic, string> = {
+  role: "Full-Stack / GenAI / Forward-Deployed Role",
+  freelance: "Freelance Project / Build",
+  advisory: "Technical Advisory / Consultation",
+  tech: "Architecture & Engineering Discussion",
+  other: "General Inquiries / Say Hello",
+};
 
 export type ContactResult = { ok: true; delivered: boolean };
 
@@ -74,6 +82,9 @@ export class ContactService {
       `Email: ${dto.email}`,
       `Source: ${dto.source ?? "portfolio"}`,
     ];
+    if (dto.topic) {
+      textLines.push(`Topic: ${TOPIC_LABELS[dto.topic]}`);
+    }
     if (dto.audioDuration) {
       textLines.push(`Voice Recording: ~${Math.round(dto.audioDuration)}s duration`);
     }
@@ -99,7 +110,9 @@ export class ContactService {
       to,
       bcc,
       replyTo: dto.email,
-      subject: `Portfolio contact: ${dto.name}`,
+      subject: dto.topic
+        ? `Portfolio contact (${TOPIC_LABELS[dto.topic]}): ${dto.name}`
+        : `Portfolio contact: ${dto.name}`,
       text,
       attachments,
     });
