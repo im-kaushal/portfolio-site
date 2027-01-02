@@ -206,3 +206,15 @@ older frontend PDF (binary route pending).
 
 ## Mobile friendliness pass (27 Dec 2026, PR #34)
 Audited layout primitives/components for 360/390/430px (no screenshot tool in this environment; CSS-level audit): smaller display type and chapter padding on phones, 18px shell gutters, hero CTAs stack full-width with 48px targets, résumé link 44px, nav/theme buttons 44px, mobile menu rows 52px, footer links 44px, contact copy buttons 44px, form inputs 16px (no iOS auto-zoom), portrait gold frame kept inside viewport, audio player compact with fewer EQ bars, metrics tighter 2-col, pre/table scroll inside their box, headshot preloaded + fetchPriority high for mobile LCP, audio preload=metadata only (930KB mp3 not forced). No horizontal scroll: body overflow-x hidden plus frame/ticker containment.
+
+## Production fixes, 2 January 2027
+
+- Vercel Toolbar: not in this codebase; Vercel injects it. CSS hides any
+  injected toolbar UI, but the durable off switch is in the Vercel
+  dashboard: Project Settings > General > Vercel Toolbar, set Production
+  (and Pre-Production if unwanted) to Off, then redeploy.
+- Resume PDF: `apps/web/public/Kaushal_Kumar_Resume.pdf` is still the old
+  frontend-only resume (verified by text extraction 2 Jan 2027). The
+  current one-page Full-Stack GenAI resume cannot be pushed through the
+  text-only GitHub connector without corrupting the binary; replace the
+  file via GitHub web upload on the PR branch or locally with git.

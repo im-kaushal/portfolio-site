@@ -10,7 +10,55 @@
     }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api" },
-    { "source": "/((?!api).*)", "destination": "/index.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api"
+    },
+    {
+      "source": "/profile",
+      "destination": "/profile/index.html"
+    },
+    {
+      "source": "/craft",
+      "destination": "/craft/index.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog/index.html"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/blog/:slug/index.html"
+    },
+    {
+      "source": "/work/:slug",
+      "destination": "/work/:slug/index.html"
+    },
+    {
+      "source": "/((?!api).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/work/marriott",
+      "destination": "/work/enterprise-incident-operations",
+      "permanent": true
+    },
+    {
+      "source": "/work/citi",
+      "destination": "/work/financial-data-grid-trade-settlements",
+      "permanent": true
+    },
+    {
+      "source": "/work/colina",
+      "destination": "/work/offline-first-mobile-insurtech",
+      "permanent": true
+    },
+    {
+      "source": "/blog/designing-virtualized-settlements-grid-citi-bank",
+      "destination": "/blog/designing-virtualized-settlements-grid",
+      "permanent": true
+    }
   ]
 }

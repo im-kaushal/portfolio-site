@@ -126,3 +126,14 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth iframe{pointer-events
   footer nav a{display:inline-flex;align-items:center;min-height:44px}
 }
 body{overflow-wrap:break-word}
+
+/* Production hygiene: the Vercel Toolbar is injected by the platform, not
+   this codebase. Hide any injected toolbar UI for visitors; the durable
+   switch is Vercel Project Settings > General > Vercel Toolbar >
+   Production = Off (see DESIGN.md). */
+#__vercel_toolbar,
+[data-vercel-toolbar],
+.__vercel-toolbar,
+vercel-live-feedback {
+  display: none !important;
+}

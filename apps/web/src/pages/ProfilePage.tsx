@@ -46,7 +46,7 @@ export function ProfilePage() {
       <StackArsenal />
       <FurtherOutcomes />
       <Awards />
-      <KindWords />
+      <KindWords no="No. 05" />
       <Builds />
       <Education />
       <FeaturedBlogs />

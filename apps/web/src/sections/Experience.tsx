@@ -108,7 +108,7 @@ export function Experience() {
     <section id="experience" aria-labelledby="experience-title" className="chapter">
       <div className="shell">
         <ChapterHead
-          no="No. 05"
+          no="No. 01"
           label="Experience"
           id="experience-title"
           title={

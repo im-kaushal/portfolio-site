@@ -7,7 +7,7 @@
  *
  * This utility fetches the authenticated binary data within the active application context,
  * wraps it in a local browser Blob, and triggers an in-memory `blob:` URL download,
- * guaranteeing the actual 213 KB PDF is cleanly saved every time without proxy redirects.
+ * guaranteeing the actual PDF is cleanly saved every time without proxy redirects.
  */
 
 export async function downloadResume(

@@ -16,7 +16,7 @@ export const site = {
     general:
       "https://wa.me/917970513448?text=Hi%20Kaushal%2C%20saw%20your%20portfolio%20and%20wanted%20to%20say%20hello!",
     recruiter:
-      "https://wa.me/917970513448?text=Hi%20Kaushal%2C%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20Senior%20Engineering%20role%20at%20%5BCompany%5D.",
+      "https://wa.me/917970513448?text=Hi%20Kaushal%2C%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20full-stack%20%2F%20GenAI%20role%20at%20%5BCompany%5D.",
     techChat:
       "https://wa.me/917970513448?text=Hi%20Kaushal%2C%20saw%20your%20work%20on%20virtualized%20data%20grids%20and%20wanted%20to%20connect%20regarding%20architecture.",
     coffee:
@@ -34,7 +34,7 @@ export const site = {
   youtube: "https://www.youtube.com/@techie-kau5hal",
   linkedin: "https://www.linkedin.com/in/im-kaushal",
   github: "https://github.com/im-kaushal",
-  portfolio: "https://kausal.in",
+  portfolio: "https://www.kausal.in",
   resumeHref: "/Kaushal_Kumar_Resume.pdf",
   headshotSrc: "/kaushal-headshot.png",
   summary:
@@ -42,7 +42,7 @@ export const site = {
   recruiterOverview: {
     experience: "4 Years (since 2023)",
     currentRole: "Software Engineer at HashedIn by Deloitte",
-    targetRoles: ["Full-Stack Engineer", "GenAI Engineer", "Forward Deployed Engineer", "Senior Frontend Engineer", "Mobile Engineer (React Native)"],
+    targetRoles: ["Full-Stack Engineer", "GenAI Engineer", "Forward Deployed Engineer", "Freelance Full-Stack & GenAI Builds"],
     location: "Bengaluru, Karnataka, India",
     primaryStack: [
       "React",
@@ -136,7 +136,7 @@ export const qualityProof = {
 } as const;
 
 export type CaseStudy = {
-  slug: "marriott" | "citi" | "colina";
+  slug: "enterprise-incident-operations" | "financial-data-grid-trade-settlements" | "offline-first-mobile-insurtech";
   code: string;
   client: string;
   title: string;
@@ -151,7 +151,7 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "marriott",
+    slug: "enterprise-incident-operations",
     code: "CASE-01",
     client: "Global Hospitality Enterprise",
     title: "Enterprise Incident Operations Platform",
@@ -192,7 +192,7 @@ export const caseStudies: CaseStudy[] = [
     period: "Mar 2026 — Oct 2026",
   },
   {
-    slug: "citi",
+    slug: "financial-data-grid-trade-settlements",
     code: "CASE-02",
     client: "Tier-1 Investment Bank",
     title: "High-Frequency Financial Data Grid & Trade Settlements",
@@ -231,7 +231,7 @@ export const caseStudies: CaseStudy[] = [
     period: "Jan 2025 — Feb 2026",
   },
   {
-    slug: "colina",
+    slug: "offline-first-mobile-insurtech",
     code: "CASE-03",
     client: "Enterprise InsurTech",
     title: "Offline-First Cross-Platform Mobile Application",
@@ -318,9 +318,9 @@ export const personalProjects: PersonalProject[] = [
     name: "Engineering Portfolio",
     title: "High-Performance Portfolio & UI System",
     blurb:
-      "Modern, accessible frontend engineering portfolio featuring custom interactive UI primitives, Lenis smooth scrolling, sub-second Vite production builds, and full mobile-first responsiveness.",
-    stack: ["React 18", "TypeScript", "Tailwind CSS", "Lenis", "Vite", "Framer Motion"],
-    liveHref: "https://kausal.in",
+      "Modern, accessible full-stack and GenAI engineering portfolio featuring custom interactive UI primitives, Lenis smooth scrolling, sub-second Vite production builds, and full mobile-first responsiveness.",
+    stack: ["React 19", "TypeScript", "Tailwind CSS", "Lenis", "Vite", "Framer Motion"],
+    liveHref: "https://www.kausal.in",
     repoHref: "https://github.com/im-kaushal/portfolio-site",
   },
 ];
@@ -345,6 +345,7 @@ export const timeline: Role[] = [
     clientBadge: "Enterprise Banking & Hospitality",
     points: [
       "Build reusable React and Angular features and help maintain shared UI components used across teams. I also mentor developers through code reviews and onboarding.",
+      "Production GenAI (Mar–Oct 2026): Built RAG and tool-calling agent workflows with Python/FastAPI, MCP and LangGraph for enterprise incident operations, with guardrails and LLM cost tracking.",
       "Improved frontend quality and performance, including 90%+ test coverage and reducing average page load time from 4.1s to 2.6s through code splitting, virtualization, and lazy loading.",
       "Enterprise Incident Operations: Built the coordinator workspace in React and integrated enterprise REST APIs for mission-critical incident workflows.",
       "Financial Services: Built Angular trade settlement interfaces with multi-row editing, bulk data processing, and a Java + Angular QA verification utility.",
@@ -475,8 +476,8 @@ export const awards: Award[] = [
     title: "High Five Award",
     org: "HashedIn by Deloitte",
     date: "Jun 2026",
-    note: "Awarded for exceptional ownership and instrumental impact on the frontend track, building the coordinator flow for Marriott mTrust end-to-end and successful production release.",
-    metric: "Marriott mTrust Delivery",
+    note: "Awarded for exceptional ownership and instrumental impact on the frontend track, building the coordinator flow for a global hospitality enterprise end-to-end and successful production release.",
+    metric: "Hospitality Platform Delivery",
     official: true,
   },
   {
@@ -484,7 +485,7 @@ export const awards: Award[] = [
     title: "Excellence Award",
     org: "Deloitte",
     date: "Jan 2026",
-    note: "Recognized for technical contributions to production releases of two Java services while working at Citi project, while simultaneously guiding 50+ interns on the Angular track.",
+    note: "Recognized for technical contributions to production releases of two Java services while working on a tier-1 investment bank project, while simultaneously guiding 50+ interns on the Angular track.",
     metric: "Technical Leadership & Mentorship",
     official: true,
   },
@@ -616,7 +617,7 @@ export const kindWords = {
         "Kaushal has demonstrated outstanding ownership and impact on the frontend track, playing an instrumental role in building the enterprise coordinator flow. He consistently drove the work end-to-end, collaborated closely with stakeholders and relevant developers, and ensured alignment across teams to keep delivery on track. His proactive communication, accountability, and ability to translate requirements into a solid, user-focused implementation were critical to the success of this effort.",
     },
     {
-      id: "citi-manager",
+      id: "bank-manager",
       channel: "CH.02",
       source: "Engineering Manager Review · Financial Services Engagement",
       variant: "featured",
@@ -624,7 +625,7 @@ export const kindWords = {
         "Thank you for your contributions towards the success of the organisation. Your continuous efforts on ensuring we stay on track with the project goals have helped the client immensely.",
     },
     {
-      id: "citi-overall",
+      id: "bank-overall",
       channel: "CH.03",
       source: "Delivery Leadership Review · Financial Services Engagement",
       variant: "featured",
@@ -632,7 +633,7 @@ export const kindWords = {
         "Kaushal has consistently demonstrated outstanding performance above role expectations. With an impressive ability to adapt, self-learn, and add value across multiple business streams, he delivered reliably even under challenging circumstances. His initiative in taking on new domains, dedication to high-quality output, and positive influence on teams are strong indicators of potential for higher responsibility and leadership. Kaushal serves as a role model for resilience, technical depth, and cross-functional teamwork.",
     },
     {
-      id: "citi-delivery",
+      id: "bank-delivery",
       channel: "HL.01",
       source: "Delivery & Process Lead · Tier-1 Financial Services",
       variant: "highlight",
@@ -640,7 +641,7 @@ export const kindWords = {
         "Consistently delivered on commitments across frontend and backend on core derivative, brokerage, and clearing interfaces with minimal onboarding time.",
     },
     {
-      id: "citi-communication",
+      id: "bank-communication",
       channel: "HL.02",
       source: "Business Communication Review · Tier-1 Financial Services",
       variant: "highlight",
@@ -648,7 +649,7 @@ export const kindWords = {
         "Provided thorough written updates and regular client and stakeholder meetings; bridged QA, frontend, backend, and clients.",
     },
     {
-      id: "citi-leadership",
+      id: "bank-leadership",
       channel: "HL.03",
       source: "Engineering Leadership Review · Tier-1 Financial Services",
       variant: "highlight",
@@ -697,7 +698,7 @@ export const educationHistory: EducationEntry[] = [
   },
   {
     id: "svm",
-    school: "Sarashwati Vidya Mandir",
+    school: "Saraswati Vidya Mandir",
     degree: "Secondary School Certificate (Xth, CBSE)",
     period: "2015 — 2016",
     score: "10 CGPA",

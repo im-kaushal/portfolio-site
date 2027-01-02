@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kausal.in/sitemap.xml
+Sitemap: https://www.kausal.in/sitemap.xml

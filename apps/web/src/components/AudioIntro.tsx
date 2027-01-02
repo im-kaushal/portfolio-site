@@ -8,7 +8,7 @@ export function AudioIntro() {
   useEffect(() => () => ref.current?.pause(), []);
   const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
   return (
-    <div className="panel-ink flex items-center gap-4 p-4 sm:gap-5 sm:p-5 md:p-6">
+    <div className="panel-ink flex flex-wrap items-center gap-4 p-4 sm:gap-5 sm:p-5 md:p-6">
       <button type="button" aria-label={playing ? "Pause Kaushal's audio introduction" : "Play Kaushal's audio introduction"}
         aria-pressed={playing} onClick={() => (playing ? ref.current?.pause() : void ref.current?.play())}
         className="flex h-12 w-12 shrink-0 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-current transition hover:scale-105">
@@ -27,6 +27,10 @@ export function AudioIntro() {
           <span className="font-mono text-[11px] opacity-70">{fmt(progress)}{duration?` / ${fmt(duration)}`:""}</span>
         </div>
       </div>
+      <details className="min-w-0">
+        <summary className="cursor-pointer text-sm font-semibold underline underline-offset-4">Transcript</summary>
+        <p className="mt-2 max-w-prose text-sm leading-relaxed opacity-80">Hey, I am Kaushal. I am a software engineer at HashedIn by Deloitte with over three and a half years of experience building web and mobile applications. My core experience is mainly with React, React Native and Angular, and I have worked across different products and environments based on the business requirements. At HashedIn, I have had the opportunity to work with clients like Citi and Marriott, where I have worked on building scalable user interfaces, integrating REST APIs, improving application performance, and more recently working on AI-powered features. Before HashedIn, I was at Damco Solutions, where I primarily worked with React Native on mobile applications. I have also worked on freelance projects, which gave me exposure to different products, teams, and real-world engineering challenges. What I really enjoy about software engineering is solving problems and turning ideas into something useful for people. I also enjoy exploring new technologies and continuously improving the way I build things. So yeah, that's a quick overview about me. I am always open to technical discussions, learning from new challenges, and exploring new opportunities.</p>
+      </details>
       <audio ref={ref} src="/greeting.mp3" preload="metadata" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)}
         onEnded={()=>{setPlaying(false);setProgress(0);}}
         onLoadedMetadata={(e)=>setDuration(e.currentTarget.duration||0)}

@@ -5,7 +5,7 @@ import { useEffect } from "react";
 // index.html; this keeps every route correct once the app boots.
 export function usePageSeo(title: string, description: string, path: string) {
   useEffect(() => {
-    const url = `https://kausal.in${path}`;
+    const url = `https://www.kausal.in${path}`;
     document.title = title;
     const setMeta = (selector: string, attr: string, value: string) => {
       let el = document.head.querySelector<HTMLMetaElement>(selector);

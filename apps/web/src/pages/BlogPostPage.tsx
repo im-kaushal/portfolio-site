@@ -121,7 +121,7 @@ export function BlogPostPage() {
     // Canonical Link
     let canonical = document.querySelector('link[rel="canonical"]');
     const originalCanonical = canonical?.getAttribute("href") || "";
-    const postCanonicalUrl = `https://kausal.in/blog/${post.slug}`;
+    const postCanonicalUrl = `https://www.kausal.in/blog/${post.slug}`;
     if (canonical) {
       canonical.setAttribute("href", postCanonicalUrl);
     } else {
@@ -159,9 +159,9 @@ export function BlogPostPage() {
           "@id": `${postCanonicalUrl}#article`,
           "isPartOf": {
             "@type": "WebSite",
-            "@id": "https://kausal.in/#website",
+            "@id": "https://www.kausal.in/#website",
             "name": "Kaushal Kumar Portfolio",
-            "url": "https://kausal.in/"
+            "url": "https://www.kausal.in/"
           },
           "headline": post.title,
           "description": post.description,
@@ -172,7 +172,7 @@ export function BlogPostPage() {
           "author": {
             "@type": "Person",
             "name": "Kaushal Kumar",
-            "url": "https://kausal.in/",
+            "url": "https://www.kausal.in/",
             "jobTitle": "Full-Stack & GenAI Engineer"
           },
           "publisher": {
@@ -189,13 +189,13 @@ export function BlogPostPage() {
               "@type": "ListItem",
               "position": 1,
               "name": "Home",
-              "item": "https://kausal.in/"
+              "item": "https://www.kausal.in/"
             },
             {
               "@type": "ListItem",
               "position": 2,
               "name": "Technical Articles",
-              "item": "https://kausal.in/blog"
+              "item": "https://www.kausal.in/blog"
             },
             {
               "@type": "ListItem",
@@ -324,7 +324,7 @@ export function BlogPostPage() {
   };
 
   const handleCopyAgencyOutreach = async (agency: HiringAgency) => {
-    const text = `Hey, hope you're having a great week! Reaching out since I know ${agency.name} partners with fantastic tech teams like ${agency.companies.slice(0, 3).join(", ") || "top product engineering firms"}. I'm a Frontend / Software Engineer with 3.5+ years of experience specializing in React, TypeScript, and React Native (recently building financial trade settlement data grids and enterprise operational platforms). Currently exploring SDE-2 opportunities in Bengaluru (open to hybrid/remote): https://kausal.in — I'd really appreciate your guidance if any mandates align. Thanks so much! – Kaushal Kumar`;
+    const text = `Hey, hope you're having a great week! Reaching out since I know ${agency.name} partners with fantastic tech teams like ${agency.companies.slice(0, 3).join(", ") || "top product engineering firms"}. I'm a Frontend / Software Engineer with 3.5+ years of experience specializing in React, TypeScript, and React Native (recently building financial trade settlement data grids and enterprise operational platforms). Currently exploring SDE-2 opportunities in Bengaluru (open to hybrid/remote): https://www.kausal.in — I'd really appreciate your guidance if any mandates align. Thanks so much! – Kaushal Kumar`;
     const success = await copyToClipboard(text);
     if (success) {
       playChime();

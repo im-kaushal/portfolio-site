@@ -12,7 +12,7 @@ export function Builds() {
         <div className="flex items-end justify-between gap-10">
           <div className="min-w-0 flex-1">
             <ChapterHead
-              no="No. 09"
+              no="No. 06"
               label="Independent work"
               id="builds-title"
               title={
@@ -20,7 +20,7 @@ export function Builds() {
                   Things built <em className="italic text-t-lime">after hours.</em>
                 </>
               }
-              lede="Open-source developer tools, AI-assisted agents, and web applications exploring emerging patterns in modern frontend engineering, LLM orchestration, and high-performance client architectures."
+              lede="Open-source developer tools, AI-assisted agents, and web applications exploring emerging patterns in modern full-stack engineering, LLM orchestration, and high-performance client architectures."
             />
           </div>
           <Branches

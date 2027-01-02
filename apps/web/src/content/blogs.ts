@@ -159,7 +159,7 @@ export function CoordinatorDashboard() {
     },
   },
   {
-    slug: "designing-virtualized-settlements-grid-citi-bank",
+    slug: "designing-virtualized-settlements-grid",
     title: "Designing Low-Latency Virtualized Grids for High-Concurrency Financial Trading Desks: 4.1s to 2.6s",
     description:
       "Architectural patterns for rendering 10,000+ real-time transaction rows with zero frame drops using virtual windowing and Web Workers in financial systems.",
