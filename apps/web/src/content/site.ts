@@ -136,7 +136,7 @@ export const qualityProof = {
 } as const;
 
 export type CaseStudy = {
-  slug: "marriott" | "citi" | "colina";
+  slug: "enterprise-incident-operations" | "financial-data-grid-trade-settlements" | "offline-first-mobile-insurtech";
   code: string;
   client: string;
   title: string;
@@ -151,7 +151,7 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "marriott",
+    slug: "enterprise-incident-operations",
     code: "CASE-01",
     client: "Global Hospitality Enterprise",
     title: "Enterprise Incident Operations Platform",
@@ -192,7 +192,7 @@ export const caseStudies: CaseStudy[] = [
     period: "Mar 2026 — Oct 2026",
   },
   {
-    slug: "citi",
+    slug: "financial-data-grid-trade-settlements",
     code: "CASE-02",
     client: "Tier-1 Investment Bank",
     title: "High-Frequency Financial Data Grid & Trade Settlements",
@@ -231,7 +231,7 @@ export const caseStudies: CaseStudy[] = [
     period: "Jan 2025 — Feb 2026",
   },
   {
-    slug: "colina",
+    slug: "offline-first-mobile-insurtech",
     code: "CASE-03",
     client: "Enterprise InsurTech",
     title: "Offline-First Cross-Platform Mobile Application",
@@ -475,8 +475,8 @@ export const awards: Award[] = [
     title: "High Five Award",
     org: "HashedIn by Deloitte",
     date: "Jun 2026",
-    note: "Awarded for exceptional ownership and instrumental impact on the frontend track, building the coordinator flow for Marriott mTrust end-to-end and successful production release.",
-    metric: "Marriott mTrust Delivery",
+    note: "Awarded for exceptional ownership and instrumental impact on the frontend track, building the coordinator flow for a global hospitality enterprise end-to-end and successful production release.",
+    metric: "Hospitality Platform Delivery",
     official: true,
   },
   {
@@ -484,7 +484,7 @@ export const awards: Award[] = [
     title: "Excellence Award",
     org: "Deloitte",
     date: "Jan 2026",
-    note: "Recognized for technical contributions to production releases of two Java services while working at Citi project, while simultaneously guiding 50+ interns on the Angular track.",
+    note: "Recognized for technical contributions to production releases of two Java services while working on a tier-1 investment bank project, while simultaneously guiding 50+ interns on the Angular track.",
     metric: "Technical Leadership & Mentorship",
     official: true,
   },
@@ -616,7 +616,7 @@ export const kindWords = {
         "Kaushal has demonstrated outstanding ownership and impact on the frontend track, playing an instrumental role in building the enterprise coordinator flow. He consistently drove the work end-to-end, collaborated closely with stakeholders and relevant developers, and ensured alignment across teams to keep delivery on track. His proactive communication, accountability, and ability to translate requirements into a solid, user-focused implementation were critical to the success of this effort.",
     },
     {
-      id: "citi-manager",
+      id: "bank-manager",
       channel: "CH.02",
       source: "Engineering Manager Review · Financial Services Engagement",
       variant: "featured",
@@ -624,7 +624,7 @@ export const kindWords = {
         "Thank you for your contributions towards the success of the organisation. Your continuous efforts on ensuring we stay on track with the project goals have helped the client immensely.",
     },
     {
-      id: "citi-overall",
+      id: "bank-overall",
       channel: "CH.03",
       source: "Delivery Leadership Review · Financial Services Engagement",
       variant: "featured",
@@ -632,7 +632,7 @@ export const kindWords = {
         "Kaushal has consistently demonstrated outstanding performance above role expectations. With an impressive ability to adapt, self-learn, and add value across multiple business streams, he delivered reliably even under challenging circumstances. His initiative in taking on new domains, dedication to high-quality output, and positive influence on teams are strong indicators of potential for higher responsibility and leadership. Kaushal serves as a role model for resilience, technical depth, and cross-functional teamwork.",
     },
     {
-      id: "citi-delivery",
+      id: "bank-delivery",
       channel: "HL.01",
       source: "Delivery & Process Lead · Tier-1 Financial Services",
       variant: "highlight",
@@ -640,7 +640,7 @@ export const kindWords = {
         "Consistently delivered on commitments across frontend and backend on core derivative, brokerage, and clearing interfaces with minimal onboarding time.",
     },
     {
-      id: "citi-communication",
+      id: "bank-communication",
       channel: "HL.02",
       source: "Business Communication Review · Tier-1 Financial Services",
       variant: "highlight",
@@ -648,7 +648,7 @@ export const kindWords = {
         "Provided thorough written updates and regular client and stakeholder meetings; bridged QA, frontend, backend, and clients.",
     },
     {
-      id: "citi-leadership",
+      id: "bank-leadership",
       channel: "HL.03",
       source: "Engineering Leadership Review · Tier-1 Financial Services",
       variant: "highlight",

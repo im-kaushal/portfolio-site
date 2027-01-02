@@ -72,7 +72,7 @@ export type ImpactCard = {
 
 export const impactMatrix: ImpactCard[] = [
   {
-    id: "marriott",
+    id: "enterprise-incident-operations",
     sector: "Tier-1 Hospitality",
     sectorTone: "lime",
     tag: "Incident Ops",
@@ -83,10 +83,10 @@ export const impactMatrix: ImpactCard[] = [
     metricLabel: "Core Web Vitals",
     metricAside: "−28% JS bundle",
     stack: ["React", "TanStack Query", "REST APIs"],
-    caseStudy: "marriott",
+    caseStudy: "enterprise-incident-operations",
   },
   {
-    id: "citi",
+    id: "financial-data-grid-trade-settlements",
     sector: "Tier-1 FinTech",
     sectorTone: "cyan",
     tag: "Settlements Desk",
@@ -97,7 +97,7 @@ export const impactMatrix: ImpactCard[] = [
     metricLabel: "Page load time",
     metricAside: "Virtualized grid",
     stack: ["Angular", "TypeScript", "Kafka"],
-    caseStudy: "citi",
+    caseStudy: "financial-data-grid-trade-settlements",
   },
   {
     id: "qa-utility",
@@ -125,7 +125,7 @@ export const impactMatrix: ImpactCard[] = [
     metricLabel: "Critical defects",
     metricAside: "3 store releases",
     stack: ["React Native", "Realm DB", "Redux"],
-    caseStudy: "colina",
+    caseStudy: "offline-first-mobile-insurtech",
   },
   {
     id: "governance",
