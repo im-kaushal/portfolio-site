@@ -12,7 +12,7 @@ export function Builds() {
         <div className="flex items-end justify-between gap-10">
           <div className="min-w-0 flex-1">
             <ChapterHead
-              no="No. 09"
+              no="No. 06"
               label="Independent work"
               id="builds-title"
               title={

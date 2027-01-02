@@ -20,7 +20,7 @@ export const engineer: Engineer = {
     handle: "im-kaushal",
     fullName: "${site.name}",
     role: "Full-Stack & GenAI Engineer",
-    experienceYears: 3.5,
+    experienceYears: 4,
     location: "Bengaluru, India",
     focus: "Full-Stack, GenAI, Frontend & Mobile",
   },
@@ -300,7 +300,7 @@ export function WorkspaceInspector() {
     <section id="architecture" aria-labelledby="inspector-title" className="chapter">
       <div className="shell">
         <ChapterHead
-          no="No. 03"
+          no="No. 01"
           label="Inside the work"
           id="inspector-title"
           title={

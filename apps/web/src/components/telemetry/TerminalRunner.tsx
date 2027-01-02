@@ -23,7 +23,7 @@ function bootEntry(): Entry {
           <TickBadge />
         </div>
         <div className="text-text-muted">
-          engineer.service: {site.name} (SDE II, {site.employer}) loaded.
+          engineer.service: {site.name} (Software Engineer I, {site.employer}) loaded.
         </div>
         <div className="text-text-secondary">
           Type <span className="text-t-lime">help</span> or tap a command chip above to inspect the record.

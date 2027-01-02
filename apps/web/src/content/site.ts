@@ -698,7 +698,7 @@ export const educationHistory: EducationEntry[] = [
   },
   {
     id: "svm",
-    school: "Sarashwati Vidya Mandir",
+    school: "Saraswati Vidya Mandir",
     degree: "Secondary School Certificate (Xth, CBSE)",
     period: "2015 — 2016",
     score: "10 CGPA",

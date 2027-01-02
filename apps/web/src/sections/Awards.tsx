@@ -32,7 +32,7 @@ export function Awards() {
     <section id="awards" aria-labelledby="awards-title" className="chapter">
       <div className="shell">
         <ChapterHead
-          no="No. 06"
+          no="No. 04"
           label="Honors"
           id="awards-title"
           title={
@@ -150,7 +150,7 @@ export function Awards() {
         {/* Academic footnote */}
         <p className="mt-10 text-sm leading-relaxed text-text-muted">
           <span className="font-semibold text-text-primary">Academic discipline:</span>{" "}
-          {education.degree} · {education.school} ({education.period}) · GPA {education.score}
+          {education.degree} · {education.school} ({education.period}) · {education.score}
         </p>
       </div>
 

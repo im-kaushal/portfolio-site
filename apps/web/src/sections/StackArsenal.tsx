@@ -12,7 +12,7 @@ export function StackArsenal() {
     <section id="stack" aria-labelledby="stack-title" className="chapter">
       <div className="shell">
         <ChapterHead
-          no="No. 04"
+          no="No. 02"
           label="The tools"
           id="stack-title"
           title={

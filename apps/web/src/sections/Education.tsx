@@ -17,7 +17,7 @@ export function Education() {
     <section id="education" aria-labelledby="education-title" className="chapter">
       <div className="shell">
         <ChapterHead
-          no="No. 10"
+          no="No. 07"
           label="Foundations"
           id="education-title"
           title={

@@ -37,7 +37,7 @@ export function CraftPage() {
       </header>
       <WorkspaceInspector />
       <section aria-label="Interactive terminal" className="shell chapter">
-        <ChapterHead no="05" label="For the curious" title={<>Ask the <em className="text-t-lime">terminal.</em></>}
+        <ChapterHead no="No. 02" label="For the curious" title={<>Ask the <em className="text-t-lime">terminal.</em></>}
           lede="A small interactive console over the same facts on this page. Type help to begin." />
         <div className="mt-12"><TerminalRunner /></div>
       </section>
