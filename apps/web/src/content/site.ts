@@ -34,7 +34,7 @@ export const site = {
   youtube: "https://www.youtube.com/@techie-kau5hal",
   linkedin: "https://www.linkedin.com/in/im-kaushal",
   github: "https://github.com/im-kaushal",
-  portfolio: "https://kausal.in",
+  portfolio: "https://www.kausal.in",
   resumeHref: "/Kaushal_Kumar_Resume.pdf",
   headshotSrc: "/kaushal-headshot.png",
   summary:
@@ -320,7 +320,7 @@ export const personalProjects: PersonalProject[] = [
     blurb:
       "Modern, accessible full-stack and GenAI engineering portfolio featuring custom interactive UI primitives, Lenis smooth scrolling, sub-second Vite production builds, and full mobile-first responsiveness.",
     stack: ["React 19", "TypeScript", "Tailwind CSS", "Lenis", "Vite", "Framer Motion"],
-    liveHref: "https://kausal.in",
+    liveHref: "https://www.kausal.in",
     repoHref: "https://github.com/im-kaushal/portfolio-site",
   },
 ];
