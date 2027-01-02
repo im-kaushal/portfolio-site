@@ -7,7 +7,7 @@ export const site = {
   employer: "HashedIn by Deloitte",
   role: "Software Engineer",
   location: "Bengaluru, India",
-  years: "3.5+",
+  years: "4",
   publicEmail: "fde.kaushal@gmail.com",
   phoneDisplay: "+91 7970513448",
   phoneTel: "+917970513448",
@@ -40,7 +40,7 @@ export const site = {
   summary:
     "Software Engineer at HashedIn by Deloitte delivering scalable frontend, mobile, full-stack and production GenAI solutions for Fortune 500 enterprises in Banking and Hospitality. React/TypeScript plus Python/FastAPI, LLM agents, RAG, tool calling, MCP and LangGraph, with a passion for web performance, Core Web Vitals, and resilient user interfaces.",
   recruiterOverview: {
-    experience: "3.5+ Years",
+    experience: "4 Years (since 2023)",
     currentRole: "Software Engineer at HashedIn by Deloitte",
     targetRoles: ["Full-Stack Engineer", "GenAI Engineer", "Forward Deployed Engineer", "Senior Frontend Engineer", "Mobile Engineer (React Native)"],
     location: "Bengaluru, Karnataka, India",
@@ -102,9 +102,8 @@ export const nav = [
   { id: "overview", label: "Overview", href: "/#overview" },
   { id: "impact", label: "Work", href: "/#impact" },
   { id: "services", label: "Services", href: "/#services" },
-  { id: "architecture", label: "Craft", href: "/#architecture" },
-  { id: "stack", label: "Stack", href: "/#stack" },
-  { id: "experience", label: "Experience", href: "/#experience" },
+  { id: "profile", label: "Profile", href: "/profile" },
+  { id: "craft", label: "Craft", href: "/craft" },
   { id: "blog", label: "Blog", href: "/blog" },
   { id: "contact", label: "Contact", href: "/#contact" },
 ] as const;

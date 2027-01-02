@@ -121,7 +121,7 @@ the diff; routes /, /blog, /blog/:slug, /work/:slug, 404 unchanged; audio intro
 older frontend PDF (binary route pending).
 
 ### Codebase analysis (drove the change)
-- Architecture: pnpm monorepo (112 tracked files). apps/web = React 18 + Vite 6 +
+- Architecture: pnpm monorepo (112 tracked files). apps/web = React 19 + Vite 6 +
   TS + Tailwind 3 SPA (~20k LOC src); apps/api = NestJS contact/health API with
   Jest specs; api/index.ts + vercel.json serverless rewrites; scripts/ = one-off
   Python content builders. Root deps carry Nest/GenAI/Resend for API + dev proxy
@@ -156,8 +156,53 @@ older frontend PDF (binary route pending).
   canonical, robots, sitemap 14 URLs, verification file); SPA caveat — blog/case
   pages set document.title only, no per-route meta/SSR, so crawlers see home meta.
 - Assets/build: Vercel build = root npm run build (api + web + copy script),
-  output dist, SPA rewrite + /api function. Deps current-ish (React 18, Vite 6,
+  output dist, SPA rewrite + /api function. Deps current-ish (React 19, Vite 6,
   Tailwind 3.4, framer-motion 11, gsap, lenis, auto-animate, hairline);
   packageManager pnpm@9.15.4 but scripts call npm workspaces — pick one.
 - Build verified locally 27 Dec: tsc clean, vite build passes (chunk-size
   warning only). No screenshot in this environment; Vercel preview is the check.
+
+- React 19 upgrade (27 Dec 2026, Kaushal approved, PR #32 branch):
+  react/react-dom ^18.3.1 -> ^19.0.0 (resolved 19.3.0), @types/react
+  ^18.3.18 -> ^19.0.0 (19.3.4), @types/react-dom ^18.3.5 -> ^19.0.0
+  (19.3.0). No peer upgrades needed: framer-motion 11.18.2, react-router-dom
+  6.30.6, @vercel/analytics 2.0.1, lenis 1.3.26, @lucasmarkes/hairline 0.5.1,
+  @formkit/auto-animate, gsap, @vitejs/plugin-react 4.7/Vite 6.4 and
+  Tailwind 3.4 all declare React 19-compatible peers. No code changes were
+  required (createRoot already used; no legacy context/defaultProps/
+  ReactDOM.render; all useRef calls pass an initial arg). NestJS API
+  untouched. Verified: tsc clean, root npm run build passes (pre-existing
+  chunk-size warning only), greeting.mp3 present in dist. This also unblocks
+  React-19-only packages (e.g. Astryx) noted above.
+- Short-scan landing (27 Dec 2026, Kaushal: scroll too long, tons of data):
+  home is now hero (audio intro + dual CTA) -> ticker -> selected work
+  (3 case studies, compact) -> services -> Kind Words (manager
+  appreciations + Deloitte Spot Award letter, kept prominent on landing
+  per Kaushal) -> proof strip -> explore index -> contact. Detail moved,
+  not deleted: /profile (experience, stack, further outcomes, awards,
+  kind words, builds, education, featured blogs) and /craft (workspace
+  inspector + terminal), both lazy routes; nav updated (Profile/Craft),
+  sitemap extended. Landing main chunk dropped ~731KB -> ~536KB
+  (gzip 245KB -> 172KB) as profile/craft split out.
+- Avatar portrait (27 Dec 2026): Kaushal's updated black-polo avatar
+  (fairer/enhanced reference sheet) cropped to the left portrait panel,
+  640x800 JPEG, prepared as replacement for apps/web/public/
+  kaushal-headshot.png (same filename, so hero/about/blog/OG/Twitter/
+  JSON-LD references all pick it up with no code change). Binary upload
+  pending: GitHub connector push is UTF-8 text only and SSH is blocked in
+  this environment, so the file must be uploaded byte-safe via GitHub web
+  UI on branch react-19-upgrade (replace apps/web/public/
+  kaushal-headshot.png) before merge; until then the live preview still
+  shows the old photo. Prepared file: workspace/your_files/
+  kaushal-avatar-portrait.jpg. Same pending-binary caveat as resume PDF.
+
+## SEO / metadata — 2027-ready (27 Dec 2026, PR #34)
+- Title/description/keywords/canonical/OG/Twitter rewritten around natural target queries (software engineer Bengaluru/Bangalore, frontend/backend/full-stack developer, GenAI/AI engineer, React TypeScript, Python FastAPI, forward deployed engineer India, freelance full-stack/GenAI, enterprise experience). No keyword stuffing, no hidden text, no ranking guarantee.
+- Experience corrected to 4 years (since Jan 2023; HashedIn by Deloitte since Jul 2024) across meta, JSON-LD, site data and Experience lede — stale "3.5+" removed from those surfaces.
+- JSON-LD: Person + WebSite + ProfilePage, jobTitle, hasOccupation (Bengaluru), knowsAbout, Bengaluru address, sameAs LinkedIn/GitHub/Instagram (personal + @kaushalll.ai)/YouTube. Phone and postal code removed from structured data.
+- Per-route meta via `src/lib/seo.ts` `usePageSeo` on /, /profile, /craft, /blog, /work/:slug (blog posts already set their own). Static index.html defaults remain for non-JS crawlers.
+- Sitemap: /profile and /craft entries formatted with priority/changefreq, all lastmod 2026-12-27; robots.txt already allows all + sitemap reference.
+- Honest caveat: ranking depends on Google indexing, backlinks, competition and content freshness; after merge, resubmit sitemap in Google Search Console and request indexing for /.
+
+## Mobile friendliness pass (27 Dec 2026, PR #34)
+Audited layout primitives/components for 360/390/430px (no screenshot tool in this environment; CSS-level audit): smaller display type and chapter padding on phones, 18px shell gutters, hero CTAs stack full-width with 48px targets, résumé link 44px, nav/theme buttons 44px, mobile menu rows 52px, footer links 44px, contact copy buttons 44px, form inputs 16px (no iOS auto-zoom), portrait gold frame kept inside viewport, audio player compact with fewer EQ bars, metrics tighter 2-col, pre/table scroll inside their box, headshot preloaded + fetchPriority high for mobile LCP, audio preload=metadata only (930KB mp3 not forced). No horizontal scroll: body overflow-x hidden plus frame/ticker containment.

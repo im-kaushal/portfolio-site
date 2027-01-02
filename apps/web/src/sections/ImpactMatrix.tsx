@@ -2,8 +2,28 @@ import { Link } from "react-router-dom";
 import { caseStudies } from "../content/site";
 import { impactMatrix } from "../content/telemetry";
 import { ChapterHead, Reveal } from "../components/ui/Chapter";
-export function ImpactMatrix(){
+export function FurtherOutcomes(){
   const rest=impactMatrix.filter(c=>!c.caseStudy);
+  return(
+    <section id="impact-more" aria-label="Further measured outcomes" className="shell chapter">
+      <Reveal>
+        <h2 className="kicker"><span className="no">+</span> Further measured outcomes</h2>
+        <div className="mt-4 grid md:grid-cols-3">
+          {rest.map(c=>(
+            <article key={c.id} className="border-t border-border-subtle py-8 pr-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-text-muted">{c.sector} · {c.tag}</p>
+              <div className="display-md mt-3 text-t-lime">{c.metric}</div>
+              <h3 className="mt-2 font-display text-xl text-text-primary">{c.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-text-secondary">{c.body}</p>
+              <p className="mt-3 text-sm text-text-muted">{c.metricLabel} · {c.metricAside}</p>
+              <p className="mt-4 flex flex-wrap gap-2">{c.stack.map(s=><span key={s} className="chip">{s}</span>)}</p>
+            </article>))}
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+export function ImpactMatrix({compact=false}:{compact?:boolean}={}){
   return(
     <section id="impact" aria-labelledby="impact-title" className="shell chapter">
       <ChapterHead no="01" label="Selected work" id="impact-title"
@@ -28,20 +48,14 @@ export function ImpactMatrix(){
             </Link>
           </Reveal>))}
       </div>
-      <Reveal>
-        <h3 className="kicker mt-20"><span className="no">+</span> Further measured outcomes</h3>
-        <div className="mt-4 grid md:grid-cols-3">
-          {rest.map(c=>(
-            <article key={c.id} className="border-t border-border-subtle py-8 pr-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-text-muted">{c.sector} · {c.tag}</p>
-              <div className="display-md mt-3 text-t-lime">{c.metric}</div>
-              <h4 className="mt-2 font-display text-xl text-text-primary">{c.title}</h4>
-              <p className="mt-2 text-sm leading-relaxed text-text-secondary">{c.body}</p>
-              <p className="mt-3 text-sm text-text-muted">{c.metricLabel} · {c.metricAside}</p>
-              <p className="mt-4 flex flex-wrap gap-2">{c.stack.map(s=><span key={s} className="chip">{s}</span>)}</p>
-            </article>))}
-        </div>
-      </Reveal>
+      {compact ? (
+        <Reveal>
+          <p className="mt-12 text-sm text-text-muted">
+            More measured outcomes, experience and stack live on the{" "}
+            <Link to="/profile" className="link-line font-medium text-text-primary">full profile →</Link>
+          </p>
+        </Reveal>
+      ) : null}
     </section>
   );
 }

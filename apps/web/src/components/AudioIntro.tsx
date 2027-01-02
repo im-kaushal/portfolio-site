@@ -8,10 +8,10 @@ export function AudioIntro() {
   useEffect(() => () => ref.current?.pause(), []);
   const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
   return (
-    <div className="panel-ink flex items-center gap-5 p-5 md:p-6">
+    <div className="panel-ink flex items-center gap-4 p-4 sm:gap-5 sm:p-5 md:p-6">
       <button type="button" aria-label={playing ? "Pause Kaushal's audio introduction" : "Play Kaushal's audio introduction"}
         aria-pressed={playing} onClick={() => (playing ? ref.current?.pause() : void ref.current?.play())}
-        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-current transition hover:scale-105">
+        className="flex h-12 w-12 shrink-0 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-current transition hover:scale-105">
         {playing
           ? <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="4" height="12" fill="currentColor"/><rect x="10" y="2" width="4" height="12" fill="currentColor"/></svg>
           : <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l9 6-9 6z" fill="currentColor"/></svg>}

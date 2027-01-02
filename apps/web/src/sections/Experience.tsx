@@ -116,7 +116,7 @@ export function Experience() {
               Three chapters, <em className="italic text-t-lime">one craft.</em>
             </>
           }
-          lede="3.5+ years of delivering high-concurrency enterprise web and mobile solutions at HashedIn by Deloitte for Fortune 500 financial, hospitality, and insurance leaders."
+          lede="Four years of delivering high-concurrency enterprise web and mobile solutions at HashedIn by Deloitte for Fortune 500 financial, hospitality, and insurance leaders."
         />
 
         {/* View switcher: quiet text tabs on a rule */}

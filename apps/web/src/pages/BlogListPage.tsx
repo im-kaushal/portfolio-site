@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { blogPosts, blogCategories } from "../content/blogs";
 import { Reveal } from "../components/ui/Chapter";
+import { usePageSeo } from "../lib/seo";
 
 const PART_BADGES: Record<string, string> = {
   "anthropic-claude-certified-developer-foundations-ccdv-f-guide": "Part 1 · Blueprint",
@@ -12,6 +13,11 @@ const PART_BADGES: Record<string, string> = {
 };
 
 export function BlogListPage() {
+  usePageSeo(
+    "Writing — Kaushal Kumar, Software Engineer, Bengaluru",
+    "Technical writing by Kaushal Kumar on GenAI, RAG, React and TypeScript performance, enterprise frontend architecture and JavaScript interviews.",
+    "/blog",
+  );
   // AutoAnimate (MIT, ~3kb): filter/search list transitions with zero
   // config; honours prefers-reduced-motion itself.
   const [listRef] = useAutoAnimate<HTMLDivElement>({ duration: 260 });
