@@ -13,7 +13,8 @@ describe("ContactDto", () => {
         name: "Ada Lovelace",
         email: "ada@example.com",
         message: "Would love to talk about a frontend platform role.",
-        source: "/work/marriott",
+        source: "/work/enterprise-incident-operations",
+        topic: "role",
       }),
     );
     expect(errors).toHaveLength(0);
@@ -65,5 +66,36 @@ describe("ContactDto", () => {
       }),
     );
     expect(errors).toHaveLength(0);
+  });
+});
+
+describe("ContactDto topic", () => {
+  it.each(["role", "freelance", "advisory", "tech", "other"])(
+    "accepts frontend topic %s",
+    async (topic) => {
+      const errors = await validate(
+        dto({
+          name: "Kaushal Kumar",
+          email: "fde.kaushal@gmail.com",
+          topic,
+          message: "Hi, can we connect?",
+          website: "",
+          source: "/",
+        }),
+      );
+      expect(errors).toHaveLength(0);
+    },
+  );
+
+  it("rejects an unknown topic", async () => {
+    const errors = await validate(
+      dto({
+        name: "Ada Lovelace",
+        email: "ada@example.com",
+        topic: "spam",
+        message: "Would love to talk about a role.",
+      }),
+    );
+    expect(errors.some((e) => e.property === "topic")).toBe(true);
   });
 });

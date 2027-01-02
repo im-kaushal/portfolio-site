@@ -42,14 +42,18 @@ describe("ContactService", () => {
     process.env.CONTACT_BCC_EMAIL = "work.kaushal@yahoo.com";
     const send = jest.fn().mockResolvedValue(undefined);
     const service = new ContactService({ send });
-    const result = await service.submit(makeDto());
+    const result = await service.submit(makeDto({ topic: "role" }));
     expect(result).toEqual({ ok: true, delivered: true });
     expect(send).toHaveBeenCalledWith(
       expect.objectContaining({
         to: "you@gmail.com",
         replyTo: "ada@example.com",
         bcc: "work.kaushal@yahoo.com",
-        subject: "Portfolio contact: Ada Lovelace",
+        subject:
+          "Portfolio contact (Full-Stack / GenAI / Forward-Deployed Role): Ada Lovelace",
+        text: expect.stringContaining(
+          "Topic: Full-Stack / GenAI / Forward-Deployed Role",
+        ),
       }),
     );
   });
