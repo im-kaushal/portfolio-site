@@ -113,8 +113,8 @@ export function Contact() {
             <em className="italic text-[rgb(var(--gold))]">something worth shipping.</em>
           </h2>
           <p className="lede mt-8 max-w-2xl">
-            Open to senior frontend, mobile and full-stack roles with distributed teams, plus
-            technical conversations on Core Web Vitals and UI architecture. Based in {site.location}.
+            Open to full-stack, GenAI and forward-deployed roles with distributed teams, plus
+            select freelance builds shipped end to end. Based in {site.location}.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <a href={`mailto:${site.publicEmail}`} className="btn-accent">
@@ -304,7 +304,8 @@ export function Contact() {
                   onChange={(e) => setTopic(e.target.value)}
                   className={`${fieldClass} bg-[rgb(var(--ink-panel))]`}
                 >
-                  <option value="role">Senior Engineering Role / Opportunity</option>
+                  <option value="role">Full-Stack / GenAI / Forward-Deployed Role</option>
+                  <option value="freelance">Freelance Project / Build</option>
                   <option value="advisory">Technical Advisory / Consultation</option>
                   <option value="tech">Architecture &amp; Engineering Discussion</option>
                   <option value="other">General Inquiries / Say Hello</option>

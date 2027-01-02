@@ -16,7 +16,7 @@ export const site = {
     general:
       "https://wa.me/917970513448?text=Hi%20Kaushal%2C%20saw%20your%20portfolio%20and%20wanted%20to%20say%20hello!",
     recruiter:
-      "https://wa.me/917970513448?text=Hi%20Kaushal%2C%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20Senior%20Engineering%20role%20at%20%5BCompany%5D.",
+      "https://wa.me/917970513448?text=Hi%20Kaushal%2C%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20full-stack%20%2F%20GenAI%20role%20at%20%5BCompany%5D.",
     techChat:
       "https://wa.me/917970513448?text=Hi%20Kaushal%2C%20saw%20your%20work%20on%20virtualized%20data%20grids%20and%20wanted%20to%20connect%20regarding%20architecture.",
     coffee:
@@ -42,7 +42,7 @@ export const site = {
   recruiterOverview: {
     experience: "4 Years (since 2023)",
     currentRole: "Software Engineer at HashedIn by Deloitte",
-    targetRoles: ["Full-Stack Engineer", "GenAI Engineer", "Forward Deployed Engineer", "Senior Frontend Engineer", "Mobile Engineer (React Native)"],
+    targetRoles: ["Full-Stack Engineer", "GenAI Engineer", "Forward Deployed Engineer", "Freelance Full-Stack & GenAI Builds"],
     location: "Bengaluru, Karnataka, India",
     primaryStack: [
       "React",
@@ -318,8 +318,8 @@ export const personalProjects: PersonalProject[] = [
     name: "Engineering Portfolio",
     title: "High-Performance Portfolio & UI System",
     blurb:
-      "Modern, accessible frontend engineering portfolio featuring custom interactive UI primitives, Lenis smooth scrolling, sub-second Vite production builds, and full mobile-first responsiveness.",
-    stack: ["React 18", "TypeScript", "Tailwind CSS", "Lenis", "Vite", "Framer Motion"],
+      "Modern, accessible full-stack and GenAI engineering portfolio featuring custom interactive UI primitives, Lenis smooth scrolling, sub-second Vite production builds, and full mobile-first responsiveness.",
+    stack: ["React 19", "TypeScript", "Tailwind CSS", "Lenis", "Vite", "Framer Motion"],
     liveHref: "https://kausal.in",
     repoHref: "https://github.com/im-kaushal/portfolio-site",
   },
@@ -345,6 +345,7 @@ export const timeline: Role[] = [
     clientBadge: "Enterprise Banking & Hospitality",
     points: [
       "Build reusable React and Angular features and help maintain shared UI components used across teams. I also mentor developers through code reviews and onboarding.",
+      "Production GenAI (Mar–Oct 2026): Built RAG and tool-calling agent workflows with Python/FastAPI, MCP and LangGraph for enterprise incident operations, with guardrails and LLM cost tracking.",
       "Improved frontend quality and performance, including 90%+ test coverage and reducing average page load time from 4.1s to 2.6s through code splitting, virtualization, and lazy loading.",
       "Enterprise Incident Operations: Built the coordinator workspace in React and integrated enterprise REST APIs for mission-critical incident workflows.",
       "Financial Services: Built Angular trade settlement interfaces with multi-row editing, bulk data processing, and a Java + Angular QA verification utility.",

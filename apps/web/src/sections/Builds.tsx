@@ -20,7 +20,7 @@ export function Builds() {
                   Things built <em className="italic text-t-lime">after hours.</em>
                 </>
               }
-              lede="Open-source developer tools, AI-assisted agents, and web applications exploring emerging patterns in modern frontend engineering, LLM orchestration, and high-performance client architectures."
+              lede="Open-source developer tools, AI-assisted agents, and web applications exploring emerging patterns in modern full-stack engineering, LLM orchestration, and high-performance client architectures."
             />
           </div>
           <Branches

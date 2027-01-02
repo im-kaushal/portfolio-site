@@ -9,7 +9,7 @@ import { usePageSeo } from "../lib/seo";
 // short-scan redesign): workspace inspector + terminal, preserved intact.
 export function CraftPage() {
   usePageSeo(
-    "Craft — Kaushal Kumar, React & TypeScript Developer",
+    "Craft — Kaushal Kumar, Full-Stack & GenAI Engineer",
     "Interactive craft pieces by Kaushal Kumar, a Bengaluru software engineer: workspace inspector and terminal over his enterprise frontend, backend and GenAI work.",
     "/craft",
   );
