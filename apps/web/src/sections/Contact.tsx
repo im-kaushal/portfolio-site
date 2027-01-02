@@ -243,7 +243,7 @@ export function Contact() {
                   <p className={`text-[11px] font-semibold uppercase tracking-[0.14em] ${inkMuted}`}>
                     Résumé (PDF)
                   </p>
-                  <p className={`mt-1 text-[15px] ${inkText}`}>Updated September 2026</p>
+                  <p className={`mt-1 text-[15px] ${inkText}`}>Full-stack & GenAI profile on this site; PDF below</p>
                 </div>
                 <button
                   type="button"
